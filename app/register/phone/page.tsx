@@ -251,7 +251,7 @@ export default function PhoneRegisterPage() {
                     {/* STEP 4: Completed */}
                     {step === 'completed' && (
                         <div className="text-center py-5">
-                            <div className="text-4xl text-green-600">✓</div>
+                            <div className="flex justify-center"><svg className="w-10 h-10 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg></div>
 
                             <h2 className="text-xl font-bold text-green-800 mt-3">
                                 กรอกข้อมูลสำเร็จ

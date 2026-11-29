@@ -6,7 +6,7 @@ import { Member, LineLoginResponse } from '../types/member';
 import MembershipCard from '../components/MembershipCard';
 import QuickActions from '../components/QuickActions';
 import MemberInfoSection from '../components/MemberInfoSection';
-import QrModal from '../components/QrModal';
+import ScannerModal from '../components/ScannerModal';
 import SecurityNoticeModal from '../components/SecurityNoticeModal';
 import DashboardHeader from '../components/DashboardHeader';
 import {
@@ -34,7 +34,8 @@ export default function LiffTestPage() {
   const [apiError, setApiError] = useState('');
 
   // Modals state
-  const [isQrModalOpen, setIsQrModalOpen] = useState(false);
+  const [isScannerModalOpen, setIsScannerModalOpen] = useState(false);
+  const [scannerInitialTab, setScannerInitialTab] = useState<'barcode' | 'qr'>('barcode');
   const [isSecurityModalOpen, setIsSecurityModalOpen] = useState(false);
 
   // Authenticate and load member data
@@ -171,10 +172,15 @@ export default function LiffTestPage() {
     return <CheckingView />;
   }
 
+  const handleOpenScanner = (tab: 'barcode' | 'qr' = 'barcode') => {
+    setScannerInitialTab(tab);
+    setIsScannerModalOpen(true);
+  };
+
   // Member Dashboard: Digital Membership Card Experience
   return (
     <main className="min-h-screen bg-[#F6F8F5] text-gray-800 pb-12 selection:bg-emerald-200">
-      <div className="max-w-md mx-auto px-4 pt-5">
+      <div className="max-w-md mx-auto px-4 pt-4 sm:pt-5">
         {/* Top Header */}
         <DashboardHeader
           branchName={member.homeBranchCode ? `สาขา ${member.homeBranchCode}` : 'สาขาสำนักงานใหญ่'}
@@ -182,12 +188,12 @@ export default function LiffTestPage() {
           onRefresh={() => authenticate(true)}
         />
 
-        {/* Digital Membership Card Hero */}
+        {/* Digital Membership Card Hero (1D Linear Barcode by default + QR toggle) */}
         <MembershipCard
           member={member}
           linePictureUrl={user?.pictureUrl}
           lineDisplayName={user?.displayName}
-          onExpandQr={() => setIsQrModalOpen(true)}
+          onExpandScanner={handleOpenScanner}
           onOpenSecurityModal={() => setIsSecurityModalOpen(true)}
         />
 
@@ -200,12 +206,13 @@ export default function LiffTestPage() {
           onOpenSecurityModal={() => setIsSecurityModalOpen(true)}
         />
 
-        {/* Fullscreen QR Modal for POS Scanning */}
-        <QrModal
-          isOpen={isQrModalOpen}
-          onClose={() => setIsQrModalOpen(false)}
+        {/* Fullscreen Cashier Scanner Modal (Barcode + QR Code) */}
+        <ScannerModal
+          isOpen={isScannerModalOpen}
+          onClose={() => setIsScannerModalOpen(false)}
           member={member}
           linePictureUrl={user?.pictureUrl}
+          initialTab={scannerInitialTab}
         />
 
         {/* Security & POS Architecture Explanation Modal */}
@@ -221,7 +228,7 @@ export default function LiffTestPage() {
             TJ Member · Tuenjai Panit Group
           </p>
           <p className="text-[11px]">
-            ระบบบัตรสมาชิกดิจิทัลสำหรับลูกค้าคนสำคัญ · v1.0.0
+            ระบบบัตรสมาชิกดิจิทัลสำหรับลูกค้าคนสำคัญ · v1.1.0
           </p>
         </footer>
       </div>

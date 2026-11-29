@@ -210,7 +210,7 @@ export default function LineRegisterPage() {
 
                     {otpVerified && (
                         <div className="mt-6 bg-green-50 rounded-xl p-5 text-center">
-                            <p className="text-3xl text-green-600">✓</p>
+                            <div className="flex justify-center"><svg className="w-8 h-8 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg></div>
                             <h2 className="font-bold text-green-800 mt-2">
                                 ยืนยัน OTP สำเร็จ
                             </h2>

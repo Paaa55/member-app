@@ -2,6 +2,7 @@
 
 import { Member } from '../types/member';
 import { generateMemberQrPayload } from '../utils/formatters';
+import { IconShield, IconAlertTriangle, IconClose, IconCheck } from './Icons';
 
 interface SecurityNoticeModalProps {
   isOpen: boolean;
@@ -20,65 +21,63 @@ export default function SecurityNoticeModal({
 
   return (
     <div 
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm transition-opacity"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm transition-opacity"
       onClick={onClose}
     >
       <div 
-        className="w-full max-w-md rounded-3xl bg-white p-6 shadow-2xl max-h-[90vh] overflow-y-auto animate-in fade-in zoom-in-95 duration-200"
+        className="w-full max-w-md rounded-[28px] bg-white p-6 shadow-2xl max-h-[90vh] overflow-y-auto animate-in fade-in zoom-in-95 duration-200"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Header */}
-        <div className="flex items-center justify-between pb-3 border-b border-gray-100">
-          <div className="flex items-center gap-2">
-            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-100 text-emerald-800 text-sm font-bold">
-              🛡️
-            </span>
+        {/* Header (NO EMOJIS) */}
+        <div className="flex items-center justify-between pb-3.5 border-b border-gray-100">
+          <div className="flex items-center gap-2.5">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-100 text-emerald-900">
+              <IconShield className="w-5 h-5" />
+            </div>
             <div>
               <h3 className="font-bold text-gray-900 text-sm">
                 ข้อกำหนดความปลอดภัย & POS Architecture
               </h3>
-              <p className="text-[11px] text-gray-400">
+              <p className="text-[10px] text-gray-400 font-medium">
                 Security & POS API Integration Contract
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="rounded-full bg-gray-100 p-1.5 text-gray-400 hover:text-gray-700"
+            className="rounded-full bg-gray-100 p-2 text-gray-400 hover:text-gray-700 transition"
           >
-            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-            </svg>
+            <IconClose className="w-4 h-4" />
           </button>
         </div>
 
         {/* Security Commitments */}
         <div className="py-4 space-y-4 text-xs">
           <div>
-            <h4 className="font-bold text-emerald-900 mb-2 flex items-center gap-1.5">
+            <h4 className="font-bold text-emerald-950 mb-2 flex items-center gap-1.5">
               <span className="h-2 w-2 rounded-full bg-emerald-500" />
               หลักการความปลอดภัยข้อมูลส่วนบุคคล (Data Privacy)
             </h4>
-            <ul className="space-y-1.5 text-gray-600 pl-3">
+            <ul className="space-y-2 text-gray-600 pl-1">
               <li className="flex items-start gap-2">
-                <span className="text-emerald-600 font-bold">✓</span>
-                <span><strong>ไม่ระบุเบอร์โทรศัพท์:</strong> ป้องกันการแอบถ่าย QR Code เพื่อนำเบอร์ไปใช้งาน</span>
+                <IconCheck className="w-4 h-4 text-emerald-600 flex-shrink-0 mt-0.5" />
+                <span><strong>ไม่ระบุเบอร์โทรศัพท์:</strong> ป้องกันการแอบบันทึกภาพบาร์โค้ดเพื่อนำเบอร์ไปใช้งาน</span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-emerald-600 font-bold">✓</span>
+                <IconCheck className="w-4 h-4 text-emerald-600 flex-shrink-0 mt-0.5" />
                 <span><strong>ไม่ระบุ LINE ID Token หรือ Access Token:</strong> ป้องกัน Token รั่วไหล</span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-emerald-600 font-bold">✓</span>
-                <span><strong>ใช้รหัสประจำตัวแบบ Opaque Identifier:</strong> มีเพียงระบบ POS ที่ได้รับการรับรองเท่านั้นที่จะ Map ข้อมูลได้</span>
+                <IconCheck className="w-4 h-4 text-emerald-600 flex-shrink-0 mt-0.5" />
+                <span><strong>ใช้รหัสประจำตัวแบบ Opaque Identifier:</strong> มีเพียงระบบ POS ที่ได้รับอนุญาตเท่านั้นที่จะจับคู่ข้อมูลได้</span>
               </li>
             </ul>
           </div>
 
-          {/* Current QR Code Payload Inspection */}
+          {/* Current Barcode / QR Code Payload Inspection */}
           <div>
             <h4 className="font-bold text-gray-800 mb-1.5">
-              โครงสร้าง Payload ของ QR Code ในปัจจุบัน:
+              โครงสร้าง Payload ของรหัสประจำตัว:
             </h4>
             <pre className="rounded-xl bg-gray-900 p-3 text-[11px] font-mono text-emerald-400 overflow-x-auto whitespace-pre-wrap">
               {JSON.stringify(JSON.parse(rawPayload), null, 2)}
@@ -88,18 +87,18 @@ export default function SecurityNoticeModal({
             </p>
           </div>
 
-          {/* Production POS Requirements */}
+          {/* Production POS Requirements (NO EMOJIS) */}
           <div className="rounded-2xl bg-amber-50 p-4 border border-amber-200/60">
-            <h4 className="font-bold text-amber-900 mb-1 flex items-center gap-1.5">
-              <span>⚠️</span>
-              ข้อจำกัดและการพัฒนาสำหรับ Production POS
+            <h4 className="font-bold text-amber-950 mb-1 flex items-center gap-1.5">
+              <IconAlertTriangle className="w-4 h-4 text-amber-700" />
+              <span>ข้อจำกัดและการพัฒนาสำหรับ Production POS</span>
             </h4>
             <p className="text-amber-900/90 leading-relaxed text-[11px]">
-              QR Code ในเวอร์ชันนี้เป็น <strong>Identity Representation สำหรับทดสอบหน้าบ้าน</strong> ยังไม่ถือเป็น Production-ready สำหรับการสแกนหักเงินหรือตัดคะแนนที่แคชเชียร์ จนกว่าจะมีการพัฒนาระบบฝั่ง Backend ดังนี้:
+              บาร์โค้ดในเวอร์ชันนี้เป็น <strong>Identity Representation สำหรับทดสอบหน้าบ้าน</strong> ยังไม่ถือเป็น Production-ready สำหรับการตัดแต้มหรือหักเงิน จนกว่าจะมีการพัฒนาระบบฝั่ง Backend ดังนี้:
             </p>
             <ol className="list-decimal pl-4 mt-2 space-y-1 text-amber-950 text-[11px]">
-              <li>ระบบ <strong>Dynamic TOTP / One-Time QR Token</strong> ที่หมดอายุภายใน 60 วินาที</li>
-              <li>การป้องกัน <strong>Replay Attack</strong> (ป้องกันการแคปหน้าจอ QR ไปใช้งานซ้ำ)</li>
+              <li>ระบบ <strong>Dynamic TOTP / One-Time Token</strong> ที่หมดอายุภายใน 60 วินาที</li>
+              <li>การป้องกัน <strong>Replay Attack</strong> (ป้องกันการถ่ายรูปบาร์โค้ดไปใช้ซ้ำ)</li>
               <li>API Endpoint <code>POST /api/pos/members/scan</code> ฝั่ง Backend สำหรับเครื่องสแกน POS</li>
             </ol>
           </div>
@@ -110,7 +109,7 @@ export default function SecurityNoticeModal({
           <button
             onClick={onClose}
             type="button"
-            className="w-full rounded-xl bg-[#0B351F] py-2.5 text-xs font-semibold text-white hover:bg-emerald-900 transition"
+            className="w-full rounded-xl bg-[#062013] py-3 text-xs font-bold text-white hover:bg-emerald-950 transition"
           >
             รับทราบและปิดหน้าต่าง
           </button>
