@@ -110,3 +110,37 @@ export function getMemberTier(points: number = 0): MembershipTier {
     ]
   };
 }
+
+/**
+ * Normalizes a Thai phone number (e.g. "0912345672") to E.164 format ("+66912345672")
+ */
+export function normalizePhoneNumber(phone: string): string {
+  const cleaned = phone.replace(/\D/g, '');
+  if (cleaned.startsWith('66') && cleaned.length >= 11) {
+    return `+${cleaned}`;
+  }
+  if (cleaned.startsWith('0') && cleaned.length === 10) {
+    return `+66${cleaned.slice(1)}`;
+  }
+  if (phone.startsWith('+')) {
+    return phone;
+  }
+  return `+66${cleaned}`;
+}
+
+/**
+ * Formats a phone number for display (e.g. "091-234-5672")
+ */
+export function formatDisplayPhone(phone: string | null | undefined): string {
+  if (!phone) return '-';
+  const cleaned = phone.replace(/\D/g, '');
+  let local = cleaned;
+  if (cleaned.startsWith('66')) {
+    local = '0' + cleaned.slice(2);
+  }
+  if (local.length === 10) {
+    return `${local.slice(0, 3)}-${local.slice(3, 6)}-${local.slice(6)}`;
+  }
+  return phone;
+}
+

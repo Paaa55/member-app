@@ -27,6 +27,10 @@ interface LiffContextType {
     user: LiffUser | null;
     login: () => void;
     scopes: string[];
+    registrationToken: string | null;
+    setRegistrationToken: (token: string | null) => void;
+    accessToken: string | null;
+    setAccessToken: (token: string | null) => void;
 }
 
 const LiffContext = createContext<LiffContextType | null>(null);
@@ -57,6 +61,40 @@ export function LiffProvider({ children }: { children: ReactNode }) {
     const [idToken, setIdToken] = useState<string | null>(null);
     const [user, setUser] = useState<LiffUser | null>(null);
     const [scopes, setScopes] = useState<string[]>([]);
+    const [registrationToken, setRegistrationTokenState] = useState<string | null>(() => {
+        if (typeof window !== 'undefined') {
+            return sessionStorage.getItem('tj_registration_token');
+        }
+        return null;
+    });
+    const [accessToken, setAccessTokenState] = useState<string | null>(() => {
+        if (typeof window !== 'undefined') {
+            return sessionStorage.getItem('tj_access_token');
+        }
+        return null;
+    });
+
+    const setRegistrationToken = (token: string | null) => {
+        setRegistrationTokenState(token);
+        if (typeof window !== 'undefined') {
+            if (token) {
+                sessionStorage.setItem('tj_registration_token', token);
+            } else {
+                sessionStorage.removeItem('tj_registration_token');
+            }
+        }
+    };
+
+    const setAccessToken = (token: string | null) => {
+        setAccessTokenState(token);
+        if (typeof window !== 'undefined') {
+            if (token) {
+                sessionStorage.setItem('tj_access_token', token);
+            } else {
+                sessionStorage.removeItem('tj_access_token');
+            }
+        }
+    };
 
     useEffect(() => {
         let cancelled = false;
@@ -127,6 +165,10 @@ export function LiffProvider({ children }: { children: ReactNode }) {
                 user,
                 login,
                 scopes,
+                registrationToken,
+                setRegistrationToken,
+                accessToken,
+                setAccessToken,
             }}
         >
             {children}

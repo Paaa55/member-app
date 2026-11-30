@@ -25,6 +25,8 @@ export default function LiffTestPage() {
     idToken,
     user,
     login,
+    setRegistrationToken,
+    setAccessToken,
   } = useLiff();
 
   const [checking, setChecking] = useState(false);
@@ -78,6 +80,9 @@ export default function LiffTestPage() {
 
       // 2. ถ้ายังไม่ได้สมัครสมาชิก
       if (!loginData.isRegistered) {
+        if (loginData.registrationToken) {
+          setRegistrationToken(loginData.registrationToken);
+        }
         setRegistrationRequired(true);
         return;
       }
@@ -85,6 +90,8 @@ export default function LiffTestPage() {
       if (!loginData.accessToken) {
         throw new Error('Access Token not found');
       }
+
+      setAccessToken(loginData.accessToken);
 
       // 3. ใช้ Access Token ขอข้อมูลสมาชิก
       const profileResponse = await fetch(`${baseUrl}/api/auth/me`, {
@@ -109,7 +116,7 @@ export default function LiffTestPage() {
       setChecking(false);
       setIsRefreshing(false);
     }
-  }, [idToken]);
+  }, [idToken, setAccessToken, setRegistrationToken]);
 
   useEffect(() => {
     let ignore = false;
