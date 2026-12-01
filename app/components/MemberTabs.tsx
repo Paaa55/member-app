@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { Member } from '../types/member';
 import {
   COUPON_ITEMS,
@@ -26,13 +26,20 @@ import {
   IconArrowLeft,
   IconBarcode,
   IconBell,
+  IconCalendar,
+  IconCheck,
   IconChevronRight,
+  IconClose,
   IconCoins,
   IconCrown,
+  IconEdit,
   IconIdCard,
+  IconLock,
+  IconPhone,
   IconRefresh,
   IconTag,
   IconTicket,
+  IconUser,
 } from './Icons';
 
 export function CouponsTabView({
@@ -95,22 +102,24 @@ export function PointsTabView({ member }: { member: Member }) {
             return (
               <div
                 key={reward.id}
-                className="rounded-[20px] bg-white p-3.5 tj-surface-shadow border border-[#04A148]/12 flex items-center gap-3"
+                className="rounded-[20px] bg-white p-2.5 tj-surface-shadow border border-[#04A148]/12 flex items-center gap-3"
               >
                 <img
                   src={reward.image}
                   alt={reward.title}
-                  className="h-16 w-16 shrink-0 rounded-2xl object-cover shadow-sm"
+                  className="h-[74px] w-[74px] shrink-0 rounded-[14px] object-cover shadow-xs"
                 />
-                <div className="flex-1 min-w-0">
-                  <span className="inline-block rounded-full bg-[#E9F7EF] px-2 py-0.5 text-[10px] font-bold text-[#027A36]">
+                <div className="flex-1 min-w-0 py-0.5">
+                  <span className="inline-block rounded-full bg-[#E9F7EF] px-2 py-0.5 text-[10px] font-bold text-[#027A36] leading-none">
                     {reward.tag}
                   </span>
-                  <h4 className="text-xs font-extrabold text-[#0C2918] mt-0.5 truncate">
+                  <h4 className="text-xs font-extrabold text-[#0C2918] mt-1 truncate leading-tight">
                     {reward.title}
                   </h4>
-                  <p className="text-[11px] text-gray-500 mt-0.5 line-clamp-1">{reward.desc}</p>
-                  <p className="text-xs font-extrabold text-[#027A36] mt-1">
+                  <p className="text-[11px] text-gray-500 mt-0.5 line-clamp-1 leading-tight">
+                    {reward.desc}
+                  </p>
+                  <p className="text-xs font-extrabold text-[#027A36] mt-1 leading-none">
                     {reward.pointsCost.toLocaleString()} แต้ม
                   </p>
                 </div>
@@ -118,7 +127,7 @@ export function PointsTabView({ member }: { member: Member }) {
                   type="button"
                   disabled={!canRedeem || isDone}
                   onClick={() => setRedeemedId(reward.id)}
-                  className="shrink-0 rounded-xl bg-[#027A36] hover:bg-[#025625] disabled:bg-gray-200 disabled:text-gray-500 text-white px-3.5 py-2 text-xs font-bold transition active:scale-95"
+                  className="shrink-0 mr-0.5 rounded-xl bg-[#027A36] hover:bg-[#025625] disabled:bg-gray-200 disabled:text-gray-500 text-white px-3.5 py-2 text-xs font-bold transition active:scale-95"
                 >
                   {isDone ? 'แลกแล้ว' : canRedeem ? 'แลกแต้ม' : 'แต้มไม่พอ'}
                 </button>
@@ -244,6 +253,7 @@ export function ProfileTabView({
   lineDisplayName,
   onOpenScanner,
   onRefresh,
+  onUpdateMemberName,
   isRefreshing,
 }: {
   member: Member;
@@ -251,28 +261,229 @@ export function ProfileTabView({
   lineDisplayName?: string;
   onOpenScanner: () => void;
   onRefresh: () => void;
+  onUpdateMemberName: (newName: string) => Promise<void>;
   isRefreshing: boolean;
 }) {
   const [showMemberInfo, setShowMemberInfo] = useState(false);
+  const [isEditOpen, setIsEditOpen] = useState(false);
+  const [editName, setEditName] = useState(member.name);
+  const [isSaving, setIsSaving] = useState(false);
+  const [saveError, setSaveError] = useState('');
+  const [saveSuccess, setSaveSuccess] = useState(false);
 
   const tier = getMemberTier(member.currentPoints);
   const barcodePhone = getMemberBarcodePhone(member.phone);
   const formattedPhone = barcodePhone ? formatDisplayPhone(barcodePhone) : null;
+  const formattedBirthDate = member.birthDate ? formatThaiDate(member.birthDate) : 'ยังไม่ได้ระบุ';
   const displayMemberCode = formatMemberCode(member.memberCode, member.id);
   const formattedCreatedDate = formatThaiDate(member.createdAt);
 
-  // Drill-down view: ข้อมูลสมาชิก (includes full Member Card + Details)
+  const openEditModal = () => {
+    setEditName(member.name);
+    setSaveError('');
+    setIsEditOpen(true);
+  };
+
+  useEffect(() => {
+    if (!isEditOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && !isSaving) setIsEditOpen(false);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isEditOpen, isSaving]);
+
+  const handleSaveName = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const trimmed = editName.trim();
+    if (!trimmed) {
+      setSaveError('กรุณาระบุชื่อ - นามสกุล');
+      return;
+    }
+
+    setIsSaving(true);
+    setSaveError('');
+    try {
+      await onUpdateMemberName(trimmed);
+      setIsEditOpen(false);
+      setSaveSuccess(true);
+      setTimeout(() => setSaveSuccess(false), 2600);
+    } catch (err) {
+      setSaveError(err instanceof Error ? err.message : 'ไม่สามารถบันทึกชื่อได้ กรุณาลองใหม่');
+    } finally {
+      setIsSaving(false);
+    }
+  };
+
+  const editProfileModal = isEditOpen ? (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="แก้ไขโปรไฟล์"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#061A0E]/75 p-0 sm:p-4 backdrop-blur-sm overscroll-none"
+      onClick={() => {
+        if (!isSaving) setIsEditOpen(false);
+      }}
+    >
+      <form
+        onSubmit={handleSaveName}
+        onClick={(e) => e.stopPropagation()}
+        className="w-full max-w-md rounded-t-[24px] sm:rounded-[24px] bg-white shadow-2xl max-h-[88dvh] flex flex-col overflow-hidden"
+      >
+        {/* Fixed Header */}
+        <div className="shrink-0 flex items-center justify-between px-5 py-4 border-b border-gray-100 bg-white">
+          <div className="flex items-center gap-2.5">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#A855F7] to-[#7E22CE] text-white">
+              <IconEdit className="w-4 h-4" />
+            </div>
+            <div>
+              <h3 className="text-sm font-extrabold text-[#0C2918]">แก้ไขโปรไฟล์</h3>
+              <p className="text-[11px] text-gray-500">สามารถแก้ไขชื่อสมาชิกได้เท่านั้น</p>
+            </div>
+          </div>
+          <button
+            type="button"
+            disabled={isSaving}
+            onClick={() => setIsEditOpen(false)}
+            aria-label="ปิดหน้าต่างแก้ไขโปรไฟล์"
+            className="rounded-full bg-gray-100 p-2 text-gray-500 hover:bg-gray-200 transition"
+          >
+            <IconClose className="w-4 h-4" />
+          </button>
+        </div>
+
+        {/* Scrollable Body */}
+        <div className="flex-1 overflow-y-auto overscroll-contain px-5 py-4 space-y-4">
+          {saveError && (
+            <div className="rounded-xl bg-[#FFF1F2] border border-[#E61E2A]/25 px-3.5 py-2.5 text-xs font-semibold text-[#C81622]">
+              {saveError}
+            </div>
+          )}
+
+          {/* Editable: Member Name */}
+          <div>
+            <label
+              htmlFor="edit-member-name"
+              className="text-xs font-bold text-[#143020] mb-1.5 flex items-center gap-1.5"
+            >
+              <IconUser className="w-3.5 h-3.5 text-[#04A148]" />
+              <span>ชื่อ - นามสกุล</span>
+              <span className="text-[#E61E2A]">*</span>
+            </label>
+            <input
+              id="edit-member-name"
+              type="text"
+              required
+              autoFocus
+              maxLength={80}
+              value={editName}
+              onChange={(e) => {
+                setEditName(e.target.value);
+                setSaveError('');
+              }}
+              placeholder="ระบุชื่อและนามสกุล"
+              className="w-full text-sm font-semibold text-[#0C2918] border border-gray-200 rounded-xl px-3.5 py-3 outline-none focus:border-[#04A148] focus:ring-2 focus:ring-[#04A148]/20 bg-[#F9FBFA] transition"
+            />
+          </div>
+
+          {/* Read-only: Birthday */}
+          <div>
+            <label className="text-xs font-bold text-gray-500 mb-1.5 flex items-center justify-between">
+              <span className="flex items-center gap-1.5">
+                <IconCalendar className="w-3.5 h-3.5 text-gray-400" />
+                <span>วันเกิดสมาชิก</span>
+              </span>
+              <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-gray-400">
+                <IconLock className="w-3 h-3" />
+                แก้ไขไม่ได้
+              </span>
+            </label>
+            <div className="w-full text-sm font-semibold text-gray-500 border border-gray-200/80 rounded-xl px-3.5 py-3 bg-gray-100/80 select-none">
+              {formattedBirthDate}
+            </div>
+          </div>
+
+          {/* Read-only: Phone */}
+          {formattedPhone && (
+            <div>
+              <label className="text-xs font-bold text-gray-500 mb-1.5 flex items-center justify-between">
+                <span className="flex items-center gap-1.5">
+                  <IconPhone className="w-3.5 h-3.5 text-gray-400" />
+                  <span>เบอร์โทรศัพท์สมาชิก</span>
+                </span>
+                <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-gray-400">
+                  <IconLock className="w-3 h-3" />
+                  แก้ไขไม่ได้
+                </span>
+              </label>
+              <div className="w-full text-sm font-mono font-semibold text-gray-500 border border-gray-200/80 rounded-xl px-3.5 py-3 bg-gray-100/80 select-none">
+                {formattedPhone}
+              </div>
+            </div>
+          )}
+
+          <p className="text-[11px] text-gray-500 leading-relaxed">
+            หากต้องการเปลี่ยนแปลงวันเกิดหรือเบอร์โทรศัพท์ กรุณาติดต่อพนักงานที่จุดบริการลูกค้าเตือนใจทุกสาขา
+          </p>
+        </div>
+
+        {/* Fixed Footer */}
+        <div className="shrink-0 px-5 pt-3 pb-[calc(0.85rem+env(safe-area-inset-bottom))] border-t border-gray-100 bg-white flex gap-2.5">
+          <button
+            type="button"
+            disabled={isSaving}
+            onClick={() => setIsEditOpen(false)}
+            className="flex-1 rounded-2xl bg-[#EDF5F0] py-3 text-xs font-bold text-[#0C2918] hover:bg-[#DFECE4] transition"
+          >
+            ยกเลิก
+          </button>
+          <button
+            type="submit"
+            disabled={isSaving || !editName.trim() || editName.trim() === member.name}
+            className="flex-[1.5] rounded-2xl bg-[#027A36] hover:bg-[#025625] disabled:bg-gray-300 text-white py-3 text-xs font-bold shadow-sm transition active:scale-[0.98]"
+          >
+            {isSaving ? 'กำลังบันทึก...' : 'บันทึกชื่อใหม่'}
+          </button>
+        </div>
+      </form>
+    </div>
+  ) : null;
+
+  // Drill-down view: ข้อมูลสมาชิก (includes full Member Card + Details with Birthday)
   if (showMemberInfo) {
     return (
       <div className="space-y-3.5">
-        <button
-          type="button"
-          onClick={() => setShowMemberInfo(false)}
-          className="inline-flex items-center gap-1.5 text-xs font-bold text-[#027A36] hover:text-[#025625] py-1 px-2 -ml-2 rounded-xl hover:bg-[#E9F7EF] transition"
-        >
-          <IconArrowLeft className="w-4 h-4" />
-          <span>กลับหน้าโปรไฟล์</span>
-        </button>
+        <div className="flex items-center justify-between">
+          <button
+            type="button"
+            onClick={() => setShowMemberInfo(false)}
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#027A36] hover:text-[#025625] py-1 px-2 -ml-2 rounded-xl hover:bg-[#E9F7EF] transition"
+          >
+            <IconArrowLeft className="w-4 h-4" />
+            <span>กลับหน้าโปรไฟล์</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={openEditModal}
+            className="inline-flex items-center gap-1 rounded-full bg-[#E9F7EF] px-3 py-1 text-xs font-bold text-[#027A36] hover:bg-[#DAF2E4] transition"
+          >
+            <IconEdit className="w-3.5 h-3.5" />
+            <span>แก้ไขชื่อ</span>
+          </button>
+        </div>
+
+        {saveSuccess && (
+          <div className="rounded-2xl bg-[#E9F7EF] border border-[#04A148]/25 px-3.5 py-2.5 flex items-center gap-2 text-xs font-bold text-[#027A36]">
+            <IconCheck className="w-4 h-4 shrink-0" />
+            <span>อัปเดตชื่อสมาชิกเรียบร้อยแล้ว</span>
+          </div>
+        )}
 
         {/* Member Card inside Member Info */}
         <MembershipCard
@@ -299,6 +510,11 @@ export function ProfileTabView({
             <div className="flex items-center justify-between py-3">
               <dt className="text-gray-500">ชื่อสมาชิก</dt>
               <dd className="font-bold text-[#0C2918]">{member.name}</dd>
+            </div>
+
+            <div className="flex items-center justify-between py-3">
+              <dt className="text-gray-500">วันเกิด</dt>
+              <dd className="font-semibold text-[#183524]">{formattedBirthDate}</dd>
             </div>
 
             <div className="flex items-center justify-between py-3">
@@ -348,31 +564,53 @@ export function ProfileTabView({
             </div>
           </dl>
         </section>
+
+        {editProfileModal}
       </div>
     );
   }
 
   return (
     <div className="space-y-3.5">
+      {saveSuccess && (
+        <div className="rounded-2xl bg-[#E9F7EF] border border-[#04A148]/25 px-3.5 py-2.5 flex items-center gap-2 text-xs font-bold text-[#027A36]">
+          <IconCheck className="w-4 h-4 shrink-0" />
+          <span>อัปเดตชื่อสมาชิกเรียบร้อยแล้ว</span>
+        </div>
+      )}
+
       {/* Profile Header Card */}
-      <div className="rounded-[20px] bg-white p-5 tj-surface-shadow border border-[#04A148]/12 flex items-center gap-3.5">
+      <div className="rounded-[20px] bg-white p-4 tj-surface-shadow border border-[#04A148]/12 flex items-center gap-3.5">
         {linePictureUrl ? (
           <img
             src={linePictureUrl}
             alt={member.name}
-            className="h-16 w-16 rounded-full object-cover ring-2 ring-[#04A148] shrink-0"
+            className="h-15 w-15 rounded-full object-cover ring-2 ring-[#04A148] shrink-0"
           />
         ) : (
-          <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#04A148] text-white font-extrabold text-xl shrink-0">
+          <div className="flex h-15 w-15 items-center justify-center rounded-full bg-[#04A148] text-white font-extrabold text-xl shrink-0">
             {member.name.charAt(0) || 'ต'}
           </div>
         )}
 
         <div className="min-w-0 flex-1">
-          <h2 className="text-base font-extrabold text-[#0C2918] truncate">{member.name}</h2>
-          <p className="text-xs text-gray-500 truncate">
-            {formattedPhone ? formattedPhone : tier.nameTh}
-          </p>
+          <div className="flex items-start justify-between gap-2">
+            <div className="min-w-0">
+              <h2 className="text-base font-extrabold text-[#0C2918] truncate">{member.name}</h2>
+              <p className="text-xs text-gray-500 truncate">
+                {formattedPhone ? formattedPhone : tier.nameTh}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={openEditModal}
+              aria-label="แก้ไขชื่อโปรไฟล์"
+              className="shrink-0 inline-flex items-center gap-1 rounded-full bg-[#F2F9F5] border border-[#04A148]/20 px-2.5 py-1 text-[11px] font-bold text-[#027A36] hover:bg-[#E4F4EA] active:scale-95 transition"
+            >
+              <IconEdit className="w-3 h-3" />
+              <span>แก้ไข</span>
+            </button>
+          </div>
           <div className="mt-1.5 flex items-center gap-2 flex-wrap">
             <span className="inline-flex items-center gap-1 text-[11px] font-extrabold text-[#027A36] bg-[#E9F7EF] px-2.5 py-0.5 rounded-full border border-[#04A148]/15">
               <IconCrown className="w-3 h-3 text-amber-500" />
@@ -382,6 +620,10 @@ export function ProfileTabView({
               {member.currentPoints.toLocaleString()} แต้ม
             </span>
           </div>
+          <p className="mt-1.5 text-[11px] text-gray-500 flex items-center gap-1">
+            <IconCalendar className="w-3 h-3 text-[#04A148]" />
+            <span>วันเกิด: {formattedBirthDate}</span>
+          </p>
         </div>
       </div>
 
@@ -399,7 +641,25 @@ export function ProfileTabView({
             </div>
             <div>
               <p className="text-xs font-extrabold text-[#0C2918]">ข้อมูลสมาชิก</p>
-              <p className="text-[11px] text-gray-500">ดูบัตรสมาชิก เบอร์โทร สาขาหลัก และวันที่สมัคร</p>
+              <p className="text-[11px] text-gray-500">ดูบัตรสมาชิก วันเกิด เบอร์โทร และสาขาหลัก</p>
+            </div>
+          </div>
+          <IconChevronRight className="w-4 h-4 text-gray-400 shrink-0" />
+        </button>
+
+        {/* Edit Profile (Name only) */}
+        <button
+          type="button"
+          onClick={openEditModal}
+          className="w-full px-4 py-3.5 flex items-center justify-between hover:bg-[#F6FBF8] active:bg-[#EDF7F1] transition text-left"
+        >
+          <div className="flex items-center gap-3.5">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#A855F7] to-[#7E22CE] text-white shadow-[0_6px_14px_rgba(126,34,206,0.28)]">
+              <IconEdit className="w-5 h-5" />
+            </div>
+            <div>
+              <p className="text-xs font-extrabold text-[#0C2918]">แก้ไขโปรไฟล์</p>
+              <p className="text-[11px] text-gray-500">เปลี่ยนชื่อสมาชิกและตรวจสอบวันเกิดของคุณ</p>
             </div>
           </div>
           <IconChevronRight className="w-4 h-4 text-gray-400 shrink-0" />
@@ -446,6 +706,8 @@ export function ProfileTabView({
           <IconChevronRight className="w-4 h-4 text-gray-400 shrink-0" />
         </button>
       </div>
+
+      {editProfileModal}
     </div>
   );
 }

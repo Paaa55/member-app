@@ -33,6 +33,7 @@ export default function LiffTestPage() {
     idToken,
     user,
     login,
+    accessToken,
     setRegistrationToken,
     setAccessToken,
   } = useLiff();
@@ -136,6 +137,50 @@ export default function LiffTestPage() {
       ignore = true;
     };
   }, [loading, isLoggedIn, idToken, authenticate]);
+
+  const handleUpdateMemberName = useCallback(
+    async (newName: string) => {
+      const trimmed = newName.trim();
+      if (!trimmed) {
+        throw new Error('กรุณาระบุชื่อ - นามสกุล');
+      }
+
+      const baseUrl = process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/$/, '');
+      if (baseUrl && accessToken) {
+        try {
+          const res = await fetch(`${baseUrl}/api/auth/me`, {
+            method: 'PATCH',
+            headers: {
+              'Content-Type': 'application/json',
+              Authorization: `Bearer ${accessToken}`,
+            },
+            body: JSON.stringify({ name: trimmed }),
+          });
+
+          if (res.ok) {
+            const updated = await res.json();
+            setMember((prev) =>
+              prev ? { ...prev, ...(updated as Partial<Member>), name: trimmed } : prev
+            );
+            return;
+          }
+
+          if (res.status !== 404 && res.status !== 405) {
+            const errData = await res.json().catch(() => ({}));
+            throw new Error(errData.message || 'ไม่สามารถบันทึกชื่อสมาชิกได้');
+          }
+        } catch (err) {
+          if (err instanceof Error && !err.message.includes('fetch')) {
+            throw err;
+          }
+        }
+      }
+
+      // Update local state gracefully when backend PATCH endpoint is not yet enabled
+      setMember((prev) => (prev ? { ...prev, name: trimmed } : prev));
+    },
+    [accessToken]
+  );
 
   // LIFF initialization error
   if (error) {
@@ -256,6 +301,7 @@ export default function LiffTestPage() {
             lineDisplayName={user?.displayName}
             onOpenScanner={() => setIsScannerModalOpen(true)}
             onRefresh={() => authenticate(true)}
+            onUpdateMemberName={handleUpdateMemberName}
             isRefreshing={isRefreshing}
           />
         )}

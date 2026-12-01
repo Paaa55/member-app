@@ -270,22 +270,24 @@ export default function HomeSubMenu({ member, onOpenAllPromos }: HomeSubMenuProp
                     return (
                       <div
                         key={reward.id}
-                        className="rounded-[20px] border border-[#04A148]/15 bg-[#F6FBF8] p-3 flex items-center gap-3"
+                        className="rounded-[20px] border border-[#04A148]/15 bg-[#F6FBF8] p-2.5 flex items-center gap-3"
                       >
                         <img
                           src={reward.image}
                           alt={reward.title}
-                          className="h-16 w-16 shrink-0 rounded-2xl object-cover shadow-sm"
+                          className="h-[74px] w-[74px] shrink-0 rounded-[14px] object-cover shadow-xs"
                         />
-                        <div className="flex-1 min-w-0">
-                          <span className="inline-block rounded-full bg-[#FFF1F2] px-2 py-0.5 text-[10px] font-bold text-[#C81622]">
+                        <div className="flex-1 min-w-0 py-0.5">
+                          <span className="inline-block rounded-full bg-[#FFF1F2] px-2 py-0.5 text-[10px] font-bold text-[#C81622] leading-none">
                             {reward.tag}
                           </span>
-                          <h4 className="text-xs font-extrabold text-[#0C2918] mt-0.5 truncate">
+                          <h4 className="text-xs font-extrabold text-[#0C2918] mt-1 truncate leading-tight">
                             {reward.title}
                           </h4>
-                          <p className="text-[11px] text-gray-600 mt-0.5 line-clamp-1">{reward.desc}</p>
-                          <p className="text-xs font-extrabold text-[#027A36] mt-1">
+                          <p className="text-[11px] text-gray-600 mt-0.5 line-clamp-1 leading-tight">
+                            {reward.desc}
+                          </p>
+                          <p className="text-xs font-extrabold text-[#027A36] mt-1 leading-none">
                             ใช้ {reward.pointsCost.toLocaleString()} แต้ม
                           </p>
                         </div>
@@ -293,7 +295,7 @@ export default function HomeSubMenu({ member, onOpenAllPromos }: HomeSubMenuProp
                           type="button"
                           disabled={!canRedeem || isDone}
                           onClick={() => setRedeemedId(reward.id)}
-                          className="shrink-0 rounded-xl bg-[#027A36] hover:bg-[#025625] disabled:bg-gray-200 disabled:text-gray-500 text-white px-3 py-2 text-xs font-bold transition active:scale-95"
+                          className="shrink-0 mr-0.5 rounded-xl bg-[#027A36] hover:bg-[#025625] disabled:bg-gray-200 disabled:text-gray-500 text-white px-3 py-2 text-xs font-bold transition active:scale-95"
                         >
                           {isDone ? 'แลกแล้ว' : canRedeem ? 'แลกสิทธิ์' : 'แต้มไม่พอ'}
                         </button>

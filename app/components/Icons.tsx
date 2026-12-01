@@ -272,3 +272,11 @@ export function IconIdCard({ className = "w-5 h-5" }: { className?: string }) {
     </svg>
   );
 }
+
+export function IconEdit({ className = "w-5 h-5" }: { className?: string }) {
+  return (
+    <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.9}>
+      <path strokeLinecap="round" strokeLinejoin="round" d="M16.862 3.487a2.25 2.25 0 113.182 3.182L8.25 18.463 4 19.5l1.037-4.25L16.862 3.487z" />
+    </svg>
+  );
+}
