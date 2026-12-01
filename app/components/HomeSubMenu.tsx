@@ -6,8 +6,10 @@ import {
   BRANCH_ITEMS,
   MISSION_ITEMS,
   PURCHASE_HISTORY_ITEMS,
+  PurchaseHistoryItem,
   REDEEM_REWARDS,
 } from '../data/memberCatalog';
+import ReceiptDetailModal from './ReceiptDetailModal';
 import {
   IconTag,
   IconTarget,
@@ -16,6 +18,7 @@ import {
   IconGift,
   IconClose,
   IconPin,
+  IconChevronRight,
 } from './Icons';
 
 interface HomeSubMenuProps {
@@ -27,58 +30,64 @@ type SubModalType = 'missions' | 'branches' | 'history' | 'redeem' | null;
 
 export default function HomeSubMenu({ member, onOpenAllPromos }: HomeSubMenuProps) {
   const [activeModal, setActiveModal] = useState<SubModalType>(null);
+  const [selectedReceipt, setSelectedReceipt] = useState<PurchaseHistoryItem | null>(null);
   const [redeemedId, setRedeemedId] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!activeModal) return;
+    if (!activeModal || selectedReceipt) return;
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setActiveModal(null);
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [activeModal]);
+  }, [activeModal, selectedReceipt]);
 
   const items = [
     {
       id: 'promos',
       label: 'โปรโมชั่น',
       icon: IconTag,
-      iconBg: 'bg-[#FFF1F2] text-[#C81622] ring-[#E61E2A]/15',
+      tileStyle:
+        'bg-gradient-to-br from-[#FF3B47] to-[#D91620] text-white shadow-[0_6px_14px_rgba(230,30,42,0.32)]',
       onClick: onOpenAllPromos,
     },
     {
       id: 'missions',
       label: 'ภารกิจสะสม',
       icon: IconTarget,
-      iconBg: 'bg-amber-50 text-amber-700 ring-amber-200/80',
+      tileStyle:
+        'bg-gradient-to-br from-[#FFB020] to-[#EA580C] text-white shadow-[0_6px_14px_rgba(234,88,12,0.30)]',
       onClick: () => setActiveModal('missions'),
     },
     {
       id: 'branches',
       label: 'เตือนใจใกล้ฉัน',
       icon: IconStore,
-      iconBg: 'bg-[#E9F7EF] text-[#027A36] ring-[#04A148]/20',
+      tileStyle:
+        'bg-gradient-to-br from-[#06B853] to-[#027A36] text-white shadow-[0_6px_14px_rgba(4,161,72,0.32)]',
       onClick: () => setActiveModal('branches'),
     },
     {
       id: 'history',
       label: 'ประวัติการซื้อ',
       icon: IconReceipt,
-      iconBg: 'bg-sky-50 text-sky-700 ring-sky-200/80',
+      tileStyle:
+        'bg-gradient-to-br from-[#22A7F0] to-[#0284C7] text-white shadow-[0_6px_14px_rgba(2,132,199,0.30)]',
       onClick: () => setActiveModal('history'),
     },
     {
       id: 'redeem',
       label: 'แลกแต้ม',
       icon: IconGift,
-      iconBg: 'bg-purple-50 text-purple-700 ring-purple-200/80',
+      tileStyle:
+        'bg-gradient-to-br from-[#A855F7] to-[#7E22CE] text-white shadow-[0_6px_14px_rgba(126,34,206,0.30)]',
       onClick: () => setActiveModal('redeem'),
     },
   ];
 
   return (
     <section aria-label="เมนูย่อย" className="w-full mt-4">
-      <div className="rounded-2xl bg-white px-2 py-3 tj-surface-shadow border border-[#04A148]/10">
+      <div className="rounded-[20px] bg-white px-2 py-3.5 tj-surface-shadow border border-[#04A148]/12">
         <div className="grid grid-cols-5 gap-1">
           {items.map((item) => {
             const Icon = item.icon;
@@ -90,11 +99,11 @@ export default function HomeSubMenu({ member, onOpenAllPromos }: HomeSubMenuProp
                 className="group flex flex-col items-center text-center px-0.5 py-0.5 rounded-xl active:scale-95 transition"
               >
                 <div
-                  className={`flex h-11 w-11 items-center justify-center rounded-2xl ring-1 group-hover:scale-105 transition ${item.iconBg}`}
+                  className={`flex h-11 w-11 items-center justify-center rounded-2xl group-hover:scale-105 transition ${item.tileStyle}`}
                 >
                   <Icon className="w-5 h-5" />
                 </div>
-                <span className="mt-1.5 text-[11px] font-bold text-[#143020] leading-tight tracking-tight">
+                <span className="mt-2 text-[11px] font-extrabold text-[#0C2918] leading-tight tracking-tight">
                   {item.label}
                 </span>
               </button>
@@ -104,7 +113,7 @@ export default function HomeSubMenu({ member, onOpenAllPromos }: HomeSubMenuProp
       </div>
 
       {/* Sub-Menu Detail Modal */}
-      {activeModal && (
+      {activeModal && !selectedReceipt && (
         <div
           role="dialog"
           aria-modal="true"
@@ -112,23 +121,38 @@ export default function HomeSubMenu({ member, onOpenAllPromos }: HomeSubMenuProp
           onClick={() => setActiveModal(null)}
         >
           <div
-            className="w-full max-w-md rounded-t-[28px] sm:rounded-[28px] bg-white p-5 pb-6 shadow-2xl max-h-[85vh] overflow-y-auto"
+            className="w-full max-w-md rounded-t-[24px] sm:rounded-[24px] bg-white p-5 pb-6 shadow-2xl max-h-[85vh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between pb-3.5 border-b border-gray-100">
               <div className="flex items-center gap-2.5">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#E9F7EF] text-[#027A36]">
-                  {activeModal === 'missions' && <IconTarget className="w-5 h-5 text-amber-600" />}
-                  {activeModal === 'branches' && <IconStore className="w-5 h-5 text-[#027A36]" />}
-                  {activeModal === 'history' && <IconReceipt className="w-5 h-5 text-sky-700" />}
-                  {activeModal === 'redeem' && <IconGift className="w-5 h-5 text-purple-700" />}
+                <div
+                  className={`flex h-9 w-9 items-center justify-center rounded-xl text-white ${
+                    activeModal === 'missions'
+                      ? 'bg-gradient-to-br from-[#FFB020] to-[#EA580C]'
+                      : activeModal === 'branches'
+                        ? 'bg-gradient-to-br from-[#06B853] to-[#027A36]'
+                        : activeModal === 'history'
+                          ? 'bg-gradient-to-br from-[#22A7F0] to-[#0284C7]'
+                          : 'bg-gradient-to-br from-[#A855F7] to-[#7E22CE]'
+                  }`}
+                >
+                  {activeModal === 'missions' && <IconTarget className="w-5 h-5" />}
+                  {activeModal === 'branches' && <IconStore className="w-5 h-5" />}
+                  {activeModal === 'history' && <IconReceipt className="w-5 h-5" />}
+                  {activeModal === 'redeem' && <IconGift className="w-5 h-5" />}
                 </div>
-                <h3 className="font-extrabold text-[#0C2918] text-sm">
-                  {activeModal === 'missions' && 'ภารกิจสะสม'}
-                  {activeModal === 'branches' && 'เตือนใจใกล้ฉัน'}
-                  {activeModal === 'history' && 'ประวัติการซื้อ'}
-                  {activeModal === 'redeem' && 'แลกแต้มสะสม'}
-                </h3>
+                <div>
+                  <h3 className="font-extrabold text-[#0C2918] text-sm">
+                    {activeModal === 'missions' && 'ภารกิจสะสม'}
+                    {activeModal === 'branches' && 'เตือนใจใกล้ฉัน'}
+                    {activeModal === 'history' && 'ประวัติการซื้อ'}
+                    {activeModal === 'redeem' && 'แลกแต้มสะสม'}
+                  </h3>
+                  {activeModal === 'history' && (
+                    <p className="text-[11px] text-gray-500">แตะที่รายการเพื่อดูรายละเอียดบิล</p>
+                  )}
+                </div>
               </div>
               <button
                 type="button"
@@ -207,17 +231,19 @@ export default function HomeSubMenu({ member, onOpenAllPromos }: HomeSubMenuProp
               </div>
             )}
 
-            {/* Purchase History */}
+            {/* Purchase History (Tappable to open full itemized receipt) */}
             {activeModal === 'history' && (
               <div className="py-4 space-y-2.5">
                 {PURCHASE_HISTORY_ITEMS.map((item) => (
-                  <div
+                  <button
                     key={item.id}
-                    className="rounded-2xl border border-gray-100 bg-[#F8FAF9] p-3.5"
+                    type="button"
+                    onClick={() => setSelectedReceipt(item)}
+                    className="w-full text-left rounded-2xl border border-[#04A148]/15 bg-[#F8FAF9] hover:bg-[#EFF8F2] hover:border-[#04A148]/35 active:scale-[0.99] p-3.5 transition"
                   >
-                    <div className="flex justify-between items-start">
+                    <div className="flex justify-between items-start gap-2">
                       <div>
-                        <span className="text-xs font-bold text-[#0C2918]">{item.branch}</span>
+                        <span className="text-xs font-extrabold text-[#0C2918]">{item.branch}</span>
                         <p className="text-[11px] text-gray-500 mt-0.5">{item.date}</p>
                       </div>
                       <div className="text-right">
@@ -225,11 +251,16 @@ export default function HomeSubMenu({ member, onOpenAllPromos }: HomeSubMenuProp
                         <p className="text-[11px] font-bold text-[#027A36]">{item.pointsEarned}</p>
                       </div>
                     </div>
-                    <div className="mt-2 pt-2 border-t border-gray-200/70 flex items-center justify-between text-[11px] text-gray-500">
-                      <span>ใบเสร็จ: {item.id}</span>
-                      <span>{item.itemsCount}</span>
+                    <div className="mt-2 pt-2 border-t border-gray-200/70 flex items-center justify-between text-[11px]">
+                      <span className="text-gray-500">
+                        ใบเสร็จ: {item.id} · {item.itemsCount}
+                      </span>
+                      <span className="inline-flex items-center gap-0.5 font-bold text-[#027A36]">
+                        <span>ดูบิล</span>
+                        <IconChevronRight className="w-3.5 h-3.5" />
+                      </span>
                     </div>
-                  </div>
+                  </button>
                 ))}
               </div>
             )}
@@ -291,6 +322,16 @@ export default function HomeSubMenu({ member, onOpenAllPromos }: HomeSubMenuProp
           </div>
         </div>
       )}
+
+      {/* Itemized Receipt Detail Modal */}
+      <ReceiptDetailModal
+        receipt={selectedReceipt}
+        onClose={() => {
+          setSelectedReceipt(null);
+          setActiveModal(null);
+        }}
+        onBack={() => setSelectedReceipt(null)}
+      />
     </section>
   );
 }

@@ -8,6 +8,7 @@ import {
   CouponItem,
   NOTIFICATION_ITEMS,
   PURCHASE_HISTORY_ITEMS,
+  PurchaseHistoryItem,
   REDEEM_REWARDS,
 } from '../data/memberCatalog';
 import {
@@ -16,6 +17,7 @@ import {
   formatThaiDate,
 } from '../utils/formatters';
 import CouponSection from './CouponSection';
+import ReceiptDetailModal from './ReceiptDetailModal';
 import {
   IconArrowLeft,
   IconBarcode,
@@ -52,11 +54,12 @@ export function CouponsTabView({
 
 export function PointsTabView({ member }: { member: Member }) {
   const [redeemedId, setRedeemedId] = useState<string | null>(null);
+  const [selectedReceipt, setSelectedReceipt] = useState<PurchaseHistoryItem | null>(null);
 
   return (
     <div className="space-y-4">
       {/* Points Hero */}
-      <div className="rounded-[24px] tj-card-gradient tj-card-shadow p-5 text-white relative overflow-hidden">
+      <div className="rounded-[20px] tj-card-gradient tj-card-shadow p-5 text-white relative overflow-hidden">
         <div className="pointer-events-none absolute inset-0 opacity-15 tj-card-mesh" />
         <div className="relative">
           <p className="text-xs font-semibold text-white/90">คะแนนสะสมปัจจุบัน</p>
@@ -82,7 +85,7 @@ export function PointsTabView({ member }: { member: Member }) {
             return (
               <div
                 key={reward.id}
-                className="rounded-2xl bg-white p-4 tj-surface-shadow border border-[#04A148]/12 flex items-center justify-between gap-3"
+                className="rounded-[20px] bg-white p-4 tj-surface-shadow border border-[#04A148]/12 flex items-center justify-between gap-3"
               >
                 <div className="min-w-0">
                   <span className="inline-block rounded-full bg-[#E9F7EF] px-2 py-0.5 text-[10px] font-bold text-[#027A36]">
@@ -108,24 +111,42 @@ export function PointsTabView({ member }: { member: Member }) {
         </div>
       </section>
 
-      {/* Recent Point Activity */}
+      {/* Recent Point Activity (Tappable to open itemized receipt) */}
       <section>
-        <h3 className="text-xs font-extrabold text-[#0C2918] mb-2.5 px-0.5">ประวัติการได้รับแต้มล่าสุด</h3>
-        <div className="rounded-2xl bg-white tj-surface-shadow border border-[#04A148]/10 divide-y divide-gray-100">
+        <div className="flex items-center justify-between mb-2.5 px-0.5">
+          <h3 className="text-xs font-extrabold text-[#0C2918]">ประวัติการซื้อและการได้รับแต้ม</h3>
+          <span className="text-[11px] text-gray-500">แตะเพื่อดูบิล</span>
+        </div>
+        <div className="rounded-[20px] bg-white tj-surface-shadow border border-[#04A148]/10 divide-y divide-gray-100 overflow-hidden">
           {PURCHASE_HISTORY_ITEMS.map((item) => (
-            <div key={item.id} className="p-3.5 flex items-center justify-between gap-2">
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => setSelectedReceipt(item)}
+              className="w-full p-3.5 flex items-center justify-between gap-2 text-left hover:bg-[#F5FBF7] active:bg-[#EAF6EE] transition"
+            >
               <div className="min-w-0">
                 <p className="text-xs font-bold text-[#0C2918] truncate">{item.branch}</p>
-                <p className="text-[11px] text-gray-500 mt-0.5">{item.date}</p>
+                <p className="text-[11px] text-gray-500 mt-0.5">
+                  {item.date} · {item.itemsCount}
+                </p>
               </div>
-              <div className="text-right shrink-0">
-                <span className="text-xs font-extrabold text-[#027A36]">{item.pointsEarned}</span>
-                <p className="text-[11px] text-gray-500">{item.amount}</p>
+              <div className="flex items-center gap-2 shrink-0">
+                <div className="text-right">
+                  <span className="text-xs font-extrabold text-[#027A36]">{item.pointsEarned}</span>
+                  <p className="text-[11px] text-gray-500">{item.amount}</p>
+                </div>
+                <IconChevronRight className="w-4 h-4 text-gray-400" />
               </div>
-            </div>
+            </button>
           ))}
         </div>
       </section>
+
+      <ReceiptDetailModal
+        receipt={selectedReceipt}
+        onClose={() => setSelectedReceipt(null)}
+      />
     </div>
   );
 }
@@ -233,7 +254,7 @@ export function ProfileTabView({
           <span>กลับหน้าโปรไฟล์</span>
         </button>
 
-        <section className="rounded-[24px] bg-white p-5 tj-surface-shadow border border-[#04A148]/12">
+        <section className="rounded-[20px] bg-white p-5 tj-surface-shadow border border-[#04A148]/12">
           <div className="flex items-center justify-between pb-3.5 border-b border-gray-100">
             <h2 className="text-sm font-extrabold text-[#0C2918] flex items-center gap-2">
               <span className="h-4 w-1 rounded-full bg-[#04A148]" aria-hidden="true" />
@@ -302,7 +323,7 @@ export function ProfileTabView({
   return (
     <div className="space-y-3.5">
       {/* Profile Header Card */}
-      <div className="rounded-[24px] bg-white p-5 tj-surface-shadow border border-[#04A148]/12 flex items-center gap-3.5">
+      <div className="rounded-[20px] bg-white p-5 tj-surface-shadow border border-[#04A148]/12 flex items-center gap-3.5">
         {linePictureUrl ? (
           <img
             src={linePictureUrl}
@@ -332,7 +353,7 @@ export function ProfileTabView({
       </div>
 
       {/* Profile Menu Items */}
-      <div className="rounded-[24px] bg-white tj-surface-shadow border border-[#04A148]/12 divide-y divide-gray-100 overflow-hidden">
+      <div className="rounded-[20px] bg-white tj-surface-shadow border border-[#04A148]/12 divide-y divide-gray-100 overflow-hidden">
         {/* Tap to view Member Details */}
         <button
           type="button"

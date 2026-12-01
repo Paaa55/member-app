@@ -18,15 +18,19 @@ export function LoadingView({ statusText = 'กำลังเตรียมบ
   return (
     <main className="min-h-screen tj-page-bg text-[#112418]">
       <div className="max-w-md mx-auto px-4 pt-3.5 pb-6">
-        {/* Header skeleton with real Tuenjai logo so it feels instant */}
-        <div className="flex items-center justify-between pb-3.5">
+        {/* Header skeleton with square Tuenjai logo */}
+        <div className="flex items-center justify-between pb-3.5 pt-0.5">
           <div className="flex items-center gap-2.5">
-            <TuenjaiLogo variant="header" priority />
+            <TuenjaiLogo
+              variant="icon"
+              priority
+              className="h-10 w-10 aspect-square shrink-0 rounded-xl shadow-[0_4px_12px_rgba(4,161,72,0.22)]"
+            />
             <div>
-              <p className="text-sm font-extrabold text-[#0C2918] leading-tight">
+              <p className="text-[15px] font-extrabold text-[#0C2918] leading-tight">
                 เตือนใจ Member
               </p>
-              <p className="text-[10px] font-semibold text-[#027A36]">
+              <p className="text-[11px] font-semibold text-[#027A36] mt-0.5">
                 ครบดี ถูกดี คู่ชุมชน
               </p>
             </div>
@@ -35,12 +39,11 @@ export function LoadingView({ statusText = 'กำลังเตรียมบ
         </div>
 
         {/* Membership Card Skeleton */}
-        <div className="w-full rounded-[26px] tj-card-gradient p-5 tj-card-shadow">
+        <div className="w-full rounded-[20px] tj-card-gradient p-4 tj-card-shadow">
           <div className="flex items-center justify-between">
-            <div className="h-9 w-28 rounded-xl bg-white/20 animate-pulse" />
+            <div className="h-11 w-40 rounded-xl bg-white/20 animate-pulse" />
             <div className="h-6 w-24 rounded-full bg-white/15 animate-pulse" />
           </div>
-          <div className="mt-4 h-16 rounded-2xl bg-[#013A18]/25 animate-pulse" />
           <div className="mt-3.5 h-32 rounded-2xl bg-white/95 p-4 flex flex-col items-center justify-center gap-2.5">
             <div className="h-12 w-4/5 rounded-lg bg-gray-200/80 animate-pulse" />
             <div className="h-3.5 w-36 rounded-full bg-gray-200/80 animate-pulse" />

@@ -129,6 +129,20 @@ export function normalizePhoneNumber(phone: string): string {
 }
 
 /**
+ * Extracts a clean 10-digit local Thai phone number (e.g., "0812345678") for POS 1D barcode scanning.
+ * Converts E.164 "+66812345678" -> "0812345678". Returns null if phone is empty.
+ */
+export function getMemberBarcodePhone(phone: string | null | undefined): string | null {
+  if (!phone) return null;
+  const digits = phone.replace(/\D/g, '');
+  if (!digits) return null;
+  if (digits.startsWith('66') && digits.length >= 11) {
+    return `0${digits.slice(2)}`;
+  }
+  return digits;
+}
+
+/**
  * Formats a phone number for display (e.g. "091-234-5672")
  */
 export function formatDisplayPhone(phone: string | null | undefined): string {

@@ -41,6 +41,13 @@ export interface BranchItem {
   isOpen: boolean;
 }
 
+export interface ReceiptLineItem {
+  name: string;
+  qty: number;
+  unitPrice: number;
+  totalPrice: number;
+}
+
 export interface PurchaseHistoryItem {
   id: string;
   date: string;
@@ -48,6 +55,12 @@ export interface PurchaseHistoryItem {
   amount: string;
   pointsEarned: string;
   itemsCount: string;
+  paymentMethod: string;
+  cashier: string;
+  subtotal: number;
+  discount: number;
+  netTotal: number;
+  items: ReceiptLineItem[];
 }
 
 export interface RedeemRewardItem {
@@ -240,6 +253,17 @@ export const PURCHASE_HISTORY_ITEMS: PurchaseHistoryItem[] = [
     amount: '580.00 บาท',
     pointsEarned: '+23 แต้ม',
     itemsCount: '4 รายการ',
+    paymentMethod: 'PromptPay QR',
+    cashier: 'แคชเชียร์ #03',
+    subtotal: 610,
+    discount: 30,
+    netTotal: 580,
+    items: [
+      { name: 'ข้าวหอมมะลิ 100% ถุง 5 กก.', qty: 1, unitPrice: 245, totalPrice: 245 },
+      { name: 'น้ำมันพืชปาล์ม 1 ลิตร', qty: 2, unitPrice: 52, totalPrice: 104 },
+      { name: 'ไข่ไก่สด เบอร์ 2 แพ็ก 30 ฟอง', qty: 1, unitPrice: 145, totalPrice: 145 },
+      { name: 'น้ำยาล้างจานสูตรเข้มข้น 750 มล.', qty: 2, unitPrice: 58, totalPrice: 116 },
+    ],
   },
   {
     id: 'INV-2026-0744',
@@ -247,7 +271,19 @@ export const PURCHASE_HISTORY_ITEMS: PurchaseHistoryItem[] = [
     branch: 'สาขาตลาดสดเตือนใจ',
     amount: '1,240.00 บาท',
     pointsEarned: '+49 แต้ม',
-    itemsCount: '8 รายการ',
+    itemsCount: '5 รายการ',
+    paymentMethod: 'เงินสด',
+    cashier: 'แคชเชียร์ #01',
+    subtotal: 1290,
+    discount: 50,
+    netTotal: 1240,
+    items: [
+      { name: 'เนื้อหมูสันนอกสด 1 กก.', qty: 2, unitPrice: 185, totalPrice: 370 },
+      { name: 'น้ำดื่มแพ็ก 12 ขวด (1.5 ลิตร)', qty: 3, unitPrice: 89, totalPrice: 267 },
+      { name: 'ผงซักฟอกสูตรมาตรฐาน 2,700 กรัม', qty: 1, unitPrice: 215, totalPrice: 215 },
+      { name: 'นมสดยูเอชที รสจืด แพ็ก 12 กล่อง', qty: 2, unitPrice: 149, totalPrice: 298 },
+      { name: 'ผลไม้สดตามฤดูกาล (ส้มสายน้ำผึ้ง 2 กก.)', qty: 1, unitPrice: 140, totalPrice: 140 },
+    ],
   },
   {
     id: 'INV-2026-0610',
@@ -255,7 +291,17 @@ export const PURCHASE_HISTORY_ITEMS: PurchaseHistoryItem[] = [
     branch: 'สาขาสำนักงานใหญ่ (HQ)',
     amount: '320.00 บาท',
     pointsEarned: '+12 แต้ม',
-    itemsCount: '2 รายการ',
+    itemsCount: '3 รายการ',
+    paymentMethod: 'บัตรเดบิต / เครดิต',
+    cashier: 'แคชเชียร์ #02',
+    subtotal: 320,
+    discount: 0,
+    netTotal: 320,
+    items: [
+      { name: 'กาแฟสำเร็จรูป ขวด 200 กรัม', qty: 1, unitPrice: 189, totalPrice: 189 },
+      { name: 'ขนมปังโฮลวีต แถวใหญ่', qty: 1, unitPrice: 46, totalPrice: 46 },
+      { name: 'สบู่เหลวอาบน้ำ 500 มล.', qty: 1, unitPrice: 85, totalPrice: 85 },
+    ],
   },
 ];
 

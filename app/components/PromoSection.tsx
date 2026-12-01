@@ -62,7 +62,7 @@ export default function PromoSection({
             type="button"
             onClick={() => onSelectPromo(promo)}
             aria-label={`ดูรายละเอียดโปรโมชั่น ${promo.title}`}
-            className="w-[86%] shrink-0 snap-center overflow-hidden rounded-[22px] tj-surface-shadow border border-[#04A148]/12 bg-white active:scale-[0.98] transition focus-visible:outline-2"
+            className="w-[86%] shrink-0 snap-center overflow-hidden rounded-[20px] tj-surface-shadow border border-[#04A148]/12 bg-white active:scale-[0.98] transition focus-visible:outline-2"
           >
             <img
               src={promo.image}

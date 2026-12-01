@@ -14,11 +14,16 @@ interface CouponBarcodeModalProps {
 export default function CouponBarcodeModal({ coupon, onClose }: CouponBarcodeModalProps) {
   useEffect(() => {
     if (!coupon) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
   }, [coupon, onClose]);
 
   if (!coupon) return null;
@@ -28,75 +33,71 @@ export default function CouponBarcodeModal({ coupon, onClose }: CouponBarcodeMod
       role="dialog"
       aria-modal="true"
       aria-label={`คูปอง ${coupon.title}`}
-      className="fixed inset-0 z-50 bg-[#061A0E]/95 backdrop-blur-md flex flex-col justify-between overflow-y-auto"
+      className="fixed inset-0 z-50 h-dvh w-screen bg-[#061A0E] flex flex-col overflow-y-auto overscroll-none"
     >
-      {/* Top Bar */}
-      <div className="w-full max-w-md mx-auto px-4 pt-4 pb-2 flex items-center justify-between text-white">
-        <div>
-          <p className="text-sm font-extrabold">คูปองส่วนลดเตือนใจ</p>
-          <p className="text-[11px] text-emerald-200/90">แสดงหน้าจอนี้ให้พนักงานสแกนที่แคชเชียร์</p>
-        </div>
+      {/* Edge-to-Edge Fullscreen Coupon Image flush at top (Zero white gap) */}
+      <div className="relative w-full max-w-md mx-auto shrink-0 bg-[#061A0E]">
+        <img
+          src={coupon.image}
+          alt={coupon.title}
+          className="block w-full aspect-[640/240] object-cover"
+        />
+
+        {/* Floating Close Button overlaid cleanly on top-right */}
         <button
           type="button"
           onClick={onClose}
           aria-label="ปิดหน้าต่างคูปอง"
-          className="rounded-full bg-white/15 p-2 text-white hover:bg-white/25 transition"
+          className="absolute right-3 top-[max(0.75rem,env(safe-area-inset-top))] z-10 rounded-full bg-black/55 p-2 text-white backdrop-blur-md hover:bg-black/75 active:scale-95 transition shadow-md"
         >
           <IconClose className="w-5 h-5" />
         </button>
       </div>
 
-      {/* Main Fullscreen Coupon Image + Barcode */}
-      <div className="w-full max-w-md mx-auto px-4 py-3 flex-1 flex flex-col justify-center gap-4">
-        {/* Full-width Coupon Artwork */}
-        <div className="overflow-hidden rounded-[24px] shadow-[0_16px_40px_rgba(0,0,0,0.45)] ring-1 ring-white/20 bg-white">
-          <img
-            src={coupon.image}
-            alt={coupon.title}
-            className="block w-full aspect-[640/240] object-cover"
-          />
-        </div>
+      {/* Seamless White Barcode Sheet Filling Remaining Viewport */}
+      <div className="w-full max-w-md mx-auto flex-1 bg-white rounded-t-[24px] -mt-3 relative z-10 px-5 pt-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] flex flex-col justify-between shadow-[0_-10px_30px_rgba(0,0,0,0.3)]">
+        <div>
+          <div className="text-center">
+            <span className="inline-block rounded-full bg-[#E9F7EF] px-3 py-0.5 text-[11px] font-bold text-[#027A36]">
+              แสดงหน้าจอนี้ให้พนักงานสแกนที่แคชเชียร์
+            </span>
+            <h2 className="text-base font-extrabold text-[#0C2918] mt-2">{coupon.title}</h2>
+            <p className="text-xs text-gray-500 mt-0.5">ใช้ได้ถึง {coupon.exp}</p>
+          </div>
 
-        {/* High-Contrast Scannable Barcode Plate */}
-        <div className="rounded-[24px] bg-white p-5 shadow-2xl text-center">
-          <p className="text-xs font-extrabold text-[#0C2918]">{coupon.title}</p>
-          <p className="text-[11px] text-gray-500 mt-0.5">ใช้ได้ถึง {coupon.exp}</p>
-
-          <div className="mt-4 rounded-2xl border-2 border-[#04A148]/20 bg-white px-3 py-4 flex flex-col items-center">
+          {/* High-Contrast Scannable 1D Barcode */}
+          <div className="mt-4 rounded-[20px] border-2 border-[#04A148]/22 bg-white px-4 py-5 flex flex-col items-center">
             <Barcode
               value={coupon.barcodeValue}
-              width={2.1}
-              height={78}
+              width={2.15}
+              height={84}
               displayValue={false}
               lineColor="#0B2214"
-              className="w-full h-20 max-w-[300px]"
+              className="w-full h-22 max-w-[310px]"
             />
             <p className="font-mono text-base font-extrabold tracking-[0.22em] text-[#0C2918] mt-2.5">
               {coupon.code}
             </p>
           </div>
 
-          <div className="mt-3.5 flex items-center gap-2 rounded-xl bg-amber-50 px-3 py-2 text-left border border-amber-200/70">
+          <div className="mt-3.5 flex items-center gap-2 rounded-xl bg-amber-50 px-3.5 py-2.5 text-left border border-amber-200/70">
             <IconSun className="w-4 h-4 text-amber-600 shrink-0" />
             <p className="text-[11px] text-amber-950 font-medium leading-tight">
               กรุณาเพิ่มความสว่างหน้าจอเพื่อให้เครื่องสแกนบาร์โค้ดอ่านได้ชัดเจน
             </p>
           </div>
 
-          <ul className="mt-3.5 text-left space-y-1 text-[11px] text-gray-500 border-t border-gray-100 pt-3">
+          <ul className="mt-4 text-left space-y-1.5 text-xs text-gray-600 border-t border-gray-100 pt-3.5">
             {coupon.terms.map((term, i) => (
               <li key={i}>• {term}</li>
             ))}
           </ul>
         </div>
-      </div>
 
-      {/* Bottom Close Action */}
-      <div className="w-full max-w-md mx-auto px-4 pb-5 pt-2">
         <button
           type="button"
           onClick={onClose}
-          className="w-full rounded-2xl bg-[#04A148] hover:bg-[#027A36] active:scale-[0.98] py-3.5 text-sm font-bold text-white shadow-lg transition"
+          className="mt-5 w-full rounded-2xl bg-[#027A36] hover:bg-[#025625] active:scale-[0.98] py-3.5 text-sm font-bold text-white shadow-md transition"
         >
           ปิดหน้าต่างคูปอง
         </button>

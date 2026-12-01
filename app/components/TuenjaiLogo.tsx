@@ -63,13 +63,13 @@ export default function TuenjaiLogo({
   if (variant === 'icon') {
     return (
       <div
-        className={`inline-flex items-center justify-center overflow-hidden rounded-2xl bg-[#04A148] shadow-md ring-1 ring-white/30 ${className}`}
+        className={`inline-flex aspect-square items-center justify-center overflow-hidden rounded-xl bg-[#04A148] shadow-sm ring-1 ring-[#04A148]/20 ${className}`}
       >
         <Image
           src={tuenjaiIcon}
           alt="เตือนใจ"
           priority={priority}
-          className="h-full w-full object-contain select-none"
+          className="h-full w-full object-cover select-none"
         />
       </div>
     );

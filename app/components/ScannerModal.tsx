@@ -3,10 +3,15 @@
 
 import { useEffect } from 'react';
 import { Member } from '../types/member';
-import { formatMemberCode } from '../utils/formatters';
+import {
+  formatDisplayPhone,
+  formatMemberCode,
+  getMemberBarcodePhone,
+  getMemberTier,
+} from '../utils/formatters';
 import Barcode from './Barcode';
 import TuenjaiLogo from './TuenjaiLogo';
-import { IconClose, IconSun } from './Icons';
+import { IconClose, IconCrown, IconSun } from './Icons';
 
 interface ScannerModalProps {
   isOpen: boolean;
@@ -32,8 +37,12 @@ export default function ScannerModal({
 
   if (!isOpen) return null;
 
-  const rawMemberCode = member.memberCode || member.id.slice(0, 8).toUpperCase();
-  const displayMemberCode = formatMemberCode(member.memberCode);
+  const tier = getMemberTier(member.currentPoints);
+  const barcodePhone = getMemberBarcodePhone(member.phone);
+  const barcodeValue = barcodePhone || member.memberCode || member.id.slice(0, 8).toUpperCase();
+  const barcodeDisplayLabel = barcodePhone
+    ? formatDisplayPhone(barcodePhone)
+    : formatMemberCode(member.memberCode);
 
   return (
     <div
@@ -44,7 +53,7 @@ export default function ScannerModal({
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-sm rounded-[28px] bg-white p-6 shadow-2xl text-center flex flex-col items-center border border-white/80"
+        className="relative w-full max-w-sm rounded-[24px] bg-white p-6 shadow-2xl text-center flex flex-col items-center border border-white/80"
         onClick={(e) => e.stopPropagation()}
       >
         <button
@@ -56,16 +65,16 @@ export default function ScannerModal({
           <IconClose className="w-5 h-5" />
         </button>
 
-        {/* Official Tuenjai Logo */}
-        <div className="flex flex-col items-center gap-1.5 mb-2">
-          <TuenjaiLogo variant="header" />
-          <span className="text-[11px] font-bold tracking-wider text-[#027A36] uppercase">
+        {/* Square Brand Icon + Label */}
+        <div className="flex items-center gap-2 mb-2.5">
+          <TuenjaiLogo variant="icon" className="h-8 w-8 rounded-lg" />
+          <span className="text-xs font-extrabold tracking-wide text-[#027A36]">
             บาร์โค้ดสมาชิกเตือนใจ
           </span>
         </div>
 
-        {/* Member Profile */}
-        <div className="flex items-center gap-2.5 my-2">
+        {/* Member Profile + Tier */}
+        <div className="flex items-center gap-2.5 my-1.5">
           {linePictureUrl ? (
             <img
               src={linePictureUrl}
@@ -79,16 +88,19 @@ export default function ScannerModal({
           )}
           <div className="text-left">
             <h3 className="text-sm font-bold text-[#0C2918] line-clamp-1">{member.name}</h3>
-            <span className="text-[11px] font-bold text-[#027A36]">
-              คะแนนสะสม {member.currentPoints.toLocaleString()} แต้ม
+            <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#027A36]">
+              <IconCrown className="w-3 h-3 text-amber-500" />
+              <span>{tier.name}</span>
+              <span className="text-gray-300">·</span>
+              <span>{member.currentPoints.toLocaleString()} แต้ม</span>
             </span>
           </div>
         </div>
 
-        {/* Large 1D Barcode Target */}
+        {/* Large 1D Phone Barcode Target */}
         <div className="my-3 w-full rounded-2xl border-2 border-[#04A148]/25 bg-white px-4 py-6 shadow-sm flex flex-col items-center">
           <Barcode
-            value={rawMemberCode}
+            value={barcodeValue}
             width={2.5}
             height={88}
             displayValue={false}
@@ -96,9 +108,11 @@ export default function ScannerModal({
             className="w-full h-22 max-w-[310px]"
           />
           <div className="mt-3.5 text-center">
-            <p className="text-[11px] text-gray-500 font-medium">รหัสสมาชิกสำหรับแคชเชียร์</p>
-            <p className="font-mono text-xl font-extrabold tracking-[0.25em] text-[#0C2918] mt-0.5">
-              {displayMemberCode}
+            <p className="text-[11px] text-gray-500 font-medium">
+              {barcodePhone ? 'เบอร์โทรสมาชิกสำหรับแคชเชียร์' : 'รหัสสมาชิกสำหรับแคชเชียร์'}
+            </p>
+            <p className="font-mono text-xl font-extrabold tracking-[0.22em] text-[#0C2918] mt-0.5">
+              {barcodeDisplayLabel}
             </p>
           </div>
         </div>
