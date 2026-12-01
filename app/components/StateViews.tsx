@@ -10,62 +10,78 @@ interface StateProps {
   message?: string;
 }
 
-export function LoadingView() {
+/**
+ * Single unified loading skeleton matching the exact Dashboard layout.
+ * Eliminates the jarring two-stage loading jump between LIFF init and member fetch.
+ */
+export function LoadingView({ statusText = 'กำลังเตรียมบัตรสมาชิกเตือนใจ...' }: { statusText?: string }) {
   return (
-    <main className="min-h-screen tj-page-bg flex flex-col items-center justify-center p-6">
-      <div className="w-full max-w-md flex flex-col items-center text-center space-y-5">
-        <div className="relative">
-          <TuenjaiLogo variant="hero" priority />
-          <span className="absolute -top-1.5 -right-1.5 h-4 w-4 rounded-full bg-[#E61E2A] ring-4 ring-[#EDF8F1] animate-pulse" />
+    <main className="min-h-screen tj-page-bg text-[#112418]">
+      <div className="max-w-md mx-auto px-4 pt-3.5 pb-6">
+        {/* Header skeleton with real Tuenjai logo so it feels instant */}
+        <div className="flex items-center justify-between pb-3.5">
+          <div className="flex items-center gap-2.5">
+            <TuenjaiLogo variant="header" priority />
+            <div>
+              <p className="text-sm font-extrabold text-[#0C2918] leading-tight">
+                เตือนใจ Member
+              </p>
+              <p className="text-[10px] font-semibold text-[#027A36]">
+                ครบดี ถูกดี คู่ชุมชน
+              </p>
+            </div>
+          </div>
+          <div className="h-7 w-24 rounded-full bg-[#04A148]/10 animate-pulse" />
         </div>
 
-        <div className="space-y-1">
-          <h2 className="text-base font-extrabold text-[#0C2918]">
-            เตือนใจ Member
-          </h2>
-          <p className="text-xs text-[#2E543D] font-medium">
-            กำลังเชื่อมต่อระบบ LINE MINI App...
-          </p>
+        {/* Membership Card Skeleton */}
+        <div className="w-full rounded-[26px] tj-card-gradient p-5 tj-card-shadow">
+          <div className="flex items-center justify-between">
+            <div className="h-9 w-28 rounded-xl bg-white/20 animate-pulse" />
+            <div className="h-6 w-24 rounded-full bg-white/15 animate-pulse" />
+          </div>
+          <div className="mt-4 h-16 rounded-2xl bg-[#013A18]/25 animate-pulse" />
+          <div className="mt-3.5 h-32 rounded-2xl bg-white/95 p-4 flex flex-col items-center justify-center gap-2.5">
+            <div className="h-12 w-4/5 rounded-lg bg-gray-200/80 animate-pulse" />
+            <div className="h-3.5 w-36 rounded-full bg-gray-200/80 animate-pulse" />
+          </div>
         </div>
 
-        {/* Skeleton Card Preview */}
-        <div className="w-full h-48 rounded-[28px] bg-[#04A148]/10 border border-[#04A148]/15 animate-pulse mt-2" />
+        {/* 5 Sub-menu icons skeleton */}
+        <div className="mt-4 grid grid-cols-5 gap-2">
+          {[0, 1, 2, 3, 4].map((i) => (
+            <div key={i} className="flex flex-col items-center gap-1.5">
+              <div className="h-11 w-11 rounded-2xl bg-white border border-[#04A148]/10 animate-pulse" />
+              <div className="h-2.5 w-10 rounded-full bg-[#04A148]/10 animate-pulse" />
+            </div>
+          ))}
+        </div>
+
+        {/* Promo Banner Skeleton */}
+        <div className="mt-5 space-y-2.5">
+          <div className="h-3.5 w-36 rounded-full bg-[#04A148]/15 animate-pulse" />
+          <div className="h-36 w-full rounded-2xl bg-white border border-[#04A148]/10 animate-pulse" />
+        </div>
+
+        {/* Subtle single-line loading indicator */}
+        <div className="mt-5 flex items-center justify-center gap-2 text-xs font-semibold text-[#027A36]">
+          <span className="h-3.5 w-3.5 rounded-full border-2 border-[#04A148]/25 border-t-[#04A148] animate-spin" />
+          <span>{statusText}</span>
+        </div>
       </div>
     </main>
   );
 }
 
+/** Alias kept for backwards compatibility; uses the exact same unified view */
 export function CheckingView() {
-  return (
-    <main className="min-h-screen tj-page-bg flex flex-col items-center justify-center p-6">
-      <div className="w-full max-w-md flex flex-col items-center text-center space-y-4">
-        <TuenjaiLogo variant="badge" priority />
-
-        <div className="flex items-center justify-center h-11 w-11 rounded-full bg-white tj-surface-shadow border border-[#04A148]/15">
-          <svg className="w-6 h-6 animate-spin text-[#04A148]" fill="none" viewBox="0 0 24 24" aria-hidden="true">
-            <circle className="opacity-20" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-            <path className="opacity-85" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
-          </svg>
-        </div>
-
-        <div>
-          <h2 className="text-sm font-extrabold text-[#0C2918]">
-            กำลังตรวจสอบข้อมูลสมาชิก
-          </h2>
-          <p className="text-xs text-gray-500 mt-1 font-medium">
-            กำลังยืนยันสถานะบัตรกับระบบ เตือนใจ Member...
-          </p>
-        </div>
-      </div>
-    </main>
-  );
+  return <LoadingView statusText="กำลังโหลดข้อมูลสมาชิก..." />;
 }
 
 export function LoginPromptView({ onLogin }: { onLogin: () => void }) {
   return (
     <main className="min-h-screen tj-page-bg flex items-center justify-center p-5">
       <div className="w-full max-w-md overflow-hidden bg-white rounded-[28px] tj-surface-shadow border border-[#04A148]/15 text-center">
-        {/* Brand Hero Header */}
         <div className="relative tj-card-gradient px-6 pt-8 pb-7 text-white overflow-hidden">
           <div className="pointer-events-none absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-white/30 via-[#E61E2A]/90 to-amber-300/75" />
           <div className="pointer-events-none absolute inset-0 opacity-15 tj-card-mesh" />
@@ -122,7 +138,6 @@ export function RegistrationRequiredView({
           <TuenjaiLogo variant="header" />
         </div>
 
-        {/* Profile peek */}
         <div className="relative inline-block mb-3">
           {pictureUrl ? (
             <img

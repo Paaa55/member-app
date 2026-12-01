@@ -1,0 +1,311 @@
+export interface PromoItem {
+  id: string;
+  image: string;
+  title: string;
+  subtitle: string;
+  badge: string;
+  period: string;
+  description: string;
+  highlights: string[];
+}
+
+export interface CouponItem {
+  id: string;
+  image: string;
+  title: string;
+  desc: string;
+  exp: string;
+  tag: string;
+  code: string;
+  barcodeValue: string;
+  terms: string[];
+}
+
+export interface MissionItem {
+  id: string;
+  title: string;
+  desc: string;
+  current: number;
+  target: number;
+  unit: string;
+  reward: string;
+}
+
+export interface BranchItem {
+  id: string;
+  code: string;
+  name: string;
+  address: string;
+  hours: string;
+  distance: string;
+  isOpen: boolean;
+}
+
+export interface PurchaseHistoryItem {
+  id: string;
+  date: string;
+  branch: string;
+  amount: string;
+  pointsEarned: string;
+  itemsCount: string;
+}
+
+export interface RedeemRewardItem {
+  id: string;
+  title: string;
+  desc: string;
+  pointsCost: number;
+  tag: string;
+}
+
+export interface NotificationItem {
+  id: string;
+  title: string;
+  body: string;
+  time: string;
+  category: 'promo' | 'points' | 'coupon';
+  unread?: boolean;
+}
+
+export const PROMO_ITEMS: PromoItem[] = [
+  {
+    id: 'PROMO-01',
+    image: '/images/promos/promo-1.svg',
+    title: 'ช้อปทุกวันศุกร์ รับแต้ม x2 เท่า!',
+    subtitle: 'เมื่อช้อปครบ 300 บาทขึ้นไป ทุกสาขาในเครือเตือนใจ',
+    badge: 'สมาชิกเตือนใจสุดคุ้ม',
+    period: 'วันนี้ - 31 ธ.ค. 2569',
+    description:
+      'สิทธิพิเศษสำหรับสมาชิกเตือนใจ Member เพียงแสดงบาร์โค้ดบัตรสมาชิกที่จุดชำระเงินทุกวันศุกร์ รับคะแนนสะสมคูณ 2 ทันทีแบบไม่จำกัดจำนวนครั้ง',
+    highlights: [
+      'ยอดซื้อครบ 300 บาทขึ้นไปต่อใบเสร็จ',
+      'คะแนนพิเศษเข้าบัญชีอัตโนมัติทันทีหลังชำระเงิน',
+      'ร่วมรายการทุกสาขาในเครือเตือนใจพาณิชย์',
+    ],
+  },
+  {
+    id: 'PROMO-02',
+    image: '/images/promos/promo-2.svg',
+    title: 'เทศกาลลดแรงคู่ชุมชน สูงสุด 40%',
+    subtitle: 'ข้าวสาร น้ำมันพืช ของใช้ในบ้าน ราคาพิเศษเฉพาะสมาชิก',
+    badge: 'HOT DEAL',
+    period: '1 - 31 ธ.ค. 2569',
+    description:
+      'คัดสรรสินค้าอุปโภคบริโภคจำเป็นประจำบ้าน มาลดราคาพิเศษช่วยประหยัดค่าครองชีพให้ครอบครัวสมาชิกเตือนใจตลอดทั้งเดือน',
+    highlights: [
+      'ลดทันทีที่เคาน์เตอร์เพียงสแกนบาร์โค้ดสมาชิก',
+      'สินค้าเข้าร่วมกว่า 200 รายการทั้งแผนกอาหารและของใช้',
+      'สามารถใช้ร่วมกับคูปองส่วนลดเงินสดได้ตามเงื่อนไข',
+    ],
+  },
+  {
+    id: 'PROMO-03',
+    image: '/images/promos/promo-3.svg',
+    title: 'สุขสันต์เดือนเกิด รับส่วนลด 100 บาท',
+    subtitle: 'พร้อมเครื่องดื่มเย็นฟรี 1 แก้ว ที่มุมกาแฟเตือนใจ',
+    badge: 'สิทธิพิเศษเดือนเกิด',
+    period: 'ตลอดเดือนเกิดของคุณ',
+    description:
+      'เตือนใจขอร่วมฉลองเดือนเกิดของคุณ มอบส่วนลดท้ายบิล 100 บาท เมื่อช้อปครบ 600 บาท พร้อมเครื่องดื่มกาแฟสดฟรี 1 แก้ว',
+    highlights: [
+      'กดรับสิทธิ์ได้ที่จุดบริการลูกค้าหรือแสดงบัตรสมาชิกที่แคชเชียร์',
+      'ใช้สิทธิ์ได้ 1 ครั้งภายในเดือนเกิดของสมาชิก',
+      'เฉพาะสมาชิกที่ระบุวันเกิดในระบบแล้วเท่านั้น',
+    ],
+  },
+];
+
+export const COUPON_ITEMS: CouponItem[] = [
+  {
+    id: 'CPN-01',
+    image: '/images/coupons/coupon-50.svg',
+    title: 'ส่วนลดเงินสด 50 บาท',
+    desc: 'เมื่อซื้อสินค้าในเครือเตือนใจพาณิชย์ครบ 500 บาท',
+    exp: '31 ธ.ค. 2569',
+    tag: 'ยอดนิยม',
+    code: 'TJ50OFF',
+    barcodeValue: 'TJCPN50OFF2026',
+    terms: [
+      'แสดงบาร์โค้ดคูปองนี้ให้แคชเชียร์สแกนก่อนชำระเงิน',
+      'ใช้ได้เมื่อมียอดซื้อครบ 500 บาทขึ้นไปต่อใบเสร็จ',
+      'จำกัด 1 คูปองต่อ 1 ใบเสร็จ ไม่สามารถแลกเปลี่ยนเป็นเงินสดได้',
+    ],
+  },
+  {
+    id: 'CPN-02',
+    image: '/images/coupons/coupon-coffee.svg',
+    title: 'ฟรี เครื่องดื่มกาแฟ 1 แก้ว',
+    desc: 'รับสิทธิ์เครื่องดื่มฟรีที่มุมกาแฟทุกสาขา',
+    exp: '15 ธ.ค. 2569',
+    tag: 'สมาชิกเท่านั้น',
+    code: 'TJCOFFEE',
+    barcodeValue: 'TJCPNCOFFEE26',
+    terms: [
+      'รับฟรีอเมริกาโน่ ลาเต้ หรือชาไทย ขนาดปกติ 1 แก้ว',
+      'ใช้สิทธิ์ได้ที่มุมกาแฟเตือนใจทุกสาขาที่ร่วมรายการ',
+      'แสดงบาร์โค้ดคูปองต่อพนักงานก่อนสั่งเครื่องดื่ม',
+    ],
+  },
+  {
+    id: 'CPN-03',
+    image: '/images/coupons/coupon-double.svg',
+    title: 'คะแนนสะสม x2 เท่า',
+    desc: 'สำหรับการซื้อสินค้าแผนกของใช้ในครัวเรือน',
+    exp: '31 ม.ค. 2570',
+    tag: 'โบนัสแต้ม',
+    code: 'TJDOUBLE',
+    barcodeValue: 'TJCPN2XPTS2027',
+    terms: [
+      'รับคะแนนสะสมคูณ 2 สำหรับสินค้าหมวดของใช้ในบ้าน',
+      'ไม่มีขั้นต่ำในการซื้อ ใช้ได้ 1 ครั้งตลอดรายการ',
+      'คะแนนโบนัสจะเข้าสู่ระบบทันทีหลังปิดบิล',
+    ],
+  },
+];
+
+export const MISSION_ITEMS: MissionItem[] = [
+  {
+    id: 'MSN-01',
+    title: 'ช้อปครบ 3 ครั้งในเดือนนี้',
+    desc: 'ยอดซื้อขั้นต่ำ 200 บาทต่อครั้ง เพื่อรับแต้มโบนัส',
+    current: 2,
+    target: 3,
+    unit: 'ครั้ง',
+    reward: '+50 แต้ม',
+  },
+  {
+    id: 'MSN-02',
+    title: 'สะสมยอดช้อปแผนกของสดครบ 1,500฿',
+    desc: 'ผัก ผลไม้ เนื้อสัตว์สดใหม่ทุกวันที่เตือนใจ',
+    current: 950,
+    target: 1500,
+    unit: 'บาท',
+    reward: 'คูปองลด 40฿',
+  },
+  {
+    id: 'MSN-03',
+    title: 'ชวนเพื่อนสมัคร เตือนใจ Member',
+    desc: 'รับแต้มพิเศษทันทีเมื่อเพื่อนช้อปครั้งแรก',
+    current: 0,
+    target: 1,
+    unit: 'คน',
+    reward: '+100 แต้ม',
+  },
+];
+
+export const BRANCH_ITEMS: BranchItem[] = [
+  {
+    id: 'BR-HQ',
+    code: 'HQ',
+    name: 'เตือนใจ สำนักงานใหญ่ (HQ)',
+    address: 'ถ.ชยางกูร อ.เมือง จ.อุบลราชธานี',
+    hours: '07:00 - 21:00 น.',
+    distance: '1.2 กม.',
+    isOpen: true,
+  },
+  {
+    id: 'BR-001',
+    code: 'BR001',
+    name: 'เตือนใจ สาขาเมืองอุบลราชธานี',
+    address: 'ถ.แจ้งสนิท ต.ในเมือง อ.เมือง จ.อุบลราชธานี',
+    hours: '07:00 - 21:30 น.',
+    distance: '2.8 กม.',
+    isOpen: true,
+  },
+  {
+    id: 'BR-002',
+    code: 'BR002',
+    name: 'เตือนใจ สาขาวารินชำราบ',
+    address: 'ถ.สถลมาร์ค อ.วารินชำราบ จ.อุบลราชธานี',
+    hours: '07:30 - 21:00 น.',
+    distance: '5.4 กม.',
+    isOpen: true,
+  },
+  {
+    id: 'BR-003',
+    code: 'BR003',
+    name: 'เตือนใจ สาขาเดชอุดม',
+    address: 'ถ.โชคชัย-เดชอุดม อ.เดชอุดม จ.อุบลราชธานี',
+    hours: '07:30 - 20:30 น.',
+    distance: '42 กม.',
+    isOpen: true,
+  },
+];
+
+export const PURCHASE_HISTORY_ITEMS: PurchaseHistoryItem[] = [
+  {
+    id: 'INV-2026-0891',
+    date: '25 พ.ย. 2569, 14:32 น.',
+    branch: 'สาขาสำนักงานใหญ่ (HQ)',
+    amount: '580.00 บาท',
+    pointsEarned: '+23 แต้ม',
+    itemsCount: '4 รายการ',
+  },
+  {
+    id: 'INV-2026-0744',
+    date: '18 พ.ย. 2569, 11:15 น.',
+    branch: 'สาขาตลาดสดเตือนใจ',
+    amount: '1,240.00 บาท',
+    pointsEarned: '+49 แต้ม',
+    itemsCount: '8 รายการ',
+  },
+  {
+    id: 'INV-2026-0610',
+    date: '02 พ.ย. 2569, 17:50 น.',
+    branch: 'สาขาสำนักงานใหญ่ (HQ)',
+    amount: '320.00 บาท',
+    pointsEarned: '+12 แต้ม',
+    itemsCount: '2 รายการ',
+  },
+];
+
+export const REDEEM_REWARDS: RedeemRewardItem[] = [
+  {
+    id: 'RWD-01',
+    title: 'ส่วนลดเงินสด 20 บาท',
+    desc: 'ใช้เป็นส่วนลดท้ายบิลได้ทันที ไม่มีขั้นต่ำ',
+    pointsCost: 200,
+    tag: 'คุ้มสุด',
+  },
+  {
+    id: 'RWD-02',
+    title: 'ส่วนลดเงินสด 50 บาท',
+    desc: 'ใช้เป็นส่วนลดท้ายบิลเมื่อช้อปครบ 200 บาท',
+    pointsCost: 450,
+    tag: 'แนะนำ',
+  },
+  {
+    id: 'RWD-03',
+    title: 'ถุงผ้าลดโลกร้อน เตือนใจ',
+    desc: 'รับของที่ระลึกที่จุดบริการลูกค้าทุกสาขา',
+    pointsCost: 800,
+    tag: 'ของพรีเมียม',
+  },
+];
+
+export const NOTIFICATION_ITEMS: NotificationItem[] = [
+  {
+    id: 'NTF-01',
+    title: 'คุณได้รับคูปองส่วนลด 50 บาทใหม่!',
+    body: 'แตะดูคูปองและเปิดบาร์โค้ดใช้สิทธิ์ได้ที่เคาน์เตอร์ทุกสาขาถึง 31 ธ.ค. 69',
+    time: '2 ชั่วโมงที่แล้ว',
+    category: 'coupon',
+    unread: true,
+  },
+  {
+    id: 'NTF-02',
+    title: 'ได้รับ +23 แต้ม จากการช้อปที่สาขาสำนักงานใหญ่',
+    body: 'เลขที่ใบเสร็จ INV-2026-0891 ยอดซื้อ 580.00 บาท',
+    time: 'เมื่อวานนี้',
+    category: 'points',
+    unread: true,
+  },
+  {
+    id: 'NTF-03',
+    title: 'ศุกร์นี้ช้อปสุดคุ้ม รับแต้ม x2 เท่า',
+    body: 'ช้อปครบ 300 บาทขึ้นไป สแกนบาร์โค้ดสมาชิกเพื่อรับแต้มคูณ 2 ทันที',
+    time: '3 วันที่แล้ว',
+    category: 'promo',
+    unread: false,
+  },
+];

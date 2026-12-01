@@ -8,7 +8,7 @@
   --tj-green-soft: #E9F7EF;
   --tj-red: #E61E2A;
   --tj-red-soft: #FFF1F2;
-  --background: #F3F8F4;
+  --background: #F2F7F4;
   --foreground: #112418;
   --in-oklab: ;
   --in-oklch: ;
@@ -34,20 +34,25 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Warm bright community retail page backdrop */
+/* Seamless white top edge fading gently into soft mint-gray for LINE LIFF header integration */
 .tj-page-bg {
-  background-color: var(--background);
-  background-image:
-    radial-gradient(ellipse 90% 42% at 50% -6%, color-mix(in oklab, var(--tj-green) 14%, transparent), transparent 72%),
-    linear-gradient(to bottom var(--in-oklab), #EDF8F1 0%, #F4F8F5 38%, #F6F8F6 100%);
+  background-color: #F2F7F4;
+  background-image: linear-gradient(
+    to bottom var(--in-oklab),
+    #FFFFFF 0%,
+    #FFFFFF 8%,
+    #F8FCF9 22%,
+    #F2F7F4 48%,
+    #EFF5F1 100%
+  );
 }
 
-/* Signature Tuenjai emerald membership card gradient (starts at exact #04A148 to blend seamlessly with the logo) */
+/* Signature Tuenjai emerald membership card gradient (starts at exact #04A148 to blend with logo) */
 .tj-card-gradient {
   background: linear-gradient(
     140deg var(--in-oklab),
     #04A148 0%,
-    #038A3E 48%,
+    #038A3E 52%,
     #02662D 100%
   );
 }
@@ -62,14 +67,14 @@ body {
 .tj-card-shadow {
   box-shadow:
     0 2px 6px rgba(2, 86, 37, 0.08),
-    0 14px 32px -6px rgba(4, 161, 72, 0.28),
-    0 24px 48px -12px rgba(2, 86, 37, 0.22);
+    0 14px 30px -6px rgba(4, 161, 72, 0.25),
+    0 22px 44px -12px rgba(2, 86, 37, 0.18);
 }
 
 .tj-surface-shadow {
   box-shadow:
     0 1px 2px rgba(17, 36, 24, 0.04),
-    0 8px 24px -6px rgba(4, 161, 72, 0.08);
+    0 6px 20px -6px rgba(4, 161, 72, 0.08);
 }
 
 /* Accessible focus ring across interactive controls */
@@ -85,7 +90,7 @@ body {
   }
 }
 
-/* Custom scrollbar hiding for horizontal tabs */
+/* Custom scrollbar hiding for horizontal carousels */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }

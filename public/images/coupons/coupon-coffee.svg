@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" width="640" height="240">
+  <defs>
+    <linearGradient id="cbg2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E61E2A"/>
+      <stop offset="100%" stop-color="#B0101B"/>
+    </linearGradient>
+    <mask id="ticket2">
+      <rect width="640" height="240" rx="24" fill="white"/>
+      <circle cx="212" cy="0" r="18" fill="black"/>
+      <circle cx="212" cy="240" r="18" fill="black"/>
+    </mask>
+  </defs>
+  <g mask="url(#ticket2)">
+    <rect x="0" y="0" width="212" height="240" fill="url(#cbg2)"/>
+    <rect x="212" y="0" width="428" height="240" fill="#FFFFFF"/>
+    <rect x="212" y="0" width="428" height="240" fill="none" stroke="#E61E2A" stroke-opacity="0.18" stroke-width="2"/>
+    <line x1="212" y1="24" x2="212" y2="216" stroke="#E61E2A" stroke-opacity="0.3" stroke-width="2.5" stroke-dasharray="7 7"/>
+    <rect x="34" y="26" width="144" height="28" rx="14" fill="#04A148"/>
+    <text x="106" y="45" text-anchor="middle" fill="#FFFFFF" font-family="'Noto Sans Thai','Sukhumvit Set',sans-serif" font-size="14" font-weight="800">ฟรี! สิทธิพิเศษ</text>
+    <text x="106" y="130" text-anchor="middle" fill="#FFFFFF" font-family="'Noto Sans Thai','Sukhumvit Set',sans-serif" font-size="52" font-weight="900">FREE</text>
+    <text x="106" y="170" text-anchor="middle" fill="#FFE066" font-family="'Noto Sans Thai','Sukhumvit Set',sans-serif" font-size="18" font-weight="800">กาแฟสด 1 แก้ว</text>
+    <text x="106" y="198" text-anchor="middle" fill="#FFE4E6" font-family="'Noto Sans Thai','Sukhumvit Set',sans-serif" font-size="13" font-weight="600">มุมกาแฟเตือนใจ</text>
+    <rect x="240" y="28" width="118" height="26" rx="13" fill="#FEF3C7"/>
+    <text x="299" y="46" text-anchor="middle" fill="#92400E" font-family="'Noto Sans Thai','Sukhumvit Set',sans-serif" font-size="13" font-weight="800">สมาชิกเท่านั้น</text>
+    <text x="240" y="96" fill="#0C2918" font-family="'Noto Sans Thai','Sukhumvit Set',sans-serif" font-size="28" font-weight="800">ฟรี เครื่องดื่มกาแฟ 1 แก้ว</text>
+    <text x="240" y="130" fill="#4B5563" font-family="'Noto Sans Thai','Sukhumvit Set',sans-serif" font-size="17" font-weight="500">เลือกได้ทั้งร้อนหรือเย็น ที่มุมกาแฟเตือนใจทุกสาขา</text>
+    <text x="240" y="160" fill="#6B7280" font-family="'Noto Sans Thai','Sukhumvit Set',sans-serif" font-size="15" font-weight="500">ใช้ได้ถึง 15 ธ.ค. 2569 · 1 สิทธิ์/สมาชิก</text>
+    <rect x="240" y="180" width="194" height="38" rx="19" fill="#FFF1F2"/>
+    <text x="337" y="204" text-anchor="middle" fill="#C81622" font-family="'Noto Sans Thai','Sukhumvit Set',sans-serif" font-size="15" font-weight="800">แตะเพื่อเปิดบาร์โค้ดใช้สิทธิ์</text>
+  </g>
+</svg>

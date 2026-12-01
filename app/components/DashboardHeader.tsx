@@ -15,7 +15,7 @@ export default function DashboardHeader({
   onRefresh,
 }: DashboardHeaderProps) {
   return (
-    <header className="w-full flex items-center justify-between gap-2 pb-4">
+    <header className="w-full flex items-center justify-between gap-2 pb-3">
       {/* Tuenjai Brand Logo & Label */}
       <div className="flex items-center gap-2.5 min-w-0">
         <TuenjaiLogo variant="header" priority />

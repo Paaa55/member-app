@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" width="640" height="240">
+  <defs>
+    <linearGradient id="cbg1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#04A148"/>
+      <stop offset="100%" stop-color="#026E30"/>
+    </linearGradient>
+    <mask id="ticket1">
+      <rect width="640" height="240" rx="24" fill="white"/>
+      <circle cx="212" cy="0" r="18" fill="black"/>
+      <circle cx="212" cy="240" r="18" fill="black"/>
+    </mask>
+  </defs>
+  <g mask="url(#ticket1)">
+    <!-- Left emerald stub -->
+    <rect x="0" y="0" width="212" height="240" fill="url(#cbg1)"/>
+    <!-- Right crisp white panel -->
+    <rect x="212" y="0" width="428" height="240" fill="#FFFFFF"/>
+    <rect x="212" y="0" width="428" height="240" fill="none" stroke="#04A148" stroke-opacity="0.18" stroke-width="2"/>
+    <!-- Dashed tear line -->
+    <line x1="212" y1="24" x2="212" y2="216" stroke="#04A148" stroke-opacity="0.3" stroke-width="2.5" stroke-dasharray="7 7"/>
+    <!-- Left content -->
+    <rect x="28" y="26" width="110" height="28" rx="14" fill="#E61E2A"/>
+    <text x="83" y="45" text-anchor="middle" fill="#FFFFFF" font-family="'Noto Sans Thai','Sukhumvit Set',sans-serif" font-size="14" font-weight="800">คูปองส่วนลด</text>
+    <text x="106" y="132" text-anchor="middle" fill="#FFE066" font-family="'Noto Sans Thai','Sukhumvit Set',sans-serif" font-size="64" font-weight="900">50฿</text>
+    <text x="106" y="172" text-anchor="middle" fill="#FFFFFF" font-family="'Noto Sans Thai','Sukhumvit Set',sans-serif" font-size="17" font-weight="700">เตือนใจ Member</text>
+    <text x="106" y="198" text-anchor="middle" fill="#BBF7D0" font-family="'Noto Sans Thai','Sukhumvit Set',sans-serif" font-size="13" font-weight="600">ครบดี ถูกดี คู่ชุมชน</text>
+    <!-- Right content -->
+    <rect x="240" y="28" width="96" height="26" rx="13" fill="#FFF1F2"/>
+    <text x="288" y="46" text-anchor="middle" fill="#C81622" font-family="'Noto Sans Thai','Sukhumvit Set',sans-serif" font-size="13" font-weight="800">ยอดนิยม</text>
+    <text x="240" y="96" fill="#0C2918" font-family="'Noto Sans Thai','Sukhumvit Set',sans-serif" font-size="28" font-weight="800">ส่วนลดเงินสด 50 บาท</text>
+    <text x="240" y="130" fill="#4B5563" font-family="'Noto Sans Thai','Sukhumvit Set',sans-serif" font-size="17" font-weight="500">เมื่อซื้อสินค้าในเครือเตือนใจครบ 500 บาทขึ้นไป</text>
+    <text x="240" y="160" fill="#6B7280" font-family="'Noto Sans Thai','Sukhumvit Set',sans-serif" font-size="15" font-weight="500">ใช้ได้ถึง 31 ธ.ค. 2569 · ทุกสาขา</text>
+    <!-- Bottom CTA bar -->
+    <rect x="240" y="180" width="194" height="38" rx="19" fill="#E9F7EF"/>
+    <text x="337" y="204" text-anchor="middle" fill="#027A36" font-family="'Noto Sans Thai','Sukhumvit Set',sans-serif" font-size="15" font-weight="800">แตะเพื่อเปิดบาร์โค้ดใช้สิทธิ์</text>
+  </g>
+</svg>

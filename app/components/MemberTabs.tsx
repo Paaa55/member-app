@@ -1,0 +1,397 @@
+/* eslint-disable @next/next/no-img-element */
+'use client';
+
+import { useState } from 'react';
+import { Member } from '../types/member';
+import {
+  COUPON_ITEMS,
+  CouponItem,
+  NOTIFICATION_ITEMS,
+  PURCHASE_HISTORY_ITEMS,
+  REDEEM_REWARDS,
+} from '../data/memberCatalog';
+import {
+  formatDisplayPhone,
+  formatMemberCode,
+  formatThaiDate,
+} from '../utils/formatters';
+import CouponSection from './CouponSection';
+import {
+  IconArrowLeft,
+  IconBarcode,
+  IconBell,
+  IconChevronRight,
+  IconCoins,
+  IconIdCard,
+  IconRefresh,
+  IconTag,
+  IconTicket,
+} from './Icons';
+
+export function CouponsTabView({
+  onSelectCoupon,
+}: {
+  onSelectCoupon: (coupon: CouponItem) => void;
+}) {
+  return (
+    <div className="space-y-3">
+      <div className="flex items-center justify-between px-0.5">
+        <div>
+          <h2 className="text-base font-extrabold text-[#0C2918]">คูปองของฉัน</h2>
+          <p className="text-xs text-gray-500">แตะที่คูปองเพื่อเปิดภาพเต็มจอพร้อมบาร์โค้ดสแกน</p>
+        </div>
+        <span className="rounded-full bg-[#FFF1F2] border border-[#E61E2A]/15 px-3 py-1 text-xs font-extrabold text-[#C81622]">
+          {COUPON_ITEMS.length} ใบ
+        </span>
+      </div>
+
+      <CouponSection onSelectCoupon={onSelectCoupon} showHeader={false} />
+    </div>
+  );
+}
+
+export function PointsTabView({ member }: { member: Member }) {
+  const [redeemedId, setRedeemedId] = useState<string | null>(null);
+
+  return (
+    <div className="space-y-4">
+      {/* Points Hero */}
+      <div className="rounded-[24px] tj-card-gradient tj-card-shadow p-5 text-white relative overflow-hidden">
+        <div className="pointer-events-none absolute inset-0 opacity-15 tj-card-mesh" />
+        <div className="relative">
+          <p className="text-xs font-semibold text-white/90">คะแนนสะสมปัจจุบัน</p>
+          <div className="mt-1 flex items-baseline gap-1.5">
+            <span className="text-4xl font-black text-[#FFE066] tabular-nums">
+              {member.currentPoints.toLocaleString()}
+            </span>
+            <span className="text-sm font-bold text-white/95">แต้ม</span>
+          </div>
+          <p className="text-xs text-emerald-100/95 mt-2">
+            เทียบเท่าส่วนลดเงินสด {(member.currentPoints * 0.1).toFixed(0)} บาท · ยอดซื้อ 25 บาท = 1 แต้ม
+          </p>
+        </div>
+      </div>
+
+      {/* Redeem Rewards */}
+      <section>
+        <h3 className="text-xs font-extrabold text-[#0C2918] mb-2.5 px-0.5">แลกของรางวัลด้วยคะแนน</h3>
+        <div className="space-y-2.5">
+          {REDEEM_REWARDS.map((reward) => {
+            const canRedeem = member.currentPoints >= reward.pointsCost;
+            const isDone = redeemedId === reward.id;
+            return (
+              <div
+                key={reward.id}
+                className="rounded-2xl bg-white p-4 tj-surface-shadow border border-[#04A148]/12 flex items-center justify-between gap-3"
+              >
+                <div className="min-w-0">
+                  <span className="inline-block rounded-full bg-[#E9F7EF] px-2 py-0.5 text-[10px] font-bold text-[#027A36]">
+                    {reward.tag}
+                  </span>
+                  <h4 className="text-xs font-extrabold text-[#0C2918] mt-1">{reward.title}</h4>
+                  <p className="text-[11px] text-gray-500 mt-0.5">{reward.desc}</p>
+                  <p className="text-xs font-extrabold text-[#027A36] mt-1">
+                    {reward.pointsCost.toLocaleString()} แต้ม
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  disabled={!canRedeem || isDone}
+                  onClick={() => setRedeemedId(reward.id)}
+                  className="shrink-0 rounded-xl bg-[#027A36] hover:bg-[#025625] disabled:bg-gray-200 disabled:text-gray-500 text-white px-3.5 py-2 text-xs font-bold transition active:scale-95"
+                >
+                  {isDone ? 'แลกแล้ว' : canRedeem ? 'แลกแต้ม' : 'แต้มไม่พอ'}
+                </button>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Recent Point Activity */}
+      <section>
+        <h3 className="text-xs font-extrabold text-[#0C2918] mb-2.5 px-0.5">ประวัติการได้รับแต้มล่าสุด</h3>
+        <div className="rounded-2xl bg-white tj-surface-shadow border border-[#04A148]/10 divide-y divide-gray-100">
+          {PURCHASE_HISTORY_ITEMS.map((item) => (
+            <div key={item.id} className="p-3.5 flex items-center justify-between gap-2">
+              <div className="min-w-0">
+                <p className="text-xs font-bold text-[#0C2918] truncate">{item.branch}</p>
+                <p className="text-[11px] text-gray-500 mt-0.5">{item.date}</p>
+              </div>
+              <div className="text-right shrink-0">
+                <span className="text-xs font-extrabold text-[#027A36]">{item.pointsEarned}</span>
+                <p className="text-[11px] text-gray-500">{item.amount}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}
+
+export function NotificationsTabView({
+  readIds,
+  onMarkRead,
+  onOpenCoupons,
+}: {
+  readIds: string[];
+  onMarkRead: (id: string) => void;
+  onOpenCoupons: () => void;
+}) {
+  return (
+    <div className="space-y-3">
+      <div className="px-0.5">
+        <h2 className="text-base font-extrabold text-[#0C2918]">แจ้งเตือน</h2>
+        <p className="text-xs text-gray-500">ข่าวสารโปรโมชั่น คูปอง และคะแนนสะสมของคุณ</p>
+      </div>
+
+      <div className="space-y-2.5">
+        {NOTIFICATION_ITEMS.map((item) => {
+          const isUnread = item.unread && !readIds.includes(item.id);
+          return (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => {
+                onMarkRead(item.id);
+                if (item.category === 'coupon') onOpenCoupons();
+              }}
+              className={`w-full text-left rounded-2xl p-4 tj-surface-shadow border transition active:scale-[0.99] flex items-start gap-3 ${
+                isUnread
+                  ? 'bg-[#F3FBF6] border-[#04A148]/25'
+                  : 'bg-white border-[#04A148]/10'
+              }`}
+            >
+              <div
+                className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
+                  item.category === 'coupon'
+                    ? 'bg-[#FFF1F2] text-[#C81622]'
+                    : item.category === 'points'
+                      ? 'bg-amber-50 text-amber-700'
+                      : 'bg-[#E9F7EF] text-[#027A36]'
+                }`}
+              >
+                {item.category === 'coupon' && <IconTicket className="w-5 h-5" />}
+                {item.category === 'points' && <IconCoins className="w-5 h-5" />}
+                {item.category === 'promo' && <IconTag className="w-5 h-5" />}
+              </div>
+
+              <div className="flex-1 min-w-0">
+                <div className="flex items-start justify-between gap-2">
+                  <h3 className="text-xs font-extrabold text-[#0C2918] leading-snug">
+                    {item.title}
+                  </h3>
+                  {isUnread && (
+                    <span className="mt-1 h-2 w-2 rounded-full bg-[#E61E2A] shrink-0" />
+                  )}
+                </div>
+                <p className="text-[11px] text-gray-600 mt-1 leading-relaxed">{item.body}</p>
+                <p className="text-[10px] text-gray-400 font-semibold mt-1.5 flex items-center gap-1">
+                  <IconBell className="w-3 h-3" />
+                  <span>{item.time}</span>
+                </p>
+              </div>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+export function ProfileTabView({
+  member,
+  linePictureUrl,
+  lineDisplayName,
+  onOpenScanner,
+  onRefresh,
+  isRefreshing,
+}: {
+  member: Member;
+  linePictureUrl?: string;
+  lineDisplayName?: string;
+  onOpenScanner: () => void;
+  onRefresh: () => void;
+  isRefreshing: boolean;
+}) {
+  const [showMemberInfo, setShowMemberInfo] = useState(false);
+
+  const displayMemberCode = formatMemberCode(member.memberCode);
+  const formattedCreatedDate = formatThaiDate(member.createdAt);
+
+  // Drill-down view: ข้อมูลสมาชิก (must be tapped from Profile to view)
+  if (showMemberInfo) {
+    return (
+      <div className="space-y-3.5">
+        <button
+          type="button"
+          onClick={() => setShowMemberInfo(false)}
+          className="inline-flex items-center gap-1.5 text-xs font-bold text-[#027A36] hover:text-[#025625] py-1 px-2 -ml-2 rounded-xl hover:bg-[#E9F7EF] transition"
+        >
+          <IconArrowLeft className="w-4 h-4" />
+          <span>กลับหน้าโปรไฟล์</span>
+        </button>
+
+        <section className="rounded-[24px] bg-white p-5 tj-surface-shadow border border-[#04A148]/12">
+          <div className="flex items-center justify-between pb-3.5 border-b border-gray-100">
+            <h2 className="text-sm font-extrabold text-[#0C2918] flex items-center gap-2">
+              <span className="h-4 w-1 rounded-full bg-[#04A148]" aria-hidden="true" />
+              <span>ข้อมูลสมาชิก</span>
+            </h2>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E9F7EF] px-2.5 py-0.5 text-[10px] font-bold text-[#027A36]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#04A148]" />
+              {member.status === 'ACTIVE' ? 'สถานะปกติ' : member.status}
+            </span>
+          </div>
+
+          <dl className="mt-2 divide-y divide-gray-100 text-xs">
+            <div className="flex items-center justify-between py-3">
+              <dt className="text-gray-500">ชื่อสมาชิก</dt>
+              <dd className="font-bold text-[#0C2918]">{member.name}</dd>
+            </div>
+
+            <div className="flex items-center justify-between py-3">
+              <dt className="text-gray-500">รหัสสมาชิก</dt>
+              <dd className="font-mono font-bold text-[#027A36] tracking-wider">
+                {displayMemberCode}
+              </dd>
+            </div>
+
+            {member.phone && (
+              <div className="flex items-center justify-between py-3">
+                <dt className="text-gray-500">เบอร์โทรศัพท์</dt>
+                <dd className="font-mono font-semibold text-[#183524]">
+                  {formatDisplayPhone(member.phone)}
+                </dd>
+              </div>
+            )}
+
+            <div className="flex items-center justify-between py-3">
+              <dt className="text-gray-500">วันที่สมัครสมาชิก</dt>
+              <dd className="font-semibold text-[#183524]">{formattedCreatedDate}</dd>
+            </div>
+
+            <div className="flex items-center justify-between py-3">
+              <dt className="text-gray-500">สถานะบัตร</dt>
+              <dd className="font-bold text-[#027A36]">{member.status}</dd>
+            </div>
+
+            <div className="flex items-center justify-between py-3">
+              <dt className="text-gray-500">สาขาหลัก</dt>
+              <dd className="font-semibold text-[#183524]">
+                {member.homeBranchCode || 'สาขาสำนักงานใหญ่ (HQ)'}
+              </dd>
+            </div>
+
+            <div className="flex items-center justify-between py-3">
+              <dt className="text-gray-500">ช่องทางเชื่อมต่อ</dt>
+              <dd className="inline-flex items-center gap-1.5 font-bold text-[#049940]">
+                <svg className="w-3.5 h-3.5 fill-[#06C755]" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 2C6.48 2 2 5.82 2 10.53c0 4.22 3.59 7.74 8.44 8.41.33.07.78.22.89.51.1.26.07.67.03.93l-.15.9c-.05.28-.22 1.11.97.6 1.19-.5 6.44-3.8 8.79-6.5C22.42 13.78 22 12.22 22 10.53 22 5.82 17.52 2 12 2z" />
+                </svg>
+                LINE MINI App
+              </dd>
+            </div>
+          </dl>
+        </section>
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-3.5">
+      {/* Profile Header Card */}
+      <div className="rounded-[24px] bg-white p-5 tj-surface-shadow border border-[#04A148]/12 flex items-center gap-3.5">
+        {linePictureUrl ? (
+          <img
+            src={linePictureUrl}
+            alt={member.name}
+            className="h-16 w-16 rounded-full object-cover ring-2 ring-[#04A148] shrink-0"
+          />
+        ) : (
+          <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#04A148] text-white font-extrabold text-xl shrink-0">
+            {member.name.charAt(0) || 'ต'}
+          </div>
+        )}
+
+        <div className="min-w-0 flex-1">
+          <h2 className="text-base font-extrabold text-[#0C2918] truncate">{member.name}</h2>
+          {lineDisplayName && lineDisplayName !== member.name && (
+            <p className="text-xs text-gray-500 truncate">LINE: {lineDisplayName}</p>
+          )}
+          <div className="mt-1.5 flex items-center gap-2">
+            <span className="font-mono text-xs font-bold text-[#027A36] bg-[#E9F7EF] px-2.5 py-0.5 rounded-full">
+              {displayMemberCode}
+            </span>
+            <span className="text-xs font-bold text-amber-700">
+              {member.currentPoints.toLocaleString()} แต้ม
+            </span>
+          </div>
+        </div>
+      </div>
+
+      {/* Profile Menu Items */}
+      <div className="rounded-[24px] bg-white tj-surface-shadow border border-[#04A148]/12 divide-y divide-gray-100 overflow-hidden">
+        {/* Tap to view Member Details */}
+        <button
+          type="button"
+          onClick={() => setShowMemberInfo(true)}
+          className="w-full px-4 py-3.5 flex items-center justify-between hover:bg-[#F6FBF8] active:bg-[#EDF7F1] transition text-left"
+        >
+          <div className="flex items-center gap-3">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E9F7EF] text-[#027A36]">
+              <IconIdCard className="w-5 h-5" />
+            </div>
+            <div>
+              <p className="text-xs font-extrabold text-[#0C2918]">ข้อมูลสมาชิก</p>
+              <p className="text-[11px] text-gray-500">ดูรหัสสมาชิก สาขาหลัก และวันที่สมัคร</p>
+            </div>
+          </div>
+          <IconChevronRight className="w-4 h-4 text-gray-400" />
+        </button>
+
+        {/* Open Barcode Scanner */}
+        <button
+          type="button"
+          onClick={onOpenScanner}
+          className="w-full px-4 py-3.5 flex items-center justify-between hover:bg-[#F6FBF8] active:bg-[#EDF7F1] transition text-left"
+        >
+          <div className="flex items-center gap-3">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-50 text-amber-700">
+              <IconBarcode className="w-5 h-5" />
+            </div>
+            <div>
+              <p className="text-xs font-extrabold text-[#0C2918]">แสดงบาร์โค้ดสมาชิก</p>
+              <p className="text-[11px] text-gray-500">เปิดบาร์โค้ดเต็มจอสำหรับแคชเชียร์สแกน</p>
+            </div>
+          </div>
+          <IconChevronRight className="w-4 h-4 text-gray-400" />
+        </button>
+
+        {/* Refresh Member Data */}
+        <button
+          type="button"
+          onClick={onRefresh}
+          disabled={isRefreshing}
+          className="w-full px-4 py-3.5 flex items-center justify-between hover:bg-[#F6FBF8] active:bg-[#EDF7F1] transition text-left disabled:opacity-50"
+        >
+          <div className="flex items-center gap-3">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-50 text-sky-700">
+              <div className={isRefreshing ? 'animate-spin' : ''}>
+                <IconRefresh className="w-5 h-5" />
+              </div>
+            </div>
+            <div>
+              <p className="text-xs font-extrabold text-[#0C2918]">อัปเดตข้อมูลสมาชิก</p>
+              <p className="text-[11px] text-gray-500">
+                {isRefreshing ? 'กำลังโหลดข้อมูลล่าสุด...' : 'ซิงก์คะแนนและข้อมูลบัตรล่าสุด'}
+              </p>
+            </div>
+          </div>
+          <IconChevronRight className="w-4 h-4 text-gray-400" />
+        </button>
+      </div>
+    </div>
+  );
+}

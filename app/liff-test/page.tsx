@@ -3,15 +3,23 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useLiff } from '../components/LiffProvider';
 import { Member, LineLoginResponse } from '../types/member';
+import { COUPON_ITEMS, CouponItem, NOTIFICATION_ITEMS, PromoItem } from '../data/memberCatalog';
 import MembershipCard from '../components/MembershipCard';
-import QuickActions from '../components/QuickActions';
-import MemberInfoSection from '../components/MemberInfoSection';
+import HomeSubMenu from '../components/HomeSubMenu';
+import PromoSection from '../components/PromoSection';
+import CouponSection from '../components/CouponSection';
+import CouponBarcodeModal from '../components/CouponBarcodeModal';
 import ScannerModal from '../components/ScannerModal';
-import SecurityNoticeModal from '../components/SecurityNoticeModal';
 import DashboardHeader from '../components/DashboardHeader';
+import BottomNav, { MainTabId } from '../components/BottomNav';
+import {
+  CouponsTabView,
+  NotificationsTabView,
+  PointsTabView,
+  ProfileTabView,
+} from '../components/MemberTabs';
 import {
   LoadingView,
-  CheckingView,
   LoginPromptView,
   RegistrationRequiredView,
   ApiErrorView,
@@ -29,16 +37,18 @@ export default function LiffTestPage() {
     setAccessToken,
   } = useLiff();
 
-  const [checking, setChecking] = useState(false);
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [member, setMember] = useState<Member | null>(null);
   const [registrationRequired, setRegistrationRequired] = useState(false);
   const [apiError, setApiError] = useState('');
 
-  // Modals state
+  // Navigation & Modals
+  const [activeTab, setActiveTab] = useState<MainTabId>('home');
   const [isScannerModalOpen, setIsScannerModalOpen] = useState(false);
-  const [scannerInitialTab, setScannerInitialTab] = useState<'barcode' | 'qr'>('barcode');
-  const [isSecurityModalOpen, setIsSecurityModalOpen] = useState(false);
+  const [selectedPromo, setSelectedPromo] = useState<PromoItem | null>(null);
+  const [showAllPromos, setShowAllPromos] = useState(false);
+  const [selectedCoupon, setSelectedCoupon] = useState<CouponItem | null>(null);
+  const [readNotifIds, setReadNotifIds] = useState<string[]>([]);
 
   // Authenticate and load member data
   const authenticate = useCallback(async (isManualRefresh = false) => {
@@ -46,10 +56,8 @@ export default function LiffTestPage() {
 
     if (isManualRefresh) {
       setIsRefreshing(true);
-    } else {
-      setChecking(true);
     }
-    
+
     setApiError('');
     if (!isManualRefresh) {
       setMember(null);
@@ -63,7 +71,6 @@ export default function LiffTestPage() {
         throw new Error('Missing NEXT_PUBLIC_API_BASE_URL');
       }
 
-      // 1. ส่ง LINE ID Token ให้ Backend ตรวจสอบ
       const loginResponse = await fetch(`${baseUrl}/api/auth/line`, {
         method: 'POST',
         headers: {
@@ -78,7 +85,6 @@ export default function LiffTestPage() {
         throw new Error(loginData.message || 'LINE authentication failed');
       }
 
-      // 2. ถ้ายังไม่ได้สมัครสมาชิก
       if (!loginData.isRegistered) {
         if (loginData.registrationToken) {
           setRegistrationToken(loginData.registrationToken);
@@ -93,7 +99,6 @@ export default function LiffTestPage() {
 
       setAccessToken(loginData.accessToken);
 
-      // 3. ใช้ Access Token ขอข้อมูลสมาชิก
       const profileResponse = await fetch(`${baseUrl}/api/auth/me`, {
         method: 'GET',
         headers: {
@@ -113,7 +118,6 @@ export default function LiffTestPage() {
         err instanceof Error ? err.message : 'Something went wrong'
       );
     } finally {
-      setChecking(false);
       setIsRefreshing(false);
     }
   }, [idToken, setAccessToken, setRegistrationToken]);
@@ -122,36 +126,36 @@ export default function LiffTestPage() {
     let ignore = false;
     if (loading || !isLoggedIn || !idToken) return;
 
-    void (async () => {
-      await Promise.resolve();
+    queueMicrotask(() => {
       if (!ignore) {
-        authenticate(false);
+        void authenticate(false);
       }
-    })();
+    });
 
     return () => {
       ignore = true;
     };
   }, [loading, isLoggedIn, idToken, authenticate]);
 
-  // Loading state
-  if (loading) {
-    return <LoadingView />;
-  }
-
   // LIFF initialization error
   if (error) {
     return <ApiErrorView message={`LIFF Error: ${error}`} />;
   }
 
+  // Unified single-stage loading view (no jarring jump between LIFF init and member fetch)
+  if (loading || (isLoggedIn && !member && !apiError && !registrationRequired)) {
+    return (
+      <LoadingView
+        statusText={
+          loading ? 'กำลังเชื่อมต่อระบบ LINE...' : 'กำลังเตรียมบัตรสมาชิกเตือนใจ...'
+        }
+      />
+    );
+  }
+
   // Not logged in to LINE
   if (!isLoggedIn) {
     return <LoginPromptView onLogin={login} />;
-  }
-
-  // Checking backend member record (initial load)
-  if (checking && !member) {
-    return <CheckingView />;
   }
 
   // API error
@@ -174,20 +178,17 @@ export default function LiffTestPage() {
     );
   }
 
-  // Waiting for member record
   if (!member) {
-    return <CheckingView />;
+    return <LoadingView statusText="กำลังเตรียมบัตรสมาชิกเตือนใจ..." />;
   }
 
-  const handleOpenScanner = (tab: 'barcode' | 'qr' = 'barcode') => {
-    setScannerInitialTab(tab);
-    setIsScannerModalOpen(true);
-  };
+  const unreadCount = NOTIFICATION_ITEMS.filter(
+    (item) => item.unread && !readNotifIds.includes(item.id)
+  ).length;
 
-  // Member Dashboard: Digital Membership Card Experience
   return (
-    <main className="min-h-screen tj-page-bg text-[#112418] pb-12 selection:bg-[#04A148]/20">
-      <div className="max-w-md mx-auto px-4 pt-4 sm:pt-5">
+    <main className="min-h-screen tj-page-bg text-[#112418] pb-[calc(4.75rem+env(safe-area-inset-bottom))] selection:bg-[#04A148]/20">
+      <div className="max-w-md mx-auto px-4 pt-3">
         {/* Top Header */}
         <DashboardHeader
           branchName={member.homeBranchCode ? `สาขา ${member.homeBranchCode}` : 'สาขาสำนักงานใหญ่'}
@@ -195,50 +196,97 @@ export default function LiffTestPage() {
           onRefresh={() => authenticate(true)}
         />
 
-        {/* Digital Membership Card Hero (1D Linear Barcode by default + QR toggle) */}
-        <MembershipCard
-          member={member}
-          linePictureUrl={user?.pictureUrl}
-          lineDisplayName={user?.displayName}
-          onExpandScanner={handleOpenScanner}
-          onOpenSecurityModal={() => setIsSecurityModalOpen(true)}
-        />
+        {/* TAB: HOME */}
+        {activeTab === 'home' && (
+          <>
+            {/* 1. Barcode-only Membership Card */}
+            <MembershipCard
+              member={member}
+              linePictureUrl={user?.pictureUrl}
+              lineDisplayName={user?.displayName}
+              onExpandScanner={() => setIsScannerModalOpen(true)}
+            />
 
-        {/* Quick Actions (My Points, Coupons, Purchase History, Member Benefits) */}
-        <QuickActions member={member} />
+            {/* 2. Sub-menu (โปรโมชั่น, ภารกิจสะสม, เตือนใจใกล้ฉัน, ประวัติการซื้อ, แลกแต้ม) */}
+            <HomeSubMenu
+              member={member}
+              onOpenAllPromos={() => setShowAllPromos(true)}
+            />
 
-        {/* Membership Details & Tier Progress */}
-        <MemberInfoSection
-          member={member}
-          onOpenSecurityModal={() => setIsSecurityModalOpen(true)}
-        />
+            {/* 3. Promotions & Privileges (Image-only horizontal swipe + detail + view all) */}
+            <PromoSection
+              selectedPromo={selectedPromo}
+              onSelectPromo={setSelectedPromo}
+              showAllPromos={showAllPromos}
+              onToggleShowAll={setShowAllPromos}
+            />
 
-        {/* Fullscreen Cashier Scanner Modal (Barcode + QR Code) */}
+            {/* 4. Coupons (Visual coupon images -> fullscreen image + barcode on tap) */}
+            <CouponSection
+              onSelectCoupon={(coupon) => setSelectedCoupon(coupon)}
+              onViewAllCoupons={() => setActiveTab('coupons')}
+            />
+          </>
+        )}
+
+        {/* TAB: COUPONS */}
+        {activeTab === 'coupons' && (
+          <CouponsTabView onSelectCoupon={(coupon) => setSelectedCoupon(coupon)} />
+        )}
+
+        {/* TAB: POINTS */}
+        {activeTab === 'points' && <PointsTabView member={member} />}
+
+        {/* TAB: NOTIFICATIONS */}
+        {activeTab === 'notifications' && (
+          <NotificationsTabView
+            readIds={readNotifIds}
+            onMarkRead={(id) =>
+              setReadNotifIds((prev) => (prev.includes(id) ? prev : [...prev, id]))
+            }
+            onOpenCoupons={() => setActiveTab('coupons')}
+          />
+        )}
+
+        {/* TAB: PROFILE (Member Info is nested inside and requires tap to view) */}
+        {activeTab === 'profile' && (
+          <ProfileTabView
+            member={member}
+            linePictureUrl={user?.pictureUrl}
+            lineDisplayName={user?.displayName}
+            onOpenScanner={() => setIsScannerModalOpen(true)}
+            onRefresh={() => authenticate(true)}
+            isRefreshing={isRefreshing}
+          />
+        )}
+
+        {/* Fullscreen Barcode Scanner Modal */}
         <ScannerModal
           isOpen={isScannerModalOpen}
           onClose={() => setIsScannerModalOpen(false)}
           member={member}
           linePictureUrl={user?.pictureUrl}
-          initialTab={scannerInitialTab}
         />
 
-        {/* Security & POS Architecture Explanation Modal */}
-        <SecurityNoticeModal
-          isOpen={isSecurityModalOpen}
-          onClose={() => setIsSecurityModalOpen(false)}
-          member={member}
+        {/* Fullscreen Coupon Image + Barcode Modal */}
+        <CouponBarcodeModal
+          coupon={selectedCoupon}
+          onClose={() => setSelectedCoupon(null)}
         />
-
-        {/* App Footer */}
-        <footer className="mt-8 text-center text-xs text-gray-500 space-y-1">
-          <p className="font-bold text-[#027A36]">
-            เตือนใจ Member · ครบดี ถูกดี คู่ชุมชน
-          </p>
-          <p className="text-[11px] text-gray-400">
-            ระบบบัตรสมาชิกดิจิทัล Tuenjai Panit Group · v1.1.0
-          </p>
-        </footer>
       </div>
+
+      {/* Fixed Bottom Main Navigation */}
+      <BottomNav
+        activeTab={activeTab}
+        onChangeTab={(tab) => {
+          setActiveTab(tab);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }}
+        profilePictureUrl={user?.pictureUrl}
+        memberName={member.name}
+        couponCount={COUPON_ITEMS.length}
+        unreadNotifications={unreadCount}
+      />
     </main>
   );
 }

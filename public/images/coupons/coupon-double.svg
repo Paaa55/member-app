@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" width="640" height="240">
+  <defs>
+    <linearGradient id="cbg3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D97706"/>
+      <stop offset="100%" stop-color="#B45309"/>
+    </linearGradient>
+    <mask id="ticket3">
+      <rect width="640" height="240" rx="24" fill="white"/>
+      <circle cx="212" cy="0" r="18" fill="black"/>
+      <circle cx="212" cy="240" r="18" fill="black"/>
+    </mask>
+  </defs>
+  <g mask="url(#ticket3)">
+    <rect x="0" y="0" width="212" height="240" fill="url(#cbg3)"/>
+    <rect x="212" y="0" width="428" height="240" fill="#FFFFFF"/>
+    <rect x="212" y="0" width="428" height="240" fill="none" stroke="#D97706" stroke-opacity="0.2" stroke-width="2"/>
+    <line x1="212" y1="24" x2="212" y2="216" stroke="#D97706" stroke-opacity="0.35" stroke-width="2.5" stroke-dasharray="7 7"/>
+    <rect x="34" y="26" width="144" height="28" rx="14" fill="#025625"/>
+    <text x="106" y="45" text-anchor="middle" fill="#FFFFFF" font-family="'Noto Sans Thai','Sukhumvit Set',sans-serif" font-size="14" font-weight="800">โบนัสคะแนน</text>
+    <text x="106" y="132" text-anchor="middle" fill="#FFFFFF" font-family="'Noto Sans Thai','Sukhumvit Set',sans-serif" font-size="60" font-weight="900">x2</text>
+    <text x="106" y="170" text-anchor="middle" fill="#FEF3C7" font-family="'Noto Sans Thai','Sukhumvit Set',sans-serif" font-size="17" font-weight="700">คะแนนสะสม</text>
+    <text x="106" y="198" text-anchor="middle" fill="#FDE68A" font-family="'Noto Sans Thai','Sukhumvit Set',sans-serif" font-size="13" font-weight="600">แผนกของใช้ในบ้าน</text>
+    <rect x="240" y="28" width="106" height="26" rx="13" fill="#E9F7EF"/>
+    <text x="293" y="46" text-anchor="middle" fill="#027A36" font-family="'Noto Sans Thai','Sukhumvit Set',sans-serif" font-size="13" font-weight="800">สะสมแต้มไว</text>
+    <text x="240" y="96" fill="#0C2918" font-family="'Noto Sans Thai','Sukhumvit Set',sans-serif" font-size="28" font-weight="800">รับคะแนนสะสม x2 เท่า</text>
+    <text x="240" y="130" fill="#4B5563" font-family="'Noto Sans Thai','Sukhumvit Set',sans-serif" font-size="17" font-weight="500">สำหรับการซื้อสินค้าแผนกของใช้ในครัวเรือนทุกชิ้น</text>
+    <text x="240" y="160" fill="#6B7280" font-family="'Noto Sans Thai','Sukhumvit Set',sans-serif" font-size="15" font-weight="500">ใช้ได้ถึง 31 ม.ค. 2570 · ไม่จำกัดขั้นต่ำ</text>
+    <rect x="240" y="180" width="194" height="38" rx="19" fill="#FEF3C7"/>
+    <text x="337" y="204" text-anchor="middle" fill="#92400E" font-family="'Noto Sans Thai','Sukhumvit Set',sans-serif" font-size="15" font-weight="800">แตะเพื่อเปิดบาร์โค้ดใช้สิทธิ์</text>
+  </g>
+</svg>

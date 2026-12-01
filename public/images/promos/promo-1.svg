@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" width="640" height="340">
+  <defs>
+    <linearGradient id="bg1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#04A148"/>
+      <stop offset="55%" stop-color="#03873C"/>
+      <stop offset="100%" stop-color="#025E2A"/>
+    </linearGradient>
+    <linearGradient id="gold1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF08A"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="82%" cy="28%" r="48%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="340" rx="28" fill="url(#bg1)"/>
+  <rect width="640" height="340" rx="28" fill="url(#glow1)"/>
+  <!-- Decorative circles -->
+  <circle cx="560" cy="70" r="110" fill="#ffffff" fill-opacity="0.08"/>
+  <circle cx="545" cy="270" r="85" fill="#E61E2A" fill-opacity="0.22"/>
+  <circle cx="48" cy="295" r="70" fill="#013D1A" fill-opacity="0.3"/>
+  <!-- Red badge pill -->
+  <rect x="34" y="32" width="166" height="34" rx="17" fill="#E61E2A"/>
+  <text x="117" y="54" text-anchor="middle" fill="#FFFFFF" font-family="'Noto Sans Thai','Sukhumvit Set',sans-serif" font-size="16" font-weight="800">สมาชิกเตือนใจสุดคุ้ม</text>
+  <!-- Main headline -->
+  <text x="34" y="122" fill="#FFFFFF" font-family="'Noto Sans Thai','Sukhumvit Set',sans-serif" font-size="40" font-weight="800">ช้อปทุกศุกร์</text>
+  <text x="34" y="176" fill="url(#gold1)" font-family="'Noto Sans Thai','Sukhumvit Set',sans-serif" font-size="48" font-weight="900">รับแต้ม x2 เท่า!</text>
+  <text x="34" y="218" fill="#E6F9EE" font-family="'Noto Sans Thai','Sukhumvit Set',sans-serif" font-size="18" font-weight="600">เมื่อช้อปครบ 300 บาทขึ้นไป ทุกสาขาในเครือเตือนใจ</text>
+  <!-- Bottom pill -->
+  <rect x="34" y="256" width="218" height="44" rx="22" fill="#FFFFFF"/>
+  <text x="143" y="284" text-anchor="middle" fill="#027A36" font-family="'Noto Sans Thai','Sukhumvit Set',sans-serif" font-size="16" font-weight="800">แตะเพื่อดูรายละเอียด →</text>
+  <!-- Right graphic coin / starburst -->
+  <g transform="translate(495, 172)">
+    <circle cx="0" cy="0" r="88" fill="#024D22" fill-opacity="0.55" stroke="#FFF08A" stroke-width="3" stroke-dasharray="8 6"/>
+    <circle cx="0" cy="0" r="72" fill="url(#gold1)"/>
+    <text x="0" y="-4" text-anchor="middle" fill="#7C2D12" font-family="'Noto Sans Thai','Sukhumvit Set',sans-serif" font-size="22" font-weight="800">POINTS</text>
+    <text x="0" y="36" text-anchor="middle" fill="#025625" font-family="'Noto Sans Thai','Sukhumvit Set',sans-serif" font-size="44" font-weight="900">x2</text>
+  </g>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" width="640" height="340">
+  <defs>
+    <linearGradient id="bg3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F766E"/>
+      <stop offset="55%" stop-color="#047857"/>
+      <stop offset="100%" stop-color="#064E3B"/>
+    </linearGradient>
+    <linearGradient id="mint3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A7F3D0"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="340" rx="28" fill="url(#bg3)"/>
+  <circle cx="540" cy="80" r="115" fill="#FFFFFF" fill-opacity="0.08"/>
+  <circle cx="90" cy="310" r="90" fill="#34D399" fill-opacity="0.16"/>
+  <!-- Pill -->
+  <rect x="34" y="32" width="156" height="34" rx="17" fill="#F59E0B"/>
+  <text x="112" y="54" text-anchor="middle" fill="#FFFFFF" font-family="'Noto Sans Thai','Sukhumvit Set',sans-serif" font-size="16" font-weight="800">สิทธิพิเศษเดือนเกิด</text>
+  <!-- Headline -->
+  <text x="34" y="120" fill="#FFFFFF" font-family="'Noto Sans Thai','Sukhumvit Set',sans-serif" font-size="38" font-weight="800">สุขสันต์เดือนเกิด</text>
+  <text x="34" y="176" fill="url(#mint3)" font-family="'Noto Sans Thai','Sukhumvit Set',sans-serif" font-size="46" font-weight="900">รับส่วนลด 100฿</text>
+  <text x="34" y="218" fill="#D1FAE5" font-family="'Noto Sans Thai','Sukhumvit Set',sans-serif" font-size="18" font-weight="600">พร้อมเครื่องดื่มเย็นฟรี 1 แก้ว ที่มุมกาแฟเตือนใจ</text>
+  <!-- CTA -->
+  <rect x="34" y="256" width="218" height="44" rx="22" fill="#FFFFFF"/>
+  <text x="143" y="284" text-anchor="middle" fill="#065F46" font-family="'Noto Sans Thai','Sukhumvit Set',sans-serif" font-size="16" font-weight="800">เช็กเงื่อนไขรับสิทธิ์ →</text>
+  <!-- Gift icon graphic -->
+  <g transform="translate(495, 175)">
+    <rect x="-76" y="-42" width="152" height="114" rx="18" fill="#FFFFFF" fill-opacity="0.95"/>
+    <rect x="-84" y="-66" width="168" height="34" rx="12" fill="#F59E0B"/>
+    <rect x="-14" y="-66" width="28" height="138" fill="#E61E2A"/>
+    <circle cx="-22" cy="-78" r="18" fill="none" stroke="#FFE066" stroke-width="8"/>
+    <circle cx="22" cy="-78" r="18" fill="none" stroke="#FFE066" stroke-width="8"/>
+    <text x="0" y="34" text-anchor="middle" fill="#065F46" font-family="'Noto Sans Thai','Sukhumvit Set',sans-serif" font-size="22" font-weight="900">HBD</text>
+  </g>
+</svg>
