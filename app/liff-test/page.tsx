@@ -3,12 +3,20 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useLiff } from '../components/LiffProvider';
 import { Member, LineLoginResponse } from '../types/member';
-import { COUPON_ITEMS, CouponItem, NOTIFICATION_ITEMS, PromoItem } from '../data/memberCatalog';
+import {
+  BIRTHDAY_COUPON,
+  COUPON_ITEMS,
+  CouponItem,
+  NOTIFICATION_ITEMS,
+  PromoItem,
+} from '../data/memberCatalog';
+import { getBirthdayStatus } from '../utils/formatters';
 import MembershipCard from '../components/MembershipCard';
 import HomeSubMenu from '../components/HomeSubMenu';
 import PromoSection from '../components/PromoSection';
 import CouponSection from '../components/CouponSection';
 import CouponBarcodeModal from '../components/CouponBarcodeModal';
+import { BirthdayBanner, HappyBirthdayModal } from '../components/BirthdayCelebration';
 import ScannerModal from '../components/ScannerModal';
 import DashboardHeader from '../components/DashboardHeader';
 import BottomNav, { MainTabId } from '../components/BottomNav';
@@ -50,6 +58,8 @@ export default function LiffTestPage() {
   const [showAllPromos, setShowAllPromos] = useState(false);
   const [selectedCoupon, setSelectedCoupon] = useState<CouponItem | null>(null);
   const [readNotifIds, setReadNotifIds] = useState<string[]>([]);
+  const [isHbdModalOpen, setIsHbdModalOpen] = useState(false);
+  const [isHbdPreview, setIsHbdPreview] = useState(false);
 
   // Authenticate and load member data
   const authenticate = useCallback(async (isManualRefresh = false) => {
@@ -137,6 +147,39 @@ export default function LiffTestPage() {
       ignore = true;
     };
   }, [loading, isLoggedIn, idToken, authenticate]);
+
+  const memberId = member?.id ?? null;
+  const memberBirthDate = member?.birthDate ?? null;
+
+  // Detect Birthday / Preview query (?hbd=1 or ?previewHbd=1) and trigger celebration pop-up once per year
+  useEffect(() => {
+    if (!memberId) return;
+
+    const params = new URLSearchParams(window.location.search);
+    const previewMode = params.get('hbd') === '1' || params.get('previewHbd') === '1';
+
+    queueMicrotask(() => {
+      setIsHbdPreview(previewMode);
+
+      if (previewMode) {
+        setIsHbdModalOpen(true);
+        return;
+      }
+
+      const status = getBirthdayStatus(memberBirthDate);
+      if (status.isBirthdayToday) {
+        const seenKey = `tj_hbd_seen_${memberId}_${status.currentYear}`;
+        try {
+          if (!localStorage.getItem(seenKey)) {
+            localStorage.setItem(seenKey, '1');
+            setIsHbdModalOpen(true);
+          }
+        } catch {
+          setIsHbdModalOpen(true);
+        }
+      }
+    });
+  }, [memberId, memberBirthDate]);
 
   const handleUpdateMemberName = useCallback(
     async (newName: string) => {
@@ -231,6 +274,10 @@ export default function LiffTestPage() {
     (item) => item.unread && !readNotifIds.includes(item.id)
   ).length;
 
+  const birthdayStatus = getBirthdayStatus(member.birthDate);
+  const showBirthdayBanner =
+    birthdayStatus.isBirthdayToday || birthdayStatus.isBirthMonth || isHbdPreview;
+
   return (
     <main className="min-h-screen tj-page-bg text-[#112418] pb-[calc(4.75rem+env(safe-area-inset-bottom))] selection:bg-[#04A148]/20">
       {/* Pinned Top Navbar */}
@@ -257,6 +304,15 @@ export default function LiffTestPage() {
               member={member}
               onOpenAllPromos={() => setShowAllPromos(true)}
             />
+
+            {/* 2.5 Non-blocking Birthday / Birth-Month Banner (Option 3) */}
+            {showBirthdayBanner && (
+              <BirthdayBanner
+                memberName={member.name}
+                isBirthdayToday={birthdayStatus.isBirthdayToday || isHbdPreview}
+                onOpenCelebration={() => setIsHbdModalOpen(true)}
+              />
+            )}
 
             {/* 3. Promotions & Privileges (Image-only horizontal swipe + detail + view all) */}
             <PromoSection
@@ -318,6 +374,19 @@ export default function LiffTestPage() {
         <CouponBarcodeModal
           coupon={selectedCoupon}
           onClose={() => setSelectedCoupon(null)}
+        />
+
+        {/* Happy Birthday Celebration Modal (Option 1) */}
+        <HappyBirthdayModal
+          isOpen={isHbdModalOpen}
+          memberName={member.name}
+          linePictureUrl={user?.pictureUrl}
+          isBirthdayToday={birthdayStatus.isBirthdayToday || isHbdPreview}
+          onClose={() => setIsHbdModalOpen(false)}
+          onClaimGift={() => {
+            setIsHbdModalOpen(false);
+            setSelectedCoupon(BIRTHDAY_COUPON);
+          }}
         />
       </div>
 

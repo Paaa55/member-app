@@ -162,13 +162,35 @@ body {
   animation: tj-dot-wave 1.35s ease-in-out 0.4s infinite;
 }
 
+@keyframes tj-confetti-fall {
+  0% {
+    transform: translateY(-12%) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(112vh) rotate(320deg);
+    opacity: 0;
+  }
+}
+
+.tj-confetti {
+  animation: tj-confetti-fall var(--fall-duration, 4.2s) linear var(--fall-delay, 0s) infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .tj-anim-ripple,
   .tj-anim-bob,
   .tj-anim-orbit,
   .tj-anim-dot-1,
   .tj-anim-dot-2,
-  .tj-anim-dot-3 {
+  .tj-anim-dot-3,
+  .tj-confetti {
     animation: none;
   }
 }

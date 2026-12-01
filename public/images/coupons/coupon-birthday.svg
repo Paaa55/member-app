@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" width="640" height="240">
+  <defs>
+    <linearGradient id="cbdayBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#04A148"/>
+      <stop offset="55%" stop-color="#03873C"/>
+      <stop offset="100%" stop-color="#025E2A"/>
+    </linearGradient>
+    <linearGradient id="cbdayGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF08A"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+    <mask id="ticketBday">
+      <rect width="640" height="240" rx="24" fill="white"/>
+      <circle cx="212" cy="0" r="18" fill="black"/>
+      <circle cx="212" cy="240" r="18" fill="black"/>
+    </mask>
+  </defs>
+  <g mask="url(#ticketBday)">
+    <!-- Left festive emerald stub -->
+    <rect x="0" y="0" width="212" height="240" fill="url(#cbdayBg)"/>
+    <circle cx="176" cy="40" r="54" fill="#FFFFFF" fill-opacity="0.1"/>
+    <circle cx="38" cy="210" r="46" fill="#E61E2A" fill-opacity="0.22"/>
+    <!-- Right crisp white panel -->
+    <rect x="212" y="0" width="428" height="240" fill="#FFFFFF"/>
+    <rect x="212" y="0" width="428" height="240" fill="none" stroke="#F59E0B" stroke-opacity="0.28" stroke-width="2"/>
+    <!-- Dashed tear line -->
+    <line x1="212" y1="24" x2="212" y2="216" stroke="#04A148" stroke-opacity="0.3" stroke-width="2.5" stroke-dasharray="7 7"/>
+    <!-- Left content -->
+    <rect x="26" y="24" width="160" height="28" rx="14" fill="url(#cbdayGold)"/>
+    <text x="106" y="43" text-anchor="middle" fill="#7C2D12" font-family="'Noto Sans Thai','Sukhumvit Set',sans-serif" font-size="13" font-weight="900">HAPPY BIRTHDAY</text>
+    <text x="106" y="130" text-anchor="middle" fill="#FFF08A" font-family="'Noto Sans Thai','Sukhumvit Set',sans-serif" font-size="56" font-weight="900">100฿</text>
+    <text x="106" y="168" text-anchor="middle" fill="#FFFFFF" font-family="'Noto Sans Thai','Sukhumvit Set',sans-serif" font-size="16" font-weight="800">+ ฟรีกาแฟ 1 แก้ว</text>
+    <text x="106" y="198" text-anchor="middle" fill="#BBF7D0" font-family="'Noto Sans Thai','Sukhumvit Set',sans-serif" font-size="13" font-weight="600">ของขวัญวันเกิดเตือนใจ</text>
+    <!-- Right content -->
+    <rect x="240" y="26" width="136" height="26" rx="13" fill="#FFF1F2"/>
+    <text x="308" y="44" text-anchor="middle" fill="#C81622" font-family="'Noto Sans Thai','Sukhumvit Set',sans-serif" font-size="13" font-weight="800">สิทธิพิเศษเดือนเกิด</text>
+    <text x="240" y="94" fill="#0C2918" font-family="'Noto Sans Thai','Sukhumvit Set',sans-serif" font-size="26" font-weight="800">ส่วนลดวันเกิด 100 บาท</text>
+    <text x="240" y="128" fill="#4B5563" font-family="'Noto Sans Thai','Sukhumvit Set',sans-serif" font-size="16" font-weight="500">เมื่อช้อปครบ 600 บาท พร้อมกาแฟสดฟรี 1 แก้ว</text>
+    <text x="240" y="158" fill="#6B7280" font-family="'Noto Sans Thai','Sukhumvit Set',sans-serif" font-size="15" font-weight="500">ใช้สิทธิ์ได้ตลอดเดือนเกิดของคุณ · ทุกสาขา</text>
+    <!-- Bottom CTA bar -->
+    <rect x="240" y="178" width="214" height="38" rx="19" fill="#E9F7EF"/>
+    <text x="347" y="202" text-anchor="middle" fill="#027A36" font-family="'Noto Sans Thai','Sukhumvit Set',sans-serif" font-size="15" font-weight="800">แตะเพื่อเปิดบาร์โค้ดของขวัญ</text>
+  </g>
+</svg>

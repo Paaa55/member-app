@@ -165,3 +165,58 @@ export function formatDisplayPhone(phone: string | null | undefined): string {
   return phone;
 }
 
+export interface BirthdayStatus {
+  isBirthdayToday: boolean;
+  isBirthMonth: boolean;
+  currentYear: number;
+}
+
+/**
+ * Checks whether today (in Asia/Bangkok timezone) matches the member's birthday or birth month.
+ * Handles ISO strings ("1995-05-15" / "1995-05-15T00:00:00.000Z") and Feb 29 leap years safely.
+ */
+export function getBirthdayStatus(birthDate: string | null | undefined): BirthdayStatus {
+  const bangkokToday = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Bangkok',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(new Date());
+
+  const [todayYearStr, todayMonthStr, todayDayStr] = bangkokToday.split('-');
+  const currentYear = Number(todayYearStr);
+  const todayMonth = Number(todayMonthStr);
+  const todayDay = Number(todayDayStr);
+
+  if (!birthDate) {
+    return { isBirthdayToday: false, isBirthMonth: false, currentYear };
+  }
+
+  // Extract YYYY-MM-DD directly to avoid UTC timezone shift
+  const datePartMatch = birthDate.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  let birthMonth = 0;
+  let birthDay = 0;
+
+  if (datePartMatch) {
+    birthMonth = Number(datePartMatch[2]);
+    birthDay = Number(datePartMatch[3]);
+  } else {
+    const parsed = new Date(birthDate);
+    if (isNaN(parsed.getTime())) {
+      return { isBirthdayToday: false, isBirthMonth: false, currentYear };
+    }
+    birthMonth = parsed.getMonth() + 1;
+    birthDay = parsed.getDate();
+  }
+
+  const isLeapYear =
+    (currentYear % 4 === 0 && currentYear % 100 !== 0) || currentYear % 400 === 0;
+  const effectiveBirthDay =
+    birthMonth === 2 && birthDay === 29 && !isLeapYear ? 28 : birthDay;
+
+  const isBirthMonth = birthMonth === todayMonth;
+  const isBirthdayToday = isBirthMonth && effectiveBirthDay === todayDay;
+
+  return { isBirthdayToday, isBirthMonth, currentYear };
+}
+

@@ -130,6 +130,22 @@ export const PROMO_ITEMS: PromoItem[] = [
   },
 ];
 
+export const BIRTHDAY_COUPON: CouponItem = {
+  id: 'CPN-BDAY',
+  image: '/images/coupons/coupon-birthday.svg',
+  title: 'ของขวัญวันเกิด ส่วนลด 100 บาท + ฟรีกาแฟ 1 แก้ว',
+  desc: 'มอบเป็นของขวัญพิเศษในเดือนเกิด เมื่อช้อปครบ 600 บาท พร้อมกาแฟสดฟรี 1 แก้ว',
+  exp: 'ตลอดเดือนเกิดของคุณ',
+  tag: 'ของขวัญวันเกิด',
+  code: 'TJBDAY100',
+  barcodeValue: 'TJBDAY100GIFT',
+  terms: [
+    'แสดงบาร์โค้ดนี้ให้พนักงานสแกนที่จุดชำระเงินเพื่อรับส่วนลด 100 บาท (เมื่อช้อปครบ 600 บาท)',
+    'รับเครื่องดื่มกาแฟสดร้อนหรือเย็นฟรี 1 แก้ว ที่มุมกาแฟเตือนใจทุกสาขา',
+    'จำกัด 1 สิทธิ์ต่อสมาชิก ตลอดเดือนเกิดของคุณ',
+  ],
+};
+
 export const COUPON_ITEMS: CouponItem[] = [
   {
     id: 'CPN-01',
