@@ -167,14 +167,16 @@ export default function PromoSection({
             </div>
 
             {/* Scrollable Body */}
-            <div className="flex-1 overflow-y-auto overscroll-contain">
-              <img
-                src={selectedPromo.image}
-                alt={selectedPromo.title}
-                className="block w-full aspect-[640/340] object-cover"
-              />
+            <div className="flex-1 overflow-y-auto overscroll-contain px-5 py-4 space-y-4">
+              <div className="overflow-hidden rounded-[18px] tj-surface-shadow border border-[#04A148]/12 bg-white">
+                <img
+                  src={selectedPromo.image}
+                  alt={selectedPromo.title}
+                  className="block w-full aspect-[640/340] object-cover"
+                />
+              </div>
 
-              <div className="p-5 space-y-3.5">
+              <div className="space-y-3.5">
                 <div className="flex items-center justify-between gap-2">
                   <span className="rounded-full bg-[#FFF1F2] border border-[#E61E2A]/15 px-2.5 py-0.5 text-[11px] font-bold text-[#C81622]">
                     {selectedPromo.badge}

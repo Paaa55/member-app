@@ -53,14 +53,21 @@ export interface PurchaseHistoryItem {
   id: string;
   date: string;
   branch: string;
+  posNo: string;
   amount: string;
   pointsEarned: string;
   itemsCount: string;
   paymentMethod: string;
+  cashReceived?: number;
+  changeAmount?: number;
   cashier: string;
   subtotal: number;
   discount: number;
   netTotal: number;
+  pointsBefore: number;
+  pointsEarnedNum: number;
+  pointsUsed: number;
+  pointsBalance: number;
   items: ReceiptLineItem[];
 }
 
@@ -278,9 +285,33 @@ export const BRANCH_ITEMS: BranchItem[] = [
 
 export const PURCHASE_HISTORY_ITEMS: PurchaseHistoryItem[] = [
   {
-    id: 'INV-2026-0891',
+    id: 'BL9991-261201-0001',
+    date: '01 ธ.ค. 2569, 10:31 น.',
+    branch: 'สาขาเวียงสระ (สำนักงานใหญ่)',
+    posNo: 'POS# 9991',
+    amount: '990.00 บาท',
+    pointsEarned: '+39 แต้ม',
+    itemsCount: '1 รายการ',
+    paymentMethod: 'เงินสด',
+    cashReceived: 1000,
+    changeAmount: 10,
+    cashier: 'แคชเชียร์ #01',
+    subtotal: 990,
+    discount: 0,
+    netTotal: 990,
+    pointsBefore: 5039,
+    pointsEarnedNum: 39,
+    pointsUsed: 0,
+    pointsBalance: 5078,
+    items: [
+      { name: 'เข้ามุม 3 ชั้นพับสีธรรมชาติ', qty: 1, unitPrice: 990, totalPrice: 990 },
+    ],
+  },
+  {
+    id: 'BL9991-261125-0891',
     date: '25 พ.ย. 2569, 14:32 น.',
-    branch: 'สาขาสำนักงานใหญ่ (HQ)',
+    branch: 'สาขาเวียงสระ (สำนักงานใหญ่)',
+    posNo: 'POS# 9991',
     amount: '580.00 บาท',
     pointsEarned: '+23 แต้ม',
     itemsCount: '4 รายการ',
@@ -289,6 +320,10 @@ export const PURCHASE_HISTORY_ITEMS: PurchaseHistoryItem[] = [
     subtotal: 610,
     discount: 30,
     netTotal: 580,
+    pointsBefore: 5016,
+    pointsEarnedNum: 23,
+    pointsUsed: 0,
+    pointsBalance: 5039,
     items: [
       { name: 'ข้าวหอมมะลิ 100% ถุง 5 กก.', qty: 1, unitPrice: 245, totalPrice: 245 },
       { name: 'น้ำมันพืชปาล์ม 1 ลิตร', qty: 2, unitPrice: 52, totalPrice: 104 },
@@ -297,41 +332,30 @@ export const PURCHASE_HISTORY_ITEMS: PurchaseHistoryItem[] = [
     ],
   },
   {
-    id: 'INV-2026-0744',
+    id: 'BL9992-261118-0744',
     date: '18 พ.ย. 2569, 11:15 น.',
     branch: 'สาขาตลาดสดเตือนใจ',
+    posNo: 'POS# 9992',
     amount: '1,240.00 บาท',
     pointsEarned: '+49 แต้ม',
     itemsCount: '5 รายการ',
     paymentMethod: 'เงินสด',
-    cashier: 'แคชเชียร์ #01',
+    cashReceived: 1300,
+    changeAmount: 60,
+    cashier: 'แคชเชียร์ #02',
     subtotal: 1290,
     discount: 50,
     netTotal: 1240,
+    pointsBefore: 4967,
+    pointsEarnedNum: 49,
+    pointsUsed: 0,
+    pointsBalance: 5016,
     items: [
       { name: 'เนื้อหมูสันนอกสด 1 กก.', qty: 2, unitPrice: 185, totalPrice: 370 },
       { name: 'น้ำดื่มแพ็ก 12 ขวด (1.5 ลิตร)', qty: 3, unitPrice: 89, totalPrice: 267 },
       { name: 'ผงซักฟอกสูตรมาตรฐาน 2,700 กรัม', qty: 1, unitPrice: 215, totalPrice: 215 },
       { name: 'นมสดยูเอชที รสจืด แพ็ก 12 กล่อง', qty: 2, unitPrice: 149, totalPrice: 298 },
       { name: 'ผลไม้สดตามฤดูกาล (ส้มสายน้ำผึ้ง 2 กก.)', qty: 1, unitPrice: 140, totalPrice: 140 },
-    ],
-  },
-  {
-    id: 'INV-2026-0610',
-    date: '02 พ.ย. 2569, 17:50 น.',
-    branch: 'สาขาสำนักงานใหญ่ (HQ)',
-    amount: '320.00 บาท',
-    pointsEarned: '+12 แต้ม',
-    itemsCount: '3 รายการ',
-    paymentMethod: 'บัตรเดบิต / เครดิต',
-    cashier: 'แคชเชียร์ #02',
-    subtotal: 320,
-    discount: 0,
-    netTotal: 320,
-    items: [
-      { name: 'กาแฟสำเร็จรูป ขวด 200 กรัม', qty: 1, unitPrice: 189, totalPrice: 189 },
-      { name: 'ขนมปังโฮลวีต แถวใหญ่', qty: 1, unitPrice: 46, totalPrice: 46 },
-      { name: 'สบู่เหลวอาบน้ำ 500 มล.', qty: 1, unitPrice: 85, totalPrice: 85 },
     ],
   },
 ];
