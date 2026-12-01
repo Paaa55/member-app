@@ -2,8 +2,14 @@
 'use client';
 
 import Link from 'next/link';
-import { IconAlertTriangle } from './Icons';
+import {
+  IconAlertTriangle,
+  IconBarcode,
+  IconCoins,
+  IconTicket,
+} from './Icons';
 import TuenjaiLogo from './TuenjaiLogo';
+import TuenjaiCardBackground from './TuenjaiCardBackground';
 
 interface StateProps {
   onRetry?: () => void;
@@ -20,13 +26,11 @@ export function LoadingView({ statusText = 'กำลังเตรียมบ
       <div className="w-full max-w-xs flex flex-col items-center text-center">
         {/* Soft Animated Brand Emblem Stage */}
         <div className="relative flex h-34 w-34 items-center justify-center">
-          {/* Single gentle breathing ripple */}
           <span
             aria-hidden="true"
             className="absolute h-24 w-24 rounded-full border border-[#04A148]/30 bg-[#04A148]/6 tj-anim-ripple"
           />
 
-          {/* Soft slow rotating halo ring */}
           <svg
             viewBox="0 0 120 120"
             aria-hidden="true"
@@ -51,7 +55,6 @@ export function LoadingView({ statusText = 'กำลังเตรียมบ
             />
           </svg>
 
-          {/* Center Gently Floating Tuenjai Emblem */}
           <div className="relative z-10 tj-anim-bob">
             <TuenjaiLogo
               variant="icon"
@@ -61,7 +64,6 @@ export function LoadingView({ statusText = 'กำลังเตรียมบ
           </div>
         </div>
 
-        {/* Brand Title */}
         <h1 className="mt-2.5 text-base font-extrabold text-[#0C2918] tracking-tight">
           เตือนใจ Member
         </h1>
@@ -69,7 +71,6 @@ export function LoadingView({ statusText = 'กำลังเตรียมบ
           ครบดี ถูกดี คู่ชุมชน
         </p>
 
-        {/* Soft Status Pill with Subtle 3-Dot Wave */}
         <div className="mt-4 inline-flex items-center gap-2 rounded-full bg-white/85 px-4 py-1.5 border border-[#04A148]/12 tj-surface-shadow">
           <span className="text-xs font-semibold text-[#1E402C]">{statusText}</span>
           <span className="inline-flex items-center gap-1" aria-hidden="true">
@@ -85,50 +86,94 @@ export function LoadingView({ statusText = 'กำลังเตรียมบ
 
 /** Alias kept for backwards compatibility; uses the exact same unified view */
 export function CheckingView() {
-  return <LoadingView statusText="กำลังโหลดข้อมูลสมาชิก..." />;
+  return <LoadingView statusText="กำลังโหลดข้อมูลสมาชิก" />;
 }
 
 export function LoginPromptView({ onLogin }: { onLogin: () => void }) {
   return (
-    <main className="min-h-screen tj-page-bg flex items-center justify-center p-5">
-      <div className="w-full max-w-md overflow-hidden bg-white rounded-[28px] tj-surface-shadow border border-[#04A148]/15 text-center">
-        <div className="relative tj-card-gradient px-6 pt-8 pb-7 text-white overflow-hidden">
-          <div className="pointer-events-none absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-white/30 via-[#E61E2A]/90 to-amber-300/75" />
-          <div className="pointer-events-none absolute inset-0 opacity-15 tj-card-mesh" />
-          <div className="relative flex flex-col items-center">
-            <TuenjaiLogo variant="hero" priority className="shadow-none ring-white/30" />
-            <p className="text-xs font-semibold text-white/95 mt-3 tracking-wide">
-              บัตรสมาชิกดิจิทัล · ครบดี ถูกดี คู่ชุมชน
-            </p>
+    <main className="min-h-dvh tj-page-bg flex items-center justify-center px-4 py-6">
+      <div className="w-full max-w-md">
+        <section className="overflow-hidden bg-white rounded-[24px] tj-surface-shadow border border-[#04A148]/14 text-center">
+          {/* Lush Emerald Hero matching Home Card */}
+          <div className="relative px-6 pt-8 pb-7 text-white overflow-hidden">
+            <TuenjaiCardBackground />
+
+            <div className="relative flex flex-col items-center">
+              <TuenjaiLogo
+                variant="icon"
+                priority
+                className="h-20 w-20 rounded-[22px] ring-4 ring-white/95 shadow-[0_12px_28px_rgba(2,56,24,0.32)]"
+              />
+              <h1 className="mt-4 text-xl font-extrabold text-white tracking-tight">
+                เตือนใจ Member
+              </h1>
+              <p className="mt-1 text-xs font-semibold text-emerald-100/95 tracking-wide">
+                บัตรสมาชิกดิจิทัล · ครบดี ถูกดี คู่ชุมชน
+              </p>
+
+              {/* Compact Feature Pills */}
+              <div className="mt-5 grid grid-cols-3 gap-2 w-full">
+                <div className="rounded-2xl bg-[#013A18]/32 border border-white/15 px-2 py-2.5 backdrop-blur-sm">
+                  <div className="mx-auto flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-[#06B853] to-[#027A36] text-white shadow-xs">
+                    <IconBarcode className="w-4 h-4" />
+                  </div>
+                  <p className="mt-1.5 text-[11px] font-bold text-white leading-tight">
+                    สแกนสะสมไว
+                  </p>
+                </div>
+
+                <div className="rounded-2xl bg-[#013A18]/32 border border-white/15 px-2 py-2.5 backdrop-blur-sm">
+                  <div className="mx-auto flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-[#FFB020] to-[#EA580C] text-white shadow-xs">
+                    <IconCoins className="w-4 h-4" />
+                  </div>
+                  <p className="mt-1.5 text-[11px] font-bold text-white leading-tight">
+                    แลกแต้มคุ้ม
+                  </p>
+                </div>
+
+                <div className="rounded-2xl bg-[#013A18]/32 border border-white/15 px-2 py-2.5 backdrop-blur-sm">
+                  <div className="mx-auto flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-[#FF3B47] to-[#D91620] text-white shadow-xs">
+                    <IconTicket className="w-4 h-4" />
+                  </div>
+                  <p className="mt-1.5 text-[11px] font-bold text-white leading-tight">
+                    คูปองพิเศษ
+                  </p>
+                </div>
+              </div>
+            </div>
           </div>
-        </div>
 
-        <div className="p-6 sm:p-7">
-          <h1 className="text-xl font-extrabold text-[#0C2918]">
-            ยินดีต้อนรับสู่ เตือนใจ Member
-          </h1>
-          <p className="text-xs text-gray-600 mt-2 mb-6 leading-relaxed">
-            เข้าสู่ระบบด้วย LINE เพื่อเปิดใช้งานบัตรสมาชิกดิจิทัล สะสมคะแนน และรับสิทธิพิเศษทุกสาขา
-          </p>
+          <div className="p-6">
+            <h2 className="text-base sm:text-lg font-extrabold text-[#0C2918]">
+              ยินดีต้อนรับสู่ เตือนใจ Member
+            </h2>
+            <p className="text-xs text-gray-600 mt-1.5 mb-5 leading-relaxed">
+              เข้าสู่ระบบด้วย LINE เพื่อเปิดใช้งานบัตรสมาชิกดิจิทัล สะสมคะแนน และรับสิทธิพิเศษทุกสาขา
+            </p>
 
-          <button
-            onClick={onLogin}
-            type="button"
-            className="w-full flex items-center justify-center gap-2 rounded-2xl bg-[#06C755] hover:bg-[#05B34C] active:scale-[0.98] text-white font-bold py-3.5 shadow-[0_8px_20px_rgba(6,199,85,0.28)] transition"
-          >
-            <svg className="w-5 h-5 fill-white" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12 2C6.48 2 2 5.82 2 10.53c0 4.22 3.59 7.74 8.44 8.41.33.07.78.22.89.51.1.26.07.67.03.93l-.15.9c-.05.28-.22 1.11.97.6 1.19-.5 6.44-3.8 8.79-6.5C22.42 13.78 22 12.22 22 10.53 22 5.82 17.52 2 12 2z" />
-            </svg>
-            <span>เข้าสู่ระบบด้วย LINE</span>
-          </button>
+            <button
+              onClick={onLogin}
+              type="button"
+              className="w-full flex items-center justify-center gap-2 rounded-2xl bg-[#06C755] hover:bg-[#05B34C] active:scale-[0.98] text-white font-bold py-3.5 text-sm shadow-[0_8px_20px_rgba(6,199,85,0.28)] transition"
+            >
+              <svg className="w-5 h-5 fill-white shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 2C6.48 2 2 5.82 2 10.53c0 4.22 3.59 7.74 8.44 8.41.33.07.78.22.89.51.1.26.07.67.03.93l-.15.9c-.05.28-.22 1.11.97.6 1.19-.5 6.44-3.8 8.79-6.5C22.42 13.78 22 12.22 22 10.53 22 5.82 17.52 2 12 2z" />
+              </svg>
+              <span>เข้าสู่ระบบด้วย LINE</span>
+            </button>
 
-          <Link
-            href="/welcome"
-            className="inline-block mt-4 text-xs font-bold text-[#027A36] hover:text-[#025625] hover:underline underline-offset-2"
-          >
-            กลับหน้าต้อนรับ / สมัครด้วยวิธีอื่น
-          </Link>
-        </div>
+            <Link
+              href="/welcome"
+              className="mt-3.5 block w-full rounded-2xl border border-[#04A148]/25 py-3 text-xs font-bold text-[#027A36] hover:bg-[#E9F7EF] transition"
+            >
+              กลับหน้าต้อนรับ / สมัครด้วยวิธีอื่น
+            </Link>
+          </div>
+        </section>
+
+        <p className="text-center text-[11px] font-semibold text-[#027A36]/75 mt-4">
+          เตือนใจ Member · ครบดี ถูกดี คู่ชุมชน
+        </p>
       </div>
     </main>
   );
@@ -142,49 +187,77 @@ export function RegistrationRequiredView({
   pictureUrl?: string;
 }) {
   return (
-    <main className="min-h-screen tj-page-bg flex items-center justify-center p-5">
-      <div className="w-full max-w-md bg-white rounded-[28px] p-7 tj-surface-shadow border border-[#04A148]/15 text-center">
-        <div className="flex justify-center mb-4">
-          <TuenjaiLogo variant="header" />
-        </div>
-
-        <div className="relative inline-block mb-3">
-          {pictureUrl ? (
-            <img
-              src={pictureUrl}
-              alt="LINE Profile"
-              className="h-16 w-16 rounded-full object-cover ring-4 ring-[#04A148]/20 mx-auto"
-            />
-          ) : (
-            <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#04A148] text-white font-bold text-xl mx-auto">
-              {displayName?.charAt(0) || 'ต'}
+    <main className="min-h-dvh tj-page-bg flex items-center justify-center px-4 py-6">
+      <div className="w-full max-w-md">
+        <section className="overflow-hidden bg-white rounded-[24px] tj-surface-shadow border border-[#04A148]/14 text-center">
+          {/* Brand Emerald Header */}
+          <div className="relative px-6 pt-6 pb-8 text-white overflow-hidden">
+            <TuenjaiCardBackground />
+            <div className="relative flex items-center justify-center gap-2.5">
+              <TuenjaiLogo
+                variant="icon"
+                priority
+                className="h-10 w-10 rounded-xl ring-2 ring-white/90 shadow-md"
+              />
+              <div className="text-left">
+                <p className="text-sm font-extrabold text-white leading-tight">
+                  เตือนใจ Member
+                </p>
+                <p className="text-[11px] font-medium text-emerald-100/95">
+                  ครบดี ถูกดี คู่ชุมชน
+                </p>
+              </div>
             </div>
-          )}
-        </div>
+          </div>
 
-        <h2 className="text-lg font-extrabold text-[#0C2918]">
-          ยินดีต้อนรับคุณ {displayName || 'ผู้ใช้งาน LINE'}
-        </h2>
-        <p className="text-xs text-gray-600 mt-2 mb-6 leading-relaxed">
-          บัญชี LINE ของคุณยังไม่ได้ผูกกับบัตรสมาชิก เตือนใจ Member<br />
-          กรุณาลงทะเบียนเพื่อรับบัตรสมาชิกดิจิทัลและสิทธิพิเศษทันที
-        </p>
+          <div className="px-6 pb-6">
+            {/* Overlapping LINE Profile Avatar */}
+            <div className="-mt-6 mb-3 flex justify-center">
+              {pictureUrl ? (
+                <img
+                  src={pictureUrl}
+                  alt="LINE Profile"
+                  className="h-18 w-18 rounded-full object-cover ring-4 ring-white shadow-md"
+                />
+              ) : (
+                <div className="flex h-18 w-18 items-center justify-center rounded-full bg-[#04A148] text-white font-extrabold text-xl ring-4 ring-white shadow-md">
+                  {displayName?.charAt(0) || 'ต'}
+                </div>
+              )}
+            </div>
 
-        <div className="space-y-2.5">
-          <Link
-            href="/register/line"
-            className="block w-full rounded-2xl bg-[#06C755] hover:bg-[#05B34C] active:scale-[0.98] text-white font-bold py-3.5 text-sm shadow-[0_8px_20px_rgba(6,199,85,0.25)] transition"
-          >
-            ดำเนินการสมัครสมาชิกด้วย LINE
-          </Link>
+            <span className="inline-flex items-center rounded-full bg-[#E9F7EF] border border-[#04A148]/15 px-3 py-0.5 text-[11px] font-bold text-[#027A36]">
+              เชื่อมต่อ LINE สำเร็จ
+            </span>
 
-          <Link
-            href="/welcome"
-            className="block w-full rounded-2xl border border-[#04A148]/25 text-[#027A36] font-bold py-3 text-xs hover:bg-[#E9F7EF] transition"
-          >
-            เลือกวิธีสมัครอื่น
-          </Link>
-        </div>
+            <h2 className="mt-2.5 text-lg font-extrabold text-[#0C2918]">
+              ยินดีต้อนรับคุณ {displayName || 'ผู้ใช้งาน LINE'}
+            </h2>
+            <p className="text-xs text-gray-600 mt-1.5 mb-5 leading-relaxed">
+              บัญชี LINE ของคุณยังไม่ได้ผูกกับบัตรสมาชิก เตือนใจ Member<br />
+              ลงทะเบียนเพียง 1 นาที เพื่อรับบัตรดิจิทัลและสิทธิพิเศษทันที
+            </p>
+
+            <div className="space-y-2.5">
+              <Link
+                href="/register/line"
+                className="flex items-center justify-center gap-2 w-full rounded-2xl bg-[#06C755] hover:bg-[#05B34C] active:scale-[0.98] text-white font-bold py-3.5 text-sm shadow-[0_8px_20px_rgba(6,199,85,0.25)] transition"
+              >
+                <svg className="w-5 h-5 fill-white shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 2C6.48 2 2 5.82 2 10.53c0 4.22 3.59 7.74 8.44 8.41.33.07.78.22.89.51.1.26.07.67.03.93l-.15.9c-.05.28-.22 1.11.97.6 1.19-.5 6.44-3.8 8.79-6.5C22.42 13.78 22 12.22 22 10.53 22 5.82 17.52 2 12 2z" />
+                </svg>
+                <span>ดำเนินการสมัครสมาชิกด้วย LINE</span>
+              </Link>
+
+              <Link
+                href="/welcome"
+                className="block w-full rounded-2xl border border-[#04A148]/25 text-[#027A36] font-bold py-3 text-xs hover:bg-[#E9F7EF] transition"
+              >
+                เลือกวิธีสมัครอื่น
+              </Link>
+            </div>
+          </div>
+        </section>
       </div>
     </main>
   );
@@ -192,13 +265,14 @@ export function RegistrationRequiredView({
 
 export function ApiErrorView({ message, onRetry }: StateProps) {
   return (
-    <main className="min-h-screen tj-page-bg flex items-center justify-center p-5">
-      <div className="w-full max-w-md bg-white rounded-[28px] p-7 tj-surface-shadow border border-[#04A148]/12 text-center">
-        <div className="flex justify-center mb-4">
-          <TuenjaiLogo variant="header" />
+    <main className="min-h-dvh tj-page-bg flex items-center justify-center px-4 py-6">
+      <div className="w-full max-w-md bg-white rounded-[24px] p-6 tj-surface-shadow border border-[#04A148]/14 text-center">
+        <div className="flex items-center justify-center gap-2 mb-5">
+          <TuenjaiLogo variant="icon" className="h-9 w-9 rounded-xl" />
+          <span className="text-sm font-extrabold text-[#0C2918]">เตือนใจ Member</span>
         </div>
 
-        <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#FFF1F2] text-[#C81622] border border-[#E61E2A]/15 mb-3">
+        <div className="inline-flex h-13 w-13 items-center justify-center rounded-2xl bg-[#FFF1F2] text-[#C81622] border border-[#E61E2A]/15 mb-3">
           <IconAlertTriangle className="w-6 h-6" />
         </div>
 

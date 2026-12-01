@@ -287,9 +287,9 @@ export default function LineRegisterPage() {
   // Loading state
   if (liffLoading || tokenLoading) {
     return (
-      <main className="min-h-screen tj-page-bg flex flex-col items-center justify-center p-6 text-center">
-        <TuenjaiLogo variant="badge" priority className="mb-5" />
-        <div className="w-10 h-10 rounded-full border-3 border-[#04A148]/20 border-t-[#04A148] animate-spin mb-4" />
+      <main className="min-h-dvh tj-page-bg flex flex-col items-center justify-center p-6 text-center">
+        <TuenjaiLogo variant="icon" priority className="h-18 w-18 rounded-[20px] ring-4 ring-white shadow-md mb-5" />
+        <div className="w-9 h-9 rounded-full border-3 border-[#04A148]/20 border-t-[#04A148] animate-spin mb-4" />
         <h2 className="text-base font-extrabold text-[#0C2918]">กำลังตรวจสอบข้อมูล LINE</h2>
         <p className="text-xs text-gray-500 mt-1">กรุณารอสักครู่ ระบบกำลังจัดเตรียมข้อมูลสมาชิก</p>
       </main>
@@ -299,22 +299,23 @@ export default function LineRegisterPage() {
   // Not logged in with LINE
   if (!isLoggedIn || !user) {
     return (
-      <main className="min-h-screen tj-page-bg flex flex-col items-center justify-center p-6">
-        <div className="max-w-sm w-full bg-white rounded-[28px] p-6 tj-surface-shadow border border-[#04A148]/15 text-center">
-          <div className="flex justify-center mb-4">
-            <TuenjaiLogo variant="header" />
+      <main className="min-h-dvh tj-page-bg flex flex-col items-center justify-center p-5">
+        <div className="max-w-sm w-full bg-white rounded-[24px] p-6 tj-surface-shadow border border-[#04A148]/14 text-center">
+          <div className="flex items-center justify-center gap-2 mb-4">
+            <TuenjaiLogo variant="icon" className="h-9 w-9 rounded-xl" />
+            <span className="text-sm font-extrabold text-[#0C2918]">เตือนใจ Member</span>
           </div>
-          <div className="w-14 h-14 rounded-2xl bg-[#E9F7EF] border border-[#04A148]/20 flex items-center justify-center mx-auto mb-4 text-[#027A36]">
-            <IconLock className="w-7 h-7" />
+          <div className="w-13 h-13 rounded-2xl bg-[#E9F7EF] border border-[#04A148]/20 flex items-center justify-center mx-auto mb-3.5 text-[#027A36]">
+            <IconLock className="w-6 h-6" />
           </div>
-          <h1 className="text-xl font-extrabold text-[#0C2918]">กรุณาเข้าสู่ระบบ LINE</h1>
+          <h1 className="text-lg font-extrabold text-[#0C2918]">กรุณาเข้าสู่ระบบ LINE</h1>
           <p className="text-xs text-gray-600 mt-2 leading-relaxed">
             เพื่อความปลอดภัยและเชื่อมต่อข้อมูลสมาชิก เตือนใจ Member กรุณาเข้าสู่ระบบผ่าน LINE
           </p>
           <button
             onClick={login}
             type="button"
-            className="w-full mt-6 bg-[#06C755] hover:bg-[#05b34c] text-white font-bold py-3.5 px-6 rounded-2xl shadow-[0_8px_20px_rgba(6,199,85,0.25)] transition active:scale-[0.98]"
+            className="w-full mt-5 bg-[#06C755] hover:bg-[#05b34c] text-white font-bold py-3.5 px-6 rounded-2xl shadow-[0_8px_20px_rgba(6,199,85,0.25)] transition active:scale-[0.98]"
           >
             เข้าสู่ระบบด้วย LINE
           </button>
@@ -330,7 +331,7 @@ export default function LineRegisterPage() {
   }
 
   return (
-    <main className="min-h-screen tj-page-bg px-4 py-6">
+    <main className="min-h-dvh tj-page-bg px-4 py-5">
       <div className="max-w-md mx-auto">
         {/* Navigation Bar */}
         <div className="flex items-center justify-between mb-4">
@@ -341,7 +342,10 @@ export default function LineRegisterPage() {
             <IconArrowLeft className="w-4 h-4" />
             <span>กลับหน้าหลัก</span>
           </Link>
-          <TuenjaiLogo variant="header" />
+          <div className="flex items-center gap-2">
+            <TuenjaiLogo variant="icon" className="h-8 w-8 rounded-lg" />
+            <span className="text-xs font-extrabold text-[#0C2918]">เตือนใจ Member</span>
+          </div>
         </div>
 
         {/* Step Progress Bar */}

@@ -221,7 +221,7 @@ export default function PhoneRegisterPage() {
   }
 
   return (
-    <main className="min-h-screen tj-page-bg px-4 py-6">
+    <main className="min-h-dvh tj-page-bg px-4 py-5">
       <div className="max-w-md mx-auto">
         {/* Navigation Bar */}
         <div className="flex items-center justify-between mb-4">
@@ -232,7 +232,10 @@ export default function PhoneRegisterPage() {
             <IconArrowLeft className="w-4 h-4" />
             <span>กลับหน้าหลัก</span>
           </Link>
-          <TuenjaiLogo variant="header" />
+          <div className="flex items-center gap-2">
+            <TuenjaiLogo variant="icon" className="h-8 w-8 rounded-lg" />
+            <span className="text-xs font-extrabold text-[#0C2918]">เตือนใจ Member</span>
+          </div>
         </div>
 
         {/* Progress Bar */}

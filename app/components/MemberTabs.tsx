@@ -365,7 +365,7 @@ export function ProfileTabView({
             </div>
           )}
 
-          {/* Editable: Member Name */}
+          {/* Editable: Member Name (16px font prevents iOS Safari / LINE WebView auto-zoom on focus) */}
           <div>
             <label
               htmlFor="edit-member-name"
@@ -379,7 +379,6 @@ export function ProfileTabView({
               id="edit-member-name"
               type="text"
               required
-              autoFocus
               maxLength={80}
               value={editName}
               onChange={(e) => {
@@ -387,7 +386,7 @@ export function ProfileTabView({
                 setSaveError('');
               }}
               placeholder="ระบุชื่อและนามสกุล"
-              className="w-full text-sm font-semibold text-[#0C2918] border border-gray-200 rounded-xl px-3.5 py-3 outline-none focus:border-[#04A148] focus:ring-2 focus:ring-[#04A148]/20 bg-[#F9FBFA] transition"
+              className="w-full text-[16px] leading-normal font-semibold text-[#0C2918] border border-gray-200 rounded-xl px-3.5 py-3 outline-none focus:border-[#04A148] focus:ring-2 focus:ring-[#04A148]/20 bg-[#F9FBFA] transition"
             />
           </div>
 
@@ -579,53 +578,80 @@ export function ProfileTabView({
         </div>
       )}
 
-      {/* Profile Header Card */}
-      <div className="rounded-[20px] bg-white p-4 tj-surface-shadow border border-[#04A148]/12 flex items-center gap-3.5">
-        {linePictureUrl ? (
-          <img
-            src={linePictureUrl}
-            alt={member.name}
-            className="h-15 w-15 rounded-full object-cover ring-2 ring-[#04A148] shrink-0"
-          />
-        ) : (
-          <div className="flex h-15 w-15 items-center justify-center rounded-full bg-[#04A148] text-white font-extrabold text-xl shrink-0">
-            {member.name.charAt(0) || 'ต'}
-          </div>
-        )}
+      {/* Redesigned Profile Header Card */}
+      <section className="overflow-hidden rounded-[20px] bg-white tj-surface-shadow border border-[#04A148]/14">
+        {/* Top Lush Emerald Banner with Tier Pill + Edit Button */}
+        <div className="relative h-22 px-4 pt-3.5 flex items-start justify-between overflow-hidden">
+          <TuenjaiCardBackground />
 
-        <div className="min-w-0 flex-1">
-          <div className="flex items-start justify-between gap-2">
-            <div className="min-w-0">
-              <h2 className="text-base font-extrabold text-[#0C2918] truncate">{member.name}</h2>
-              <p className="text-xs text-gray-500 truncate">
-                {formattedPhone ? formattedPhone : tier.nameTh}
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={openEditModal}
-              aria-label="แก้ไขชื่อโปรไฟล์"
-              className="shrink-0 inline-flex items-center gap-1 rounded-full bg-[#F2F9F5] border border-[#04A148]/20 px-2.5 py-1 text-[11px] font-bold text-[#027A36] hover:bg-[#E4F4EA] active:scale-95 transition"
-            >
-              <IconEdit className="w-3 h-3" />
-              <span>แก้ไข</span>
-            </button>
-          </div>
-          <div className="mt-1.5 flex items-center gap-2 flex-wrap">
-            <span className="inline-flex items-center gap-1 text-[11px] font-extrabold text-[#027A36] bg-[#E9F7EF] px-2.5 py-0.5 rounded-full border border-[#04A148]/15">
-              <IconCrown className="w-3 h-3 text-amber-500" />
-              <span>{tier.name}</span>
-            </span>
-            <span className="text-xs font-extrabold text-amber-700 tabular-nums">
-              {member.currentPoints.toLocaleString()} แต้ม
-            </span>
-          </div>
-          <p className="mt-1.5 text-[11px] text-gray-500 flex items-center gap-1">
-            <IconCalendar className="w-3 h-3 text-[#04A148]" />
-            <span>วันเกิด: {formattedBirthDate}</span>
-          </p>
+          <span className="relative inline-flex items-center gap-1.5 rounded-full bg-[#013B19]/55 border border-[#FFF08A]/50 px-3 py-1 text-[11px] font-extrabold text-[#FFF7C2] backdrop-blur-md">
+            <IconCrown className="w-3.5 h-3.5 text-[#FFF08A]" />
+            <span>{tier.name}</span>
+          </span>
+
+          <button
+            type="button"
+            onClick={openEditModal}
+            aria-label="แก้ไขชื่อโปรไฟล์"
+            className="relative inline-flex items-center gap-1 rounded-full bg-white/20 hover:bg-white/30 border border-white/35 px-3 py-1 text-[11px] font-bold text-white backdrop-blur-md active:scale-95 transition"
+          >
+            <IconEdit className="w-3 h-3" />
+            <span>แก้ไข</span>
+          </button>
         </div>
-      </div>
+
+        {/* Overlapping Avatar + Member Summary */}
+        <div className="px-5 pb-5 text-center">
+          <div className="-mt-9 mb-2.5 flex justify-center relative z-10">
+            {linePictureUrl ? (
+              <img
+                src={linePictureUrl}
+                alt={member.name}
+                className="h-18 w-18 rounded-full object-cover ring-4 ring-white shadow-md bg-white"
+              />
+            ) : (
+              <div className="flex h-18 w-18 items-center justify-center rounded-full bg-[#04A148] text-white font-extrabold text-2xl ring-4 ring-white shadow-md">
+                {member.name.charAt(0) || 'ต'}
+              </div>
+            )}
+          </div>
+
+          <h2 className="text-lg font-extrabold text-[#0C2918] tracking-tight truncate">
+            {member.name}
+          </h2>
+          <p className="text-xs font-medium text-gray-500 mt-0.5 font-mono">
+            {formattedPhone ? formattedPhone : tier.nameTh}
+          </p>
+
+          {/* 2-Column Compact Highlights: Points + Birthday */}
+          <div className="mt-4 grid grid-cols-2 gap-2.5 text-left">
+            <div className="rounded-2xl bg-[#F4FBF6] border border-[#04A148]/14 px-3.5 py-2.5 flex items-center gap-2.5">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#FFB020] to-[#EA580C] text-white shadow-xs">
+                <IconCoins className="w-4 h-4" />
+              </div>
+              <div className="min-w-0">
+                <p className="text-[10px] font-semibold text-gray-500 leading-tight">คะแนนสะสม</p>
+                <p className="text-sm font-black text-[#0C2918] tabular-nums leading-tight mt-0.5 truncate">
+                  {member.currentPoints.toLocaleString()}{' '}
+                  <span className="text-[11px] font-bold text-[#027A36]">แต้ม</span>
+                </p>
+              </div>
+            </div>
+
+            <div className="rounded-2xl bg-[#F4FBF6] border border-[#04A148]/14 px-3.5 py-2.5 flex items-center gap-2.5">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#FF3B47] to-[#D91620] text-white shadow-xs">
+                <IconCalendar className="w-4 h-4" />
+              </div>
+              <div className="min-w-0">
+                <p className="text-[10px] font-semibold text-gray-500 leading-tight">วันเกิด</p>
+                <p className="text-xs font-extrabold text-[#0C2918] leading-tight mt-0.5 truncate">
+                  {formattedBirthDate}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* Profile Menu Items (Matching Home Sub-Menu Vibrant Gradient Icon Style) */}
       <div className="rounded-[20px] bg-white tj-surface-shadow border border-[#04A148]/12 divide-y divide-gray-100 overflow-hidden">
@@ -642,24 +668,6 @@ export function ProfileTabView({
             <div>
               <p className="text-xs font-extrabold text-[#0C2918]">ข้อมูลสมาชิก</p>
               <p className="text-[11px] text-gray-500">ดูบัตรสมาชิก วันเกิด เบอร์โทร และสาขาหลัก</p>
-            </div>
-          </div>
-          <IconChevronRight className="w-4 h-4 text-gray-400 shrink-0" />
-        </button>
-
-        {/* Edit Profile (Name only) */}
-        <button
-          type="button"
-          onClick={openEditModal}
-          className="w-full px-4 py-3.5 flex items-center justify-between hover:bg-[#F6FBF8] active:bg-[#EDF7F1] transition text-left"
-        >
-          <div className="flex items-center gap-3.5">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#A855F7] to-[#7E22CE] text-white shadow-[0_6px_14px_rgba(126,34,206,0.28)]">
-              <IconEdit className="w-5 h-5" />
-            </div>
-            <div>
-              <p className="text-xs font-extrabold text-[#0C2918]">แก้ไขโปรไฟล์</p>
-              <p className="text-[11px] text-gray-500">เปลี่ยนชื่อสมาชิกและตรวจสอบวันเกิดของคุณ</p>
             </div>
           </div>
           <IconChevronRight className="w-4 h-4 text-gray-400 shrink-0" />
