@@ -15,8 +15,11 @@ import {
   formatDisplayPhone,
   formatMemberCode,
   formatThaiDate,
+  getMemberBarcodePhone,
+  getMemberTier,
 } from '../utils/formatters';
 import CouponSection from './CouponSection';
+import MembershipCard from './MembershipCard';
 import ReceiptDetailModal from './ReceiptDetailModal';
 import {
   IconArrowLeft,
@@ -24,6 +27,7 @@ import {
   IconBell,
   IconChevronRight,
   IconCoins,
+  IconCrown,
   IconIdCard,
   IconRefresh,
   IconTag,
@@ -40,7 +44,7 @@ export function CouponsTabView({
       <div className="flex items-center justify-between px-0.5">
         <div>
           <h2 className="text-base font-extrabold text-[#0C2918]">คูปองของฉัน</h2>
-          <p className="text-xs text-gray-500">แตะที่คูปองเพื่อเปิดภาพเต็มจอพร้อมบาร์โค้ดสแกน</p>
+          <p className="text-xs text-gray-500">แตะที่คูปองเพื่อเปิดภาพพร้อมบาร์โค้ดสแกน</p>
         </div>
         <span className="rounded-full bg-[#FFF1F2] border border-[#E61E2A]/15 px-3 py-1 text-xs font-extrabold text-[#C81622]">
           {COUPON_ITEMS.length} ใบ
@@ -178,19 +182,19 @@ export function NotificationsTabView({
                 onMarkRead(item.id);
                 if (item.category === 'coupon') onOpenCoupons();
               }}
-              className={`w-full text-left rounded-2xl p-4 tj-surface-shadow border transition active:scale-[0.99] flex items-start gap-3 ${
+              className={`w-full text-left rounded-[20px] p-4 tj-surface-shadow border transition active:scale-[0.99] flex items-start gap-3 ${
                 isUnread
                   ? 'bg-[#F3FBF6] border-[#04A148]/25'
                   : 'bg-white border-[#04A148]/10'
               }`}
             >
               <div
-                className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
+                className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl text-white ${
                   item.category === 'coupon'
-                    ? 'bg-[#FFF1F2] text-[#C81622]'
+                    ? 'bg-gradient-to-br from-[#FF3B47] to-[#D91620] shadow-[0_5px_12px_rgba(230,30,42,0.28)]'
                     : item.category === 'points'
-                      ? 'bg-amber-50 text-amber-700'
-                      : 'bg-[#E9F7EF] text-[#027A36]'
+                      ? 'bg-gradient-to-br from-[#FFB020] to-[#EA580C] shadow-[0_5px_12px_rgba(234,88,12,0.28)]'
+                      : 'bg-gradient-to-br from-[#06B853] to-[#027A36] shadow-[0_5px_12px_rgba(4,161,72,0.28)]'
                 }`}
               >
                 {item.category === 'coupon' && <IconTicket className="w-5 h-5" />}
@@ -238,10 +242,13 @@ export function ProfileTabView({
 }) {
   const [showMemberInfo, setShowMemberInfo] = useState(false);
 
-  const displayMemberCode = formatMemberCode(member.memberCode);
+  const tier = getMemberTier(member.currentPoints);
+  const barcodePhone = getMemberBarcodePhone(member.phone);
+  const formattedPhone = barcodePhone ? formatDisplayPhone(barcodePhone) : null;
+  const displayMemberCode = formatMemberCode(member.memberCode, member.id);
   const formattedCreatedDate = formatThaiDate(member.createdAt);
 
-  // Drill-down view: ข้อมูลสมาชิก (must be tapped from Profile to view)
+  // Drill-down view: ข้อมูลสมาชิก (includes full Member Card + Details)
   if (showMemberInfo) {
     return (
       <div className="space-y-3.5">
@@ -254,6 +261,15 @@ export function ProfileTabView({
           <span>กลับหน้าโปรไฟล์</span>
         </button>
 
+        {/* Member Card inside Member Info */}
+        <MembershipCard
+          member={member}
+          linePictureUrl={linePictureUrl}
+          lineDisplayName={lineDisplayName}
+          onExpandScanner={onOpenScanner}
+        />
+
+        {/* Official Membership Details Table */}
         <section className="rounded-[20px] bg-white p-5 tj-surface-shadow border border-[#04A148]/12">
           <div className="flex items-center justify-between pb-3.5 border-b border-gray-100">
             <h2 className="text-sm font-extrabold text-[#0C2918] flex items-center gap-2">
@@ -273,29 +289,32 @@ export function ProfileTabView({
             </div>
 
             <div className="flex items-center justify-between py-3">
-              <dt className="text-gray-500">รหัสสมาชิก</dt>
-              <dd className="font-mono font-bold text-[#027A36] tracking-wider">
-                {displayMemberCode}
+              <dt className="text-gray-500">ระดับสมาชิก</dt>
+              <dd className="inline-flex items-center gap-1 font-bold text-amber-700">
+                <IconCrown className="w-3.5 h-3.5 text-amber-500" />
+                <span>{tier.name}</span>
               </dd>
             </div>
 
-            {member.phone && (
+            {formattedPhone && (
               <div className="flex items-center justify-between py-3">
-                <dt className="text-gray-500">เบอร์โทรศัพท์</dt>
-                <dd className="font-mono font-semibold text-[#183524]">
-                  {formatDisplayPhone(member.phone)}
+                <dt className="text-gray-500">เบอร์โทรศัพท์สมาชิก</dt>
+                <dd className="font-mono font-bold text-[#027A36] tracking-wider">
+                  {formattedPhone}
                 </dd>
               </div>
             )}
 
             <div className="flex items-center justify-between py-3">
-              <dt className="text-gray-500">วันที่สมัครสมาชิก</dt>
-              <dd className="font-semibold text-[#183524]">{formattedCreatedDate}</dd>
+              <dt className="text-gray-500">รหัสอ้างอิงสมาชิก</dt>
+              <dd className="font-mono font-semibold text-[#183524] tracking-wider">
+                {displayMemberCode}
+              </dd>
             </div>
 
             <div className="flex items-center justify-between py-3">
-              <dt className="text-gray-500">สถานะบัตร</dt>
-              <dd className="font-bold text-[#027A36]">{member.status}</dd>
+              <dt className="text-gray-500">วันที่สมัครสมาชิก</dt>
+              <dd className="font-semibold text-[#183524]">{formattedCreatedDate}</dd>
             </div>
 
             <div className="flex items-center justify-between py-3">
@@ -338,38 +357,39 @@ export function ProfileTabView({
 
         <div className="min-w-0 flex-1">
           <h2 className="text-base font-extrabold text-[#0C2918] truncate">{member.name}</h2>
-          {lineDisplayName && lineDisplayName !== member.name && (
-            <p className="text-xs text-gray-500 truncate">LINE: {lineDisplayName}</p>
-          )}
-          <div className="mt-1.5 flex items-center gap-2">
-            <span className="font-mono text-xs font-bold text-[#027A36] bg-[#E9F7EF] px-2.5 py-0.5 rounded-full">
-              {displayMemberCode}
+          <p className="text-xs text-gray-500 truncate">
+            {formattedPhone ? formattedPhone : tier.nameTh}
+          </p>
+          <div className="mt-1.5 flex items-center gap-2 flex-wrap">
+            <span className="inline-flex items-center gap-1 text-[11px] font-extrabold text-[#027A36] bg-[#E9F7EF] px-2.5 py-0.5 rounded-full border border-[#04A148]/15">
+              <IconCrown className="w-3 h-3 text-amber-500" />
+              <span>{tier.name}</span>
             </span>
-            <span className="text-xs font-bold text-amber-700">
+            <span className="text-xs font-extrabold text-amber-700 tabular-nums">
               {member.currentPoints.toLocaleString()} แต้ม
             </span>
           </div>
         </div>
       </div>
 
-      {/* Profile Menu Items */}
+      {/* Profile Menu Items (Matching Home Sub-Menu Vibrant Gradient Icon Style) */}
       <div className="rounded-[20px] bg-white tj-surface-shadow border border-[#04A148]/12 divide-y divide-gray-100 overflow-hidden">
-        {/* Tap to view Member Details */}
+        {/* Tap to view Member Card & Details */}
         <button
           type="button"
           onClick={() => setShowMemberInfo(true)}
           className="w-full px-4 py-3.5 flex items-center justify-between hover:bg-[#F6FBF8] active:bg-[#EDF7F1] transition text-left"
         >
-          <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E9F7EF] text-[#027A36]">
+          <div className="flex items-center gap-3.5">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#06B853] to-[#027A36] text-white shadow-[0_6px_14px_rgba(4,161,72,0.30)]">
               <IconIdCard className="w-5 h-5" />
             </div>
             <div>
               <p className="text-xs font-extrabold text-[#0C2918]">ข้อมูลสมาชิก</p>
-              <p className="text-[11px] text-gray-500">ดูรหัสสมาชิก สาขาหลัก และวันที่สมัคร</p>
+              <p className="text-[11px] text-gray-500">ดูบัตรสมาชิก เบอร์โทร สาขาหลัก และวันที่สมัคร</p>
             </div>
           </div>
-          <IconChevronRight className="w-4 h-4 text-gray-400" />
+          <IconChevronRight className="w-4 h-4 text-gray-400 shrink-0" />
         </button>
 
         {/* Open Barcode Scanner */}
@@ -378,8 +398,8 @@ export function ProfileTabView({
           onClick={onOpenScanner}
           className="w-full px-4 py-3.5 flex items-center justify-between hover:bg-[#F6FBF8] active:bg-[#EDF7F1] transition text-left"
         >
-          <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-50 text-amber-700">
+          <div className="flex items-center gap-3.5">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#FFB020] to-[#EA580C] text-white shadow-[0_6px_14px_rgba(234,88,12,0.28)]">
               <IconBarcode className="w-5 h-5" />
             </div>
             <div>
@@ -387,7 +407,7 @@ export function ProfileTabView({
               <p className="text-[11px] text-gray-500">เปิดบาร์โค้ดเต็มจอสำหรับแคชเชียร์สแกน</p>
             </div>
           </div>
-          <IconChevronRight className="w-4 h-4 text-gray-400" />
+          <IconChevronRight className="w-4 h-4 text-gray-400 shrink-0" />
         </button>
 
         {/* Refresh Member Data */}
@@ -397,8 +417,8 @@ export function ProfileTabView({
           disabled={isRefreshing}
           className="w-full px-4 py-3.5 flex items-center justify-between hover:bg-[#F6FBF8] active:bg-[#EDF7F1] transition text-left disabled:opacity-50"
         >
-          <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-50 text-sky-700">
+          <div className="flex items-center gap-3.5">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#22A7F0] to-[#0284C7] text-white shadow-[0_6px_14px_rgba(2,132,199,0.28)]">
               <div className={isRefreshing ? 'animate-spin' : ''}>
                 <IconRefresh className="w-5 h-5" />
               </div>
@@ -410,7 +430,7 @@ export function ProfileTabView({
               </p>
             </div>
           </div>
-          <IconChevronRight className="w-4 h-4 text-gray-400" />
+          <IconChevronRight className="w-4 h-4 text-gray-400 shrink-0" />
         </button>
       </div>
     </div>

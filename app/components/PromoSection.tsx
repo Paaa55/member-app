@@ -20,6 +20,8 @@ export default function PromoSection({
 }: PromoSectionProps) {
   useEffect(() => {
     if (!selectedPromo && !showAllPromos) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         if (selectedPromo) {
@@ -30,7 +32,10 @@ export default function PromoSection({
       }
     };
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
   }, [selectedPromo, showAllPromos, onSelectPromo, onToggleShowAll]);
 
   return (
@@ -73,20 +78,21 @@ export default function PromoSection({
         ))}
       </div>
 
-      {/* All Promotions Full List Modal */}
+      {/* All Promotions Full List Modal (Fixed Header + Scrollable Body + Fixed Footer) */}
       {showAllPromos && !selectedPromo && (
         <div
           role="dialog"
           aria-modal="true"
           aria-label="โปรโมชั่นและสิทธิพิเศษทั้งหมด"
-          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#061A0E]/75 p-0 sm:p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#061A0E]/75 p-0 sm:p-4 backdrop-blur-sm overscroll-none"
           onClick={() => onToggleShowAll(false)}
         >
           <div
-            className="w-full max-w-md rounded-t-[28px] sm:rounded-[28px] bg-white p-5 pb-6 shadow-2xl max-h-[88vh] overflow-y-auto"
+            className="w-full max-w-md rounded-t-[24px] sm:rounded-[24px] bg-white shadow-2xl max-h-[88dvh] flex flex-col overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between pb-3.5 border-b border-gray-100">
+            {/* Fixed Header */}
+            <div className="shrink-0 flex items-center justify-between px-5 py-4 border-b border-gray-100 bg-white">
               <h3 className="text-sm font-extrabold text-[#0C2918]">
                 โปรโมชั่นและสิทธิพิเศษทั้งหมด ({PROMO_ITEMS.length})
               </h3>
@@ -100,13 +106,14 @@ export default function PromoSection({
               </button>
             </div>
 
-            <div className="py-4 space-y-3">
+            {/* Scrollable Body */}
+            <div className="flex-1 overflow-y-auto overscroll-contain px-5 py-4 space-y-3">
               {PROMO_ITEMS.map((promo) => (
                 <button
                   key={promo.id}
                   type="button"
                   onClick={() => onSelectPromo(promo)}
-                  className="block w-full overflow-hidden rounded-2xl border border-[#04A148]/15 tj-surface-shadow active:scale-[0.99] transition"
+                  className="block w-full overflow-hidden rounded-[20px] border border-[#04A148]/15 tj-surface-shadow active:scale-[0.99] transition"
                 >
                   <img
                     src={promo.image}
@@ -116,70 +123,92 @@ export default function PromoSection({
                 </button>
               ))}
             </div>
+
+            {/* Fixed Footer */}
+            <div className="shrink-0 px-5 pt-3 pb-[calc(0.85rem+env(safe-area-inset-bottom))] border-t border-gray-100 bg-white">
+              <button
+                type="button"
+                onClick={() => onToggleShowAll(false)}
+                className="w-full rounded-xl bg-[#EDF5F0] py-3 text-xs font-bold text-[#0C2918] hover:bg-[#DFECE4] transition"
+              >
+                ปิดหน้าต่าง
+              </button>
+            </div>
           </div>
         </div>
       )}
 
-      {/* Promotion Detail Modal */}
+      {/* Promotion Detail Modal (Fixed Header + Scrollable Body + Fixed Footer) */}
       {selectedPromo && (
         <div
           role="dialog"
           aria-modal="true"
           aria-label={selectedPromo.title}
-          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#061A0E]/80 p-0 sm:p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#061A0E]/80 p-0 sm:p-4 backdrop-blur-sm overscroll-none"
           onClick={() => onSelectPromo(null)}
         >
           <div
-            className="w-full max-w-md rounded-t-[28px] sm:rounded-[28px] bg-white overflow-hidden shadow-2xl max-h-[90vh] overflow-y-auto"
+            className="w-full max-w-md rounded-t-[24px] sm:rounded-[24px] bg-white shadow-2xl max-h-[88dvh] flex flex-col overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="relative">
-              <img
-                src={selectedPromo.image}
-                alt={selectedPromo.title}
-                className="block w-full aspect-[640/340] object-cover"
-              />
+            {/* Fixed Top Header */}
+            <div className="shrink-0 flex items-center justify-between px-5 py-3.5 border-b border-gray-100 bg-white">
+              <h4 className="text-sm font-extrabold text-[#0C2918] truncate pr-3">
+                รายละเอียดโปรโมชั่น
+              </h4>
               <button
                 type="button"
                 onClick={() => onSelectPromo(null)}
                 aria-label="ปิดรายละเอียดโปรโมชั่น"
-                className="absolute right-3.5 top-3.5 rounded-full bg-black/45 p-2 text-white backdrop-blur-md hover:bg-black/65 transition"
+                className="shrink-0 rounded-full bg-gray-100 p-2 text-gray-500 hover:bg-gray-200 transition"
               >
                 <IconClose className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="p-5 space-y-3.5">
-              <div className="flex items-center justify-between gap-2">
-                <span className="rounded-full bg-[#FFF1F2] border border-[#E61E2A]/15 px-2.5 py-0.5 text-[11px] font-bold text-[#C81622]">
-                  {selectedPromo.badge}
-                </span>
-                <span className="text-[11px] font-semibold text-[#027A36]">
-                  {selectedPromo.period}
-                </span>
-              </div>
+            {/* Scrollable Body */}
+            <div className="flex-1 overflow-y-auto overscroll-contain">
+              <img
+                src={selectedPromo.image}
+                alt={selectedPromo.title}
+                className="block w-full aspect-[640/340] object-cover"
+              />
 
-              <div>
-                <h4 className="text-base font-extrabold text-[#0C2918] leading-snug">
-                  {selectedPromo.title}
-                </h4>
-                <p className="text-xs text-gray-600 mt-1.5 leading-relaxed">
-                  {selectedPromo.description}
-                </p>
-              </div>
+              <div className="p-5 space-y-3.5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="rounded-full bg-[#FFF1F2] border border-[#E61E2A]/15 px-2.5 py-0.5 text-[11px] font-bold text-[#C81622]">
+                    {selectedPromo.badge}
+                  </span>
+                  <span className="text-[11px] font-semibold text-[#027A36]">
+                    {selectedPromo.period}
+                  </span>
+                </div>
 
-              <div className="rounded-2xl bg-[#F4FBF6] border border-[#04A148]/15 p-3.5 space-y-2">
-                <p className="text-xs font-bold text-[#0C2918]">เงื่อนไขและรายละเอียด</p>
-                <ul className="space-y-1.5">
-                  {selectedPromo.highlights.map((line, i) => (
-                    <li key={i} className="flex items-start gap-2 text-xs text-[#1D3B29]">
-                      <IconCheck className="w-3.5 h-3.5 text-[#04A148] shrink-0 mt-0.5" />
-                      <span>{line}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+                <div>
+                  <h4 className="text-base font-extrabold text-[#0C2918] leading-snug">
+                    {selectedPromo.title}
+                  </h4>
+                  <p className="text-xs text-gray-600 mt-1.5 leading-relaxed">
+                    {selectedPromo.description}
+                  </p>
+                </div>
 
+                <div className="rounded-2xl bg-[#F4FBF6] border border-[#04A148]/15 p-3.5 space-y-2">
+                  <p className="text-xs font-bold text-[#0C2918]">เงื่อนไขและรายละเอียด</p>
+                  <ul className="space-y-1.5">
+                    {selectedPromo.highlights.map((line, i) => (
+                      <li key={i} className="flex items-start gap-2 text-xs text-[#1D3B29]">
+                        <IconCheck className="w-3.5 h-3.5 text-[#04A148] shrink-0 mt-0.5" />
+                        <span>{line}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            {/* Fixed Bottom Footer */}
+            <div className="shrink-0 px-5 pt-3 pb-[calc(0.85rem+env(safe-area-inset-bottom))] border-t border-gray-100 bg-white">
               <button
                 type="button"
                 onClick={() => onSelectPromo(null)}

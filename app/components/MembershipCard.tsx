@@ -37,8 +37,7 @@ export default function MembershipCard({
   const barcodeValue = barcodePhone || member.memberCode || member.id.slice(0, 8).toUpperCase();
   const barcodeDisplayLabel = barcodePhone
     ? formatDisplayPhone(barcodePhone)
-    : formatMemberCode(member.memberCode);
-  const displayMemberCode = formatMemberCode(member.memberCode);
+    : formatMemberCode(member.memberCode, member.id);
 
   const handleCopyValue = async (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -108,8 +107,8 @@ export default function MembershipCard({
                   LINE: {lineDisplayName}
                 </p>
               ) : (
-                <p className="text-[11px] text-emerald-100/90 font-mono tracking-wide truncate">
-                  {displayMemberCode}
+                <p className="text-[11px] text-emerald-100/95 font-medium truncate">
+                  {tier.nameTh}
                 </p>
               )}
             </div>

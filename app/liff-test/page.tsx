@@ -188,14 +188,14 @@ export default function LiffTestPage() {
 
   return (
     <main className="min-h-screen tj-page-bg text-[#112418] pb-[calc(4.75rem+env(safe-area-inset-bottom))] selection:bg-[#04A148]/20">
-      <div className="max-w-md mx-auto px-4 pt-3">
-        {/* Top Header */}
-        <DashboardHeader
-          branchName={member.homeBranchCode ? `สาขา ${member.homeBranchCode}` : 'สาขาสำนักงานใหญ่'}
-          isRefreshing={isRefreshing}
-          onRefresh={() => authenticate(true)}
-        />
+      {/* Pinned Top Navbar */}
+      <DashboardHeader
+        branchName={member.homeBranchCode ? `สาขา ${member.homeBranchCode}` : 'สาขาสำนักงานใหญ่'}
+        isRefreshing={isRefreshing}
+        onRefresh={() => authenticate(true)}
+      />
 
+      <div className="max-w-md mx-auto px-4 pt-3.5">
         {/* TAB: HOME */}
         {activeTab === 'home' && (
           <>

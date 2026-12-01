@@ -17,9 +17,9 @@ interface StateProps {
 export function LoadingView({ statusText = 'กำลังเตรียมบัตรสมาชิกเตือนใจ...' }: { statusText?: string }) {
   return (
     <main className="min-h-screen tj-page-bg text-[#112418]">
-      <div className="max-w-md mx-auto px-4 pt-3.5 pb-6">
-        {/* Header skeleton with square Tuenjai logo */}
-        <div className="flex items-center justify-between pb-3.5 pt-0.5">
+      {/* Pinned Header Skeleton matching DashboardHeader */}
+      <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-[#04A148]/10 pt-[env(safe-area-inset-top)] shadow-[0_2px_12px_rgba(12,41,24,0.04)]">
+        <div className="max-w-md mx-auto px-4 py-2.5 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <TuenjaiLogo
               variant="icon"
@@ -37,6 +37,9 @@ export function LoadingView({ statusText = 'กำลังเตรียมบ
           </div>
           <div className="h-7 w-24 rounded-full bg-[#04A148]/10 animate-pulse" />
         </div>
+      </header>
+
+      <div className="max-w-md mx-auto px-4 pt-3.5 pb-6">
 
         {/* Membership Card Skeleton */}
         <div className="w-full rounded-[20px] tj-card-gradient p-4 tj-card-shadow">

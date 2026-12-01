@@ -28,11 +28,16 @@ export default function ScannerModal({
 }: ScannerModalProps) {
   useEffect(() => {
     if (!isOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
   }, [isOpen, onClose]);
 
   if (!isOpen) return null;
@@ -42,7 +47,7 @@ export default function ScannerModal({
   const barcodeValue = barcodePhone || member.memberCode || member.id.slice(0, 8).toUpperCase();
   const barcodeDisplayLabel = barcodePhone
     ? formatDisplayPhone(barcodePhone)
-    : formatMemberCode(member.memberCode);
+    : formatMemberCode(member.memberCode, member.id);
 
   return (
     <div

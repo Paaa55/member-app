@@ -1,11 +1,18 @@
 import { Member, MemberQrPayload, MembershipTier } from '../types/member';
 
 /**
- * Format member code for display (e.g., "TJ-2026-0042")
+ * Format member code for display (e.g., "TJ-2026-0042").
+ * Never returns placeholder "TJ-PENDING"; falls back to phone or clean member ID.
  */
-export function formatMemberCode(code: string | null | undefined): string {
-  if (!code) return 'TJ-PENDING';
-  return code.toUpperCase();
+export function formatMemberCode(
+  code: string | null | undefined,
+  fallbackId?: string | null
+): string {
+  if (code && code.trim()) return code.trim().toUpperCase();
+  if (fallbackId && fallbackId.trim()) {
+    return `TJ-${fallbackId.replace(/[^a-zA-Z0-9]/g, '').slice(0, 6).toUpperCase()}`;
+  }
+  return 'สมาชิกเตือนใจ';
 }
 
 /**
