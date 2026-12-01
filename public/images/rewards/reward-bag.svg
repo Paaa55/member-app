@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160">
+  <defs>
+    <linearGradient id="rbagbg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A855F7"/>
+      <stop offset="100%" stop-color="#6D28D9"/>
+    </linearGradient>
+  </defs>
+  <rect width="160" height="160" rx="28" fill="url(#rbagbg)"/>
+  <circle cx="132" cy="26" r="34" fill="#FFFFFF" fill-opacity="0.14"/>
+  <!-- Illustrated Tuenjai Eco Tote Bag -->
+  <g transform="translate(36, 26)">
+    <!-- Handle -->
+    <path d="M24 32 C24 6, 64 6, 64 32" fill="none" stroke="#FDE68A" stroke-width="7" stroke-linecap="round"/>
+    <!-- Bag body -->
+    <rect x="4" y="30" width="80" height="78" rx="14" fill="#FFFFFF"/>
+    <rect x="4" y="30" width="80" height="16" rx="6" fill="#04A148"/>
+    <!-- Heart emblem on bag -->
+    <path d="M44 92 C44 92 22 79 22 65 C22 57 28 52 35 52 C39 52 42 54 44 58 C46 54 49 52 53 52 C60 52 66 57 66 65 C66 79 44 92 44 92 Z" fill="#E61E2A"/>
+    <text x="44" y="75" text-anchor="middle" fill="#FFFFFF" font-family="'Noto Sans Thai','Sukhumvit Set',sans-serif" font-size="14" font-weight="900">ใจ</text>
+  </g>
+  <text x="80" y="148" text-anchor="middle" fill="#FFFFFF" font-family="'Noto Sans Thai','Sukhumvit Set',sans-serif" font-size="13" font-weight="800">ถุงผ้าเตือนใจ</text>
+</svg>

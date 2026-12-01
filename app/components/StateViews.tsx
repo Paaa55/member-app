@@ -11,68 +11,105 @@ interface StateProps {
 }
 
 /**
- * Single unified loading skeleton matching the exact Dashboard layout.
- * Eliminates the jarring two-stage loading jump between LIFF init and member fetch.
+ * Single unified Lottie-style animated loading screen.
+ * Runs smoothly without layout jumps across LIFF init and member fetch.
  */
 export function LoadingView({ statusText = 'กำลังเตรียมบัตรสมาชิกเตือนใจ...' }: { statusText?: string }) {
   return (
-    <main className="min-h-screen tj-page-bg text-[#112418]">
-      {/* Pinned Header Skeleton matching DashboardHeader */}
-      <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-[#04A148]/10 pt-[env(safe-area-inset-top)] shadow-[0_2px_12px_rgba(12,41,24,0.04)]">
-        <div className="max-w-md mx-auto px-4 py-2.5 flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
+    <main className="min-h-dvh tj-page-bg text-[#112418] flex flex-col items-center justify-center p-6 overflow-hidden">
+      <div className="w-full max-w-xs flex flex-col items-center text-center">
+        {/* Lottie-style Animated Brand Stage */}
+        <div className="relative flex h-40 w-40 items-center justify-center">
+          {/* Expanding concentric emerald ripples */}
+          <span
+            aria-hidden="true"
+            className="absolute h-28 w-28 rounded-full border-2 border-[#04A148]/35 bg-[#04A148]/8 tj-anim-ripple"
+          />
+          <span
+            aria-hidden="true"
+            className="absolute h-28 w-28 rounded-full border-2 border-[#04A148]/25 bg-[#04A148]/5 tj-anim-ripple-delay"
+          />
+
+          {/* Rotating luminous gradient halo ring */}
+          <svg
+            viewBox="0 0 140 140"
+            aria-hidden="true"
+            className="absolute h-36 w-36 tj-anim-orbit"
+          >
+            <defs>
+              <linearGradient id="tjLoadHalo" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#04A148" stopOpacity="1" />
+                <stop offset="55%" stopColor="#34D399" stopOpacity="0.85" />
+                <stop offset="100%" stopColor="#FFE066" stopOpacity="0" />
+              </linearGradient>
+            </defs>
+            <circle
+              cx="70"
+              cy="70"
+              r="58"
+              fill="none"
+              stroke="url(#tjLoadHalo)"
+              strokeWidth="4.5"
+              strokeLinecap="round"
+              strokeDasharray="128 240"
+            />
+          </svg>
+
+          {/* Floating Tuenjai Heart Particle (top-right) */}
+          <div
+            aria-hidden="true"
+            className="absolute right-4 top-5 flex h-7 w-7 items-center justify-center rounded-full bg-white shadow-[0_4px_12px_rgba(230,30,42,0.22)] tj-anim-spark"
+          >
+            <svg viewBox="0 0 24 24" className="h-4 w-4 fill-[#E61E2A]">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+            </svg>
+          </div>
+
+          {/* Floating Golden Star Sparkle (bottom-left) */}
+          <div
+            aria-hidden="true"
+            className="absolute left-5 bottom-6 flex h-6 w-6 items-center justify-center rounded-full bg-white shadow-[0_4px_10px_rgba(245,158,11,0.25)] tj-anim-spark-delay"
+          >
+            <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 fill-[#F59E0B]">
+              <path d="M12 2L14.4 8.6L21 11L14.4 13.4L12 20L9.6 13.4L3 11L9.6 8.6L12 2Z" />
+            </svg>
+          </div>
+
+          {/* Center Levitating Tuenjai Emblem */}
+          <div className="relative z-10 tj-anim-bob">
             <TuenjaiLogo
               variant="icon"
               priority
-              className="h-10 w-10 aspect-square shrink-0 rounded-xl shadow-[0_4px_12px_rgba(4,161,72,0.22)]"
+              className="h-22 w-22 aspect-square rounded-[24px] shadow-[0_14px_30px_rgba(4,161,72,0.34)] ring-4 ring-white"
             />
-            <div>
-              <p className="text-[15px] font-extrabold text-[#0C2918] leading-tight">
-                เตือนใจ Member
-              </p>
-              <p className="text-[11px] font-semibold text-[#027A36] mt-0.5">
-                ครบดี ถูกดี คู่ชุมชน
-              </p>
-            </div>
-          </div>
-          <div className="h-7 w-24 rounded-full bg-[#04A148]/10 animate-pulse" />
-        </div>
-      </header>
-
-      <div className="max-w-md mx-auto px-4 pt-3.5 pb-6">
-
-        {/* Membership Card Skeleton */}
-        <div className="w-full rounded-[20px] tj-card-gradient p-4 tj-card-shadow">
-          <div className="flex items-center justify-between">
-            <div className="h-11 w-40 rounded-xl bg-white/20 animate-pulse" />
-            <div className="h-6 w-24 rounded-full bg-white/15 animate-pulse" />
-          </div>
-          <div className="mt-3.5 h-32 rounded-2xl bg-white/95 p-4 flex flex-col items-center justify-center gap-2.5">
-            <div className="h-12 w-4/5 rounded-lg bg-gray-200/80 animate-pulse" />
-            <div className="h-3.5 w-36 rounded-full bg-gray-200/80 animate-pulse" />
           </div>
         </div>
 
-        {/* 5 Sub-menu icons skeleton */}
-        <div className="mt-4 grid grid-cols-5 gap-2">
-          {[0, 1, 2, 3, 4].map((i) => (
-            <div key={i} className="flex flex-col items-center gap-1.5">
-              <div className="h-11 w-11 rounded-2xl bg-white border border-[#04A148]/10 animate-pulse" />
-              <div className="h-2.5 w-10 rounded-full bg-[#04A148]/10 animate-pulse" />
-            </div>
-          ))}
+        {/* Brand Title */}
+        <h1 className="mt-3 text-lg font-extrabold text-[#0C2918] tracking-tight">
+          เตือนใจ Member
+        </h1>
+        <p className="text-xs font-semibold text-[#027A36] mt-0.5">
+          ครบดี ถูกดี คู่ชุมชน
+        </p>
+
+        {/* Smooth Sliding Indeterminate Progress Bar */}
+        <div
+          role="progressbar"
+          aria-label={statusText}
+          className="mt-5 h-1.5 w-44 rounded-full bg-[#DCEFE3] overflow-hidden"
+        >
+          <div className="h-full w-16 rounded-full bg-gradient-to-r from-[#027A36] via-[#04A148] to-[#34D399] tj-anim-bar" />
         </div>
 
-        {/* Promo Banner Skeleton */}
-        <div className="mt-5 space-y-2.5">
-          <div className="h-3.5 w-36 rounded-full bg-[#04A148]/15 animate-pulse" />
-          <div className="h-36 w-full rounded-2xl bg-white border border-[#04A148]/10 animate-pulse" />
-        </div>
-
-        {/* Subtle single-line loading indicator */}
-        <div className="mt-5 flex items-center justify-center gap-2 text-xs font-semibold text-[#027A36]">
-          <span className="h-3.5 w-3.5 rounded-full border-2 border-[#04A148]/25 border-t-[#04A148] animate-spin" />
-          <span>{statusText}</span>
+        {/* Animated Status Text + 3-Dot Wave */}
+        <div className="mt-3.5 inline-flex items-center gap-2 rounded-full bg-white/90 px-4 py-1.5 border border-[#04A148]/15 tj-surface-shadow">
+          <span className="text-xs font-bold text-[#143723]">{statusText}</span>
+          <span className="inline-flex items-center gap-1" aria-hidden="true">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#04A148] tj-anim-dot-1" />
+            <span className="h-1.5 w-1.5 rounded-full bg-[#04A148] tj-anim-dot-2" />
+            <span className="h-1.5 w-1.5 rounded-full bg-[#E61E2A] tj-anim-dot-3" />
+          </span>
         </div>
       </div>
     </main>

@@ -21,6 +21,7 @@ import {
 import CouponSection from './CouponSection';
 import MembershipCard from './MembershipCard';
 import ReceiptDetailModal from './ReceiptDetailModal';
+import TuenjaiCardBackground from './TuenjaiCardBackground';
 import {
   IconArrowLeft,
   IconBarcode,
@@ -62,24 +63,29 @@ export function PointsTabView({ member }: { member: Member }) {
 
   return (
     <div className="space-y-4">
-      {/* Points Hero */}
-      <div className="rounded-[20px] tj-card-gradient tj-card-shadow p-5 text-white relative overflow-hidden">
-        <div className="pointer-events-none absolute inset-0 opacity-15 tj-card-mesh" />
+      {/* Points Hero (Exact same background as Home Membership Card) */}
+      <div className="rounded-[20px] tj-card-shadow p-5 text-white relative overflow-hidden border border-white/25">
+        <TuenjaiCardBackground />
         <div className="relative">
-          <p className="text-xs font-semibold text-white/90">คะแนนสะสมปัจจุบัน</p>
-          <div className="mt-1 flex items-baseline gap-1.5">
-            <span className="text-4xl font-black text-[#FFE066] tabular-nums">
+          <div className="flex items-center justify-between gap-2">
+            <p className="text-xs font-semibold text-white/95">คะแนนสะสมปัจจุบัน</p>
+            <span className="rounded-full bg-[#013B19]/50 border border-white/20 px-2.5 py-0.5 text-[10px] font-bold text-[#FFF7C2]">
+              25 บาท = 1 แต้ม
+            </span>
+          </div>
+          <div className="mt-1.5 flex items-baseline gap-1.5">
+            <span className="text-4xl font-black text-[#FFF08A] tabular-nums">
               {member.currentPoints.toLocaleString()}
             </span>
             <span className="text-sm font-bold text-white/95">แต้ม</span>
           </div>
           <p className="text-xs text-emerald-100/95 mt-2">
-            เทียบเท่าส่วนลดเงินสด {(member.currentPoints * 0.1).toFixed(0)} บาท · ยอดซื้อ 25 บาท = 1 แต้ม
+            เทียบเท่าส่วนลดเงินสด {(member.currentPoints * 0.1).toFixed(0)} บาท
           </p>
         </div>
       </div>
 
-      {/* Redeem Rewards */}
+      {/* Redeem Rewards (with reward illustrations) */}
       <section>
         <h3 className="text-xs font-extrabold text-[#0C2918] mb-2.5 px-0.5">แลกของรางวัลด้วยคะแนน</h3>
         <div className="space-y-2.5">
@@ -89,14 +95,21 @@ export function PointsTabView({ member }: { member: Member }) {
             return (
               <div
                 key={reward.id}
-                className="rounded-[20px] bg-white p-4 tj-surface-shadow border border-[#04A148]/12 flex items-center justify-between gap-3"
+                className="rounded-[20px] bg-white p-3.5 tj-surface-shadow border border-[#04A148]/12 flex items-center gap-3"
               >
-                <div className="min-w-0">
+                <img
+                  src={reward.image}
+                  alt={reward.title}
+                  className="h-16 w-16 shrink-0 rounded-2xl object-cover shadow-sm"
+                />
+                <div className="flex-1 min-w-0">
                   <span className="inline-block rounded-full bg-[#E9F7EF] px-2 py-0.5 text-[10px] font-bold text-[#027A36]">
                     {reward.tag}
                   </span>
-                  <h4 className="text-xs font-extrabold text-[#0C2918] mt-1">{reward.title}</h4>
-                  <p className="text-[11px] text-gray-500 mt-0.5">{reward.desc}</p>
+                  <h4 className="text-xs font-extrabold text-[#0C2918] mt-0.5 truncate">
+                    {reward.title}
+                  </h4>
+                  <p className="text-[11px] text-gray-500 mt-0.5 line-clamp-1">{reward.desc}</p>
                   <p className="text-xs font-extrabold text-[#027A36] mt-1">
                     {reward.pointsCost.toLocaleString()} แต้ม
                   </p>

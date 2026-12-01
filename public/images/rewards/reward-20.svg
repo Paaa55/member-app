@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160">
+  <defs>
+    <linearGradient id="r20bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06B853"/>
+      <stop offset="100%" stop-color="#026E30"/>
+    </linearGradient>
+  </defs>
+  <rect width="160" height="160" rx="28" fill="url(#r20bg)"/>
+  <circle cx="132" cy="28" r="34" fill="#FFFFFF" fill-opacity="0.12"/>
+  <circle cx="24" cy="142" r="28" fill="#013D1A" fill-opacity="0.25"/>
+  <!-- Mini voucher ticket -->
+  <g transform="translate(18, 34)">
+    <rect width="124" height="82" rx="14" fill="#FFFFFF"/>
+    <circle cx="0" cy="41" r="9" fill="#049B45"/>
+    <circle cx="124" cy="41" r="9" fill="#027A36"/>
+    <line x1="20" y1="22" x2="104" y2="22" stroke="#E9F7EF" stroke-width="2" stroke-dasharray="4 4"/>
+    <text x="62" y="18" text-anchor="middle" fill="#027A36" font-family="'Noto Sans Thai','Sukhumvit Set',sans-serif" font-size="12" font-weight="800">คูปองเงินสด</text>
+    <text x="62" y="61" text-anchor="middle" fill="#04A148" font-family="'Noto Sans Thai','Sukhumvit Set',sans-serif" font-size="38" font-weight="900">20฿</text>
+  </g>
+  <text x="80" y="142" text-anchor="middle" fill="#FFF08A" font-family="'Noto Sans Thai','Sukhumvit Set',sans-serif" font-size="13" font-weight="800">เตือนใจ Member</text>
+</svg>

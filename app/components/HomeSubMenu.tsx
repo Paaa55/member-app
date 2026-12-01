@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 'use client';
 
 import { useEffect, useState } from 'react';
@@ -9,7 +10,9 @@ import {
   PurchaseHistoryItem,
   REDEEM_REWARDS,
 } from '../data/memberCatalog';
+import MissionCard from './MissionCard';
 import ReceiptDetailModal from './ReceiptDetailModal';
+import TuenjaiCardBackground from './TuenjaiCardBackground';
 import {
   IconTag,
   IconTarget,
@@ -172,42 +175,12 @@ export default function HomeSubMenu({ member, onOpenAllPromos }: HomeSubMenuProp
 
             {/* Scrollable Body */}
             <div className="flex-1 overflow-y-auto overscroll-contain px-5 py-4">
-              {/* Missions */}
+              {/* Missions (with icons & adaptive joint steppers) */}
               {activeModal === 'missions' && (
                 <div className="space-y-3">
-                  {MISSION_ITEMS.map((mission) => {
-                    const pct = Math.min(100, Math.round((mission.current / mission.target) * 100));
-                    return (
-                      <div
-                        key={mission.id}
-                        className="rounded-2xl border border-[#04A148]/15 bg-[#F6FBF8] p-4"
-                      >
-                        <div className="flex items-start justify-between gap-2">
-                          <div>
-                            <h4 className="text-xs font-extrabold text-[#0C2918]">{mission.title}</h4>
-                            <p className="text-[11px] text-gray-600 mt-0.5">{mission.desc}</p>
-                          </div>
-                          <span className="shrink-0 rounded-full bg-[#FFF1F2] border border-[#E61E2A]/15 px-2.5 py-0.5 text-[10px] font-extrabold text-[#C81622]">
-                            {mission.reward}
-                          </span>
-                        </div>
-                        <div className="mt-3">
-                          <div className="flex justify-between text-[11px] font-semibold mb-1">
-                            <span className="text-gray-600">
-                              คืบหน้า {mission.current.toLocaleString()} / {mission.target.toLocaleString()} {mission.unit}
-                            </span>
-                            <span className="text-[#027A36] font-bold">{pct}%</span>
-                          </div>
-                          <div className="h-2 w-full rounded-full bg-[#DCEFE3] overflow-hidden">
-                            <div
-                              className="h-full rounded-full bg-[#04A148] transition-all"
-                              style={{ width: `${pct}%` }}
-                            />
-                          </div>
-                        </div>
-                      </div>
-                    );
-                  })}
+                  {MISSION_ITEMS.map((mission) => (
+                    <MissionCard key={mission.id} mission={mission} />
+                  ))}
                 </div>
               )}
 
@@ -273,19 +246,22 @@ export default function HomeSubMenu({ member, onOpenAllPromos }: HomeSubMenuProp
                 </div>
               )}
 
-              {/* Redeem Points */}
+              {/* Redeem Points (with promo-1 card bg & reward illustrations) */}
               {activeModal === 'redeem' && (
                 <div className="space-y-3">
-                  <div className="rounded-2xl tj-card-gradient p-4 text-white flex items-center justify-between">
-                    <div>
-                      <p className="text-[11px] text-white/90">คะแนนที่แลกได้ตอนนี้</p>
-                      <p className="text-2xl font-black text-[#FFE066] tabular-nums">
-                        {member.currentPoints.toLocaleString()} แต้ม
-                      </p>
+                  <div className="relative overflow-hidden rounded-[20px] tj-card-shadow p-4 text-white border border-white/20">
+                    <TuenjaiCardBackground />
+                    <div className="relative flex items-center justify-between gap-2">
+                      <div>
+                        <p className="text-[11px] font-semibold text-white/90">คะแนนสะสมปัจจุบัน</p>
+                        <p className="text-2xl font-black text-[#FFF08A] tabular-nums mt-0.5">
+                          {member.currentPoints.toLocaleString()} แต้ม
+                        </p>
+                      </div>
+                      <span className="rounded-full bg-[#013B19]/50 border border-white/20 px-3 py-1 text-[11px] font-bold">
+                        25฿ = 1 แต้ม
+                      </span>
                     </div>
-                    <span className="rounded-full bg-white/15 px-3 py-1 text-[11px] font-bold">
-                      25฿ = 1 แต้ม
-                    </span>
                   </div>
 
                   {REDEEM_REWARDS.map((reward) => {
@@ -294,14 +270,21 @@ export default function HomeSubMenu({ member, onOpenAllPromos }: HomeSubMenuProp
                     return (
                       <div
                         key={reward.id}
-                        className="rounded-2xl border border-[#04A148]/15 bg-[#F6FBF8] p-3.5 flex items-center justify-between gap-3"
+                        className="rounded-[20px] border border-[#04A148]/15 bg-[#F6FBF8] p-3 flex items-center gap-3"
                       >
-                        <div className="min-w-0">
+                        <img
+                          src={reward.image}
+                          alt={reward.title}
+                          className="h-16 w-16 shrink-0 rounded-2xl object-cover shadow-sm"
+                        />
+                        <div className="flex-1 min-w-0">
                           <span className="inline-block rounded-full bg-[#FFF1F2] px-2 py-0.5 text-[10px] font-bold text-[#C81622]">
                             {reward.tag}
                           </span>
-                          <h4 className="text-xs font-extrabold text-[#0C2918] mt-1">{reward.title}</h4>
-                          <p className="text-[11px] text-gray-600 mt-0.5">{reward.desc}</p>
+                          <h4 className="text-xs font-extrabold text-[#0C2918] mt-0.5 truncate">
+                            {reward.title}
+                          </h4>
+                          <p className="text-[11px] text-gray-600 mt-0.5 line-clamp-1">{reward.desc}</p>
                           <p className="text-xs font-extrabold text-[#027A36] mt-1">
                             ใช้ {reward.pointsCost.toLocaleString()} แต้ม
                           </p>
@@ -310,7 +293,7 @@ export default function HomeSubMenu({ member, onOpenAllPromos }: HomeSubMenuProp
                           type="button"
                           disabled={!canRedeem || isDone}
                           onClick={() => setRedeemedId(reward.id)}
-                          className="shrink-0 rounded-xl bg-[#027A36] hover:bg-[#025625] disabled:bg-gray-200 disabled:text-gray-500 text-white px-3.5 py-2 text-xs font-bold transition active:scale-95"
+                          className="shrink-0 rounded-xl bg-[#027A36] hover:bg-[#025625] disabled:bg-gray-200 disabled:text-gray-500 text-white px-3 py-2 text-xs font-bold transition active:scale-95"
                         >
                           {isDone ? 'แลกแล้ว' : canRedeem ? 'แลกสิทธิ์' : 'แต้มไม่พอ'}
                         </button>

@@ -29,6 +29,7 @@ export interface MissionItem {
   target: number;
   unit: string;
   reward: string;
+  category: 'shopping' | 'fresh' | 'invite' | 'coffee';
 }
 
 export interface BranchItem {
@@ -65,6 +66,7 @@ export interface PurchaseHistoryItem {
 
 export interface RedeemRewardItem {
   id: string;
+  image: string;
   title: string;
   desc: string;
   pointsCost: number;
@@ -179,12 +181,13 @@ export const COUPON_ITEMS: CouponItem[] = [
 export const MISSION_ITEMS: MissionItem[] = [
   {
     id: 'MSN-01',
-    title: 'ช้อปครบ 3 ครั้งในเดือนนี้',
+    title: 'ช้อปครบ 4 ครั้งในเดือนนี้',
     desc: 'ยอดซื้อขั้นต่ำ 200 บาทต่อครั้ง เพื่อรับแต้มโบนัส',
     current: 2,
-    target: 3,
+    target: 4,
     unit: 'ครั้ง',
     reward: '+50 แต้ม',
+    category: 'shopping',
   },
   {
     id: 'MSN-02',
@@ -194,15 +197,27 @@ export const MISSION_ITEMS: MissionItem[] = [
     target: 1500,
     unit: 'บาท',
     reward: 'คูปองลด 40฿',
+    category: 'fresh',
   },
   {
     id: 'MSN-03',
+    title: 'ดื่มกาแฟมุมเตือนใจครบ 3 แก้ว',
+    desc: 'สะสมครบ 3 แก้วรับฟรีเครื่องดื่มเย็น 1 แก้ว',
+    current: 1,
+    target: 3,
+    unit: 'แก้ว',
+    reward: 'ฟรี 1 แก้ว',
+    category: 'coffee',
+  },
+  {
+    id: 'MSN-04',
     title: 'ชวนเพื่อนสมัคร เตือนใจ Member',
     desc: 'รับแต้มพิเศษทันทีเมื่อเพื่อนช้อปครั้งแรก',
     current: 0,
     target: 1,
     unit: 'คน',
     reward: '+100 แต้ม',
+    category: 'invite',
   },
 ];
 
@@ -308,6 +323,7 @@ export const PURCHASE_HISTORY_ITEMS: PurchaseHistoryItem[] = [
 export const REDEEM_REWARDS: RedeemRewardItem[] = [
   {
     id: 'RWD-01',
+    image: '/images/rewards/reward-20.svg',
     title: 'ส่วนลดเงินสด 20 บาท',
     desc: 'ใช้เป็นส่วนลดท้ายบิลได้ทันที ไม่มีขั้นต่ำ',
     pointsCost: 200,
@@ -315,6 +331,7 @@ export const REDEEM_REWARDS: RedeemRewardItem[] = [
   },
   {
     id: 'RWD-02',
+    image: '/images/rewards/reward-50.svg',
     title: 'ส่วนลดเงินสด 50 บาท',
     desc: 'ใช้เป็นส่วนลดท้ายบิลเมื่อช้อปครบ 200 บาท',
     pointsCost: 450,
@@ -322,6 +339,7 @@ export const REDEEM_REWARDS: RedeemRewardItem[] = [
   },
   {
     id: 'RWD-03',
+    image: '/images/rewards/reward-bag.svg',
     title: 'ถุงผ้าลดโลกร้อน เตือนใจ',
     desc: 'รับของที่ระลึกที่จุดบริการลูกค้าทุกสาขา',
     pointsCost: 800,
