@@ -29,6 +29,7 @@ function buildContentSecurityPolicy(): string {
     "data:",
     "blob:",
     "https://profile.line-scdn.net",
+    "https://sprofile.line-scdn.net",
     "https://obs.line-scdn.net",
   ];
 
