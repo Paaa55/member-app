@@ -4,6 +4,7 @@ import { useState, useEffect, type FormEvent } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useLiff } from '@/app/components/LiffProvider';
+import TuenjaiLogo from '@/app/components/TuenjaiLogo';
 import { normalizePhoneNumber, formatDisplayPhone } from '@/app/utils/formatters';
 import {
   IconArrowLeft,
@@ -220,20 +221,18 @@ export default function PhoneRegisterPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#F6F9F5] px-4 py-6">
+    <main className="min-h-screen tj-page-bg px-4 py-6">
       <div className="max-w-md mx-auto">
         {/* Navigation Bar */}
         <div className="flex items-center justify-between mb-4">
           <Link
             href="/welcome"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#187B43] hover:text-[#12472B] py-1 px-2 -ml-2 rounded-lg"
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#027A36] hover:text-[#025625] py-1.5 px-2.5 -ml-2 rounded-xl hover:bg-[#E9F7EF] transition"
           >
             <IconArrowLeft className="w-4 h-4" />
             <span>กลับหน้าหลัก</span>
           </Link>
-          <span className="text-[11px] font-semibold tracking-wider text-gray-400 uppercase">
-            TJ Member Direct
-          </span>
+          <TuenjaiLogo variant="header" />
         </div>
 
         {/* Progress Bar */}
@@ -247,7 +246,7 @@ export default function PhoneRegisterPage() {
               <div
                 key={item}
                 className={`h-1.5 flex-1 rounded-full transition-all duration-300 ${
-                  active ? 'bg-[#187B43]' : 'bg-gray-200'
+                  active ? 'bg-[#04A148]' : 'bg-[#04A148]/15'
                 }`}
               />
             );
@@ -256,12 +255,12 @@ export default function PhoneRegisterPage() {
 
         {/* Error Alert Banner */}
         {errorMessage && (
-          <div className="mb-5 bg-red-50 border border-red-200 rounded-2xl p-4 flex items-start gap-3">
-            <div className="text-red-500 mt-0.5 shrink-0">
+          <div className="mb-5 bg-[#FFF1F2] border border-[#E61E2A]/25 rounded-2xl p-4 flex items-start gap-3">
+            <div className="text-[#C81622] mt-0.5 shrink-0">
               <IconAlertTriangle className="w-5 h-5" />
             </div>
-            <div className="flex-1 text-xs text-red-700 leading-relaxed">
-              <p className="font-semibold text-red-800">เกิดข้อผิดพลาด</p>
+            <div className="flex-1 text-xs text-[#991B1B] leading-relaxed">
+              <p className="font-bold text-[#7F1D1D]">เกิดข้อผิดพลาด</p>
               <p className="mt-0.5">{errorMessage}</p>
             </div>
           </div>
@@ -271,22 +270,22 @@ export default function PhoneRegisterPage() {
         {step === 'phone' && (
           <div className="space-y-5">
             <header>
-              <h1 className="text-2xl font-bold text-gray-900 tracking-tight">
+              <h1 className="text-2xl font-extrabold text-[#0C2918] tracking-tight">
                 สมัครสมาชิกด้วยเบอร์โทร
               </h1>
-              <p className="text-xs text-gray-500 mt-1">
+              <p className="text-xs text-gray-600 mt-1">
                 สมัครสมาชิกได้สะดวก รวดเร็ว พร้อมรับสิทธิประโยชน์ทันที
               </p>
             </header>
 
             <form
               onSubmit={handlePhoneSubmit}
-              className="bg-white rounded-3xl p-5 border border-gray-100 shadow-sm space-y-5"
+              className="bg-white rounded-[26px] p-5 border border-[#04A148]/12 tj-surface-shadow space-y-5"
             >
               <div>
-                <label className="block text-xs font-semibold text-gray-700 mb-1.5 flex items-center gap-1.5">
-                  <IconPhone className="w-3.5 h-3.5 text-gray-400" />
-                  เบอร์โทรศัพท์มือถือ <span className="text-red-500">*</span>
+                <label className="text-xs font-bold text-[#183524] mb-1.5 flex items-center gap-1.5">
+                  <IconPhone className="w-3.5 h-3.5 text-[#04A148]" />
+                  เบอร์โทรศัพท์มือถือ <span className="text-[#E61E2A]">*</span>
                 </label>
                 <input
                   autoFocus
@@ -299,9 +298,9 @@ export default function PhoneRegisterPage() {
                     setPhone(event.target.value.replace(/\D/g, ''))
                   }
                   placeholder="08XXXXXXXX"
-                  className="w-full text-base border border-gray-200 rounded-xl px-4 py-3.5 outline-none focus:border-[#187B43] focus:ring-1 focus:ring-[#187B43] transition bg-gray-50/50 font-mono tracking-wider"
+                  className="w-full text-base border border-gray-200 rounded-xl px-4 py-3.5 outline-none focus:border-[#04A148] focus:ring-2 focus:ring-[#04A148]/20 transition bg-[#F9FBFA] font-mono tracking-wider"
                 />
-                <p className="text-[11px] text-gray-400 mt-1.5">
+                <p className="text-[11px] text-gray-500 mt-1.5">
                   เราจะส่งรหัสยืนยัน OTP ไปยังเบอร์นี้เพื่อความปลอดภัย
                 </p>
               </div>
@@ -310,7 +309,7 @@ export default function PhoneRegisterPage() {
                 <button
                   type="submit"
                   disabled={isSubmitting || phone.length !== 10}
-                  className="w-full bg-[#187B43] hover:bg-[#12472B] disabled:bg-gray-300 text-white font-semibold py-3.5 px-6 rounded-2xl shadow-sm transition active:scale-[0.98] flex items-center justify-center gap-2"
+                  className="w-full bg-[#027A36] hover:bg-[#025625] disabled:bg-gray-300 text-white font-bold py-3.5 px-6 rounded-2xl shadow-[0_8px_20px_rgba(2,122,54,0.24)] transition active:scale-[0.98] flex items-center justify-center gap-2"
                 >
                   {isSubmitting ? (
                     <>
@@ -330,12 +329,12 @@ export default function PhoneRegisterPage() {
         {step === 'otp' && (
           <div className="space-y-5">
             <header>
-              <h1 className="text-2xl font-bold text-gray-900 tracking-tight">
+              <h1 className="text-2xl font-extrabold text-[#0C2918] tracking-tight">
                 ยืนยันเบอร์โทรศัพท์
               </h1>
-              <p className="text-xs text-gray-500 mt-1">
+              <p className="text-xs text-gray-600 mt-1">
                 กรอกรหัส OTP 6 หลักที่ระบบส่งไปยังเบอร์{' '}
-                <span className="font-semibold text-gray-800">
+                <span className="font-bold text-[#0C2918]">
                   {formatDisplayPhone(phone)}
                 </span>
               </p>
@@ -343,7 +342,7 @@ export default function PhoneRegisterPage() {
 
             {/* Demo Notice */}
             <div className="bg-amber-50 border border-amber-200/80 rounded-2xl p-4 text-xs text-amber-900">
-              <div className="flex items-center gap-1.5 font-semibold">
+              <div className="flex items-center gap-1.5 font-bold">
                 <span className="inline-block w-2 h-2 rounded-full bg-amber-500" />
                 <span>DEMO ENVIRONMENT</span>
               </div>
@@ -353,9 +352,9 @@ export default function PhoneRegisterPage() {
               </p>
             </div>
 
-            <div className="bg-white rounded-3xl p-5 border border-gray-100 shadow-sm space-y-5">
+            <div className="bg-white rounded-[26px] p-5 border border-[#04A148]/12 tj-surface-shadow space-y-5">
               <div>
-                <label className="block text-xs font-semibold text-gray-700 text-center mb-3">
+                <label className="block text-xs font-bold text-[#183524] text-center mb-3">
                   รหัสยืนยัน OTP 6 หลัก
                 </label>
                 <input
@@ -370,22 +369,22 @@ export default function PhoneRegisterPage() {
                     setErrorMessage('');
                   }}
                   placeholder="------"
-                  className="w-full text-center tracking-[0.5em] text-2xl font-bold text-gray-800 border border-gray-200 rounded-2xl py-3.5 outline-none focus:border-[#187B43] focus:ring-1 focus:ring-[#187B43] bg-gray-50/50 font-mono"
+                  className="w-full text-center tracking-[0.5em] text-2xl font-extrabold text-[#0C2918] border border-gray-200 rounded-2xl py-3.5 outline-none focus:border-[#04A148] focus:ring-2 focus:ring-[#04A148]/20 bg-[#F9FBFA] font-mono"
                 />
               </div>
 
               {/* Resend Cooldown */}
               <div className="text-center">
                 {cooldown > 0 ? (
-                  <p className="text-xs text-gray-400">
-                    ขอรหัสใหม่ได้ใน <span className="font-semibold text-gray-600">{cooldown}</span> วินาที
+                  <p className="text-xs text-gray-500">
+                    ขอรหัสใหม่ได้ใน <span className="font-bold text-[#0C2918]">{cooldown}</span> วินาที
                   </p>
                 ) : (
                   <button
                     type="button"
                     onClick={handleResendOtp}
                     disabled={isSubmitting}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#187B43] hover:text-[#12472B]"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#027A36] hover:text-[#025625]"
                   >
                     <IconRefresh className="w-3.5 h-3.5" />
                     <span>ขอรหัส OTP อีกครั้ง</span>
@@ -398,7 +397,7 @@ export default function PhoneRegisterPage() {
                   type="button"
                   onClick={handleVerifyOtp}
                   disabled={isSubmitting || otp.length !== 6}
-                  className="w-full bg-[#187B43] hover:bg-[#12472B] disabled:bg-gray-300 text-white font-semibold py-3.5 px-6 rounded-2xl shadow-sm transition active:scale-[0.98] flex items-center justify-center gap-2"
+                  className="w-full bg-[#027A36] hover:bg-[#025625] disabled:bg-gray-300 text-white font-bold py-3.5 px-6 rounded-2xl shadow-[0_8px_20px_rgba(2,122,54,0.24)] transition active:scale-[0.98] flex items-center justify-center gap-2"
                 >
                   {isSubmitting ? (
                     <>
@@ -417,7 +416,7 @@ export default function PhoneRegisterPage() {
                     setOtp('');
                     setErrorMessage('');
                   }}
-                  className="w-full text-xs font-medium text-gray-400 hover:text-gray-600 py-2"
+                  className="w-full text-xs font-semibold text-gray-500 hover:text-gray-700 py-2"
                 >
                   แก้ไขเบอร์โทรศัพท์
                 </button>
@@ -430,10 +429,10 @@ export default function PhoneRegisterPage() {
         {step === 'profile' && (
           <div className="space-y-5">
             <header>
-              <h1 className="text-2xl font-bold text-gray-900 tracking-tight">
+              <h1 className="text-2xl font-extrabold text-[#0C2918] tracking-tight">
                 ข้อมูลส่วนบุคคล
               </h1>
-              <p className="text-xs text-green-700 mt-1 flex items-center gap-1 font-medium">
+              <p className="text-xs text-[#027A36] mt-1 flex items-center gap-1 font-bold">
                 <IconCheck className="w-3.5 h-3.5" />
                 ยืนยันเบอร์ {formatDisplayPhone(phone)} สำเร็จแล้ว
               </p>
@@ -441,12 +440,12 @@ export default function PhoneRegisterPage() {
 
             <form
               onSubmit={handleProfileSubmit}
-              className="bg-white rounded-3xl p-5 border border-gray-100 shadow-sm space-y-4"
+              className="bg-white rounded-[26px] p-5 border border-[#04A148]/12 tj-surface-shadow space-y-4"
             >
               <div>
-                <label className="block text-xs font-semibold text-gray-700 mb-1.5 flex items-center gap-1.5">
-                  <IconUser className="w-3.5 h-3.5 text-gray-400" />
-                  ชื่อ - นามสกุล <span className="text-red-500">*</span>
+                <label className="text-xs font-bold text-[#183524] mb-1.5 flex items-center gap-1.5">
+                  <IconUser className="w-3.5 h-3.5 text-[#04A148]" />
+                  ชื่อ - นามสกุล <span className="text-[#E61E2A]">*</span>
                 </label>
                 <input
                   required
@@ -455,32 +454,32 @@ export default function PhoneRegisterPage() {
                   value={name}
                   onChange={(event) => setName(event.target.value)}
                   placeholder="ระบุชื่อและนามสกุลจริง"
-                  className="w-full text-sm border border-gray-200 rounded-xl px-3.5 py-3 outline-none focus:border-[#187B43] focus:ring-1 focus:ring-[#187B43] transition bg-gray-50/50"
+                  className="w-full text-sm border border-gray-200 rounded-xl px-3.5 py-3 outline-none focus:border-[#04A148] focus:ring-2 focus:ring-[#04A148]/20 transition bg-[#F9FBFA]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-gray-700 mb-1.5 flex items-center gap-1.5">
-                  <IconCalendar className="w-3.5 h-3.5 text-gray-400" />
+                <label className="text-xs font-bold text-[#183524] mb-1.5 flex items-center gap-1.5">
+                  <IconCalendar className="w-3.5 h-3.5 text-[#04A148]" />
                   วันเกิด <span className="text-gray-400 font-normal">(ไม่บังคับ)</span>
                 </label>
                 <input
                   type="date"
                   value={birthDate}
                   onChange={(event) => setBirthDate(event.target.value)}
-                  className="w-full text-sm border border-gray-200 rounded-xl px-3.5 py-3 outline-none focus:border-[#187B43] focus:ring-1 focus:ring-[#187B43] transition bg-gray-50/50"
+                  className="w-full text-sm border border-gray-200 rounded-xl px-3.5 py-3 outline-none focus:border-[#04A148] focus:ring-2 focus:ring-[#04A148]/20 transition bg-[#F9FBFA]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-gray-700 mb-1.5 flex items-center gap-1.5">
-                  <IconBuilding className="w-3.5 h-3.5 text-gray-400" />
+                <label className="text-xs font-bold text-[#183524] mb-1.5 flex items-center gap-1.5">
+                  <IconBuilding className="w-3.5 h-3.5 text-[#04A148]" />
                   สาขาหลักที่ใช้บริการ <span className="text-gray-400 font-normal">(ไม่บังคับ)</span>
                 </label>
                 <select
                   value={branchCode}
                   onChange={(event) => setBranchCode(event.target.value)}
-                  className="w-full text-sm border border-gray-200 rounded-xl px-3.5 py-3 outline-none focus:border-[#187B43] focus:ring-1 focus:ring-[#187B43] transition bg-gray-50/50 text-gray-700"
+                  className="w-full text-sm border border-gray-200 rounded-xl px-3.5 py-3 outline-none focus:border-[#04A148] focus:ring-2 focus:ring-[#04A148]/20 transition bg-[#F9FBFA] text-[#183524]"
                 >
                   <option value="">เลือกสาขาใกล้บ้าน</option>
                   <option value="HQ">สำนักงานใหญ่ (HQ)</option>
@@ -494,7 +493,7 @@ export default function PhoneRegisterPage() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full bg-[#187B43] hover:bg-[#12472B] disabled:bg-gray-300 text-white font-semibold py-3.5 px-6 rounded-2xl shadow-sm transition active:scale-[0.98] flex items-center justify-center gap-2"
+                  className="w-full bg-[#027A36] hover:bg-[#025625] disabled:bg-gray-300 text-white font-bold py-3.5 px-6 rounded-2xl shadow-[0_8px_20px_rgba(2,122,54,0.24)] transition active:scale-[0.98] flex items-center justify-center gap-2"
                 >
                   {isSubmitting ? (
                     <>
@@ -512,38 +511,38 @@ export default function PhoneRegisterPage() {
 
         {/* STEP 4: Completed */}
         {step === 'completed' && (
-          <div className="bg-white rounded-3xl p-6 border border-gray-100 shadow-sm text-center space-y-5 animate-in fade-in duration-300">
-            <div className="w-16 h-16 rounded-full bg-emerald-50 border border-emerald-100 text-[#187B43] flex items-center justify-center mx-auto">
+          <div className="bg-white rounded-[28px] p-6 border border-[#04A148]/15 tj-surface-shadow text-center space-y-5">
+            <div className="w-16 h-16 rounded-full bg-[#E9F7EF] border border-[#04A148]/25 text-[#027A36] flex items-center justify-center mx-auto">
               <IconCheck className="w-8 h-8" />
             </div>
 
             <div>
-              <h1 className="text-xl font-bold text-gray-900">สมัครสมาชิกสำเร็จ</h1>
-              <p className="text-xs text-gray-500 mt-1">
+              <h1 className="text-xl font-extrabold text-[#0C2918]">สมัครสมาชิกสำเร็จ</h1>
+              <p className="text-xs text-gray-600 mt-1">
                 ข้อมูลของคุณถูกบันทึกในระบบเรียบร้อยแล้ว
               </p>
             </div>
 
-            <div className="bg-[#F8FAF7] rounded-2xl p-4 text-left border border-gray-100 space-y-2 text-xs">
-              <div className="flex justify-between py-1 border-b border-gray-100">
-                <span className="text-gray-400">ชื่อสมาชิก</span>
-                <span className="font-semibold text-gray-800">
+            <div className="bg-[#F4FBF6] rounded-2xl p-4 text-left border border-[#04A148]/15 space-y-2 text-xs">
+              <div className="flex justify-between py-1 border-b border-[#04A148]/10">
+                <span className="text-gray-500">ชื่อสมาชิก</span>
+                <span className="font-bold text-[#0C2918]">
                   {registeredMember?.name || name}
                 </span>
               </div>
-              <div className="flex justify-between py-1 border-b border-gray-100">
-                <span className="text-gray-400">หมายเลขสมาชิก</span>
-                <span className="font-mono font-semibold text-[#187B43]">
+              <div className="flex justify-between py-1 border-b border-[#04A148]/10">
+                <span className="text-gray-500">หมายเลขสมาชิก</span>
+                <span className="font-mono font-bold text-[#027A36]">
                   {registeredMember?.memberCode || 'TJ-MEMBER'}
                 </span>
               </div>
-              <div className="flex justify-between py-1 border-b border-gray-100">
-                <span className="text-gray-400">เบอร์โทรศัพท์</span>
-                <span className="font-mono text-gray-700">{formatDisplayPhone(phone)}</span>
+              <div className="flex justify-between py-1 border-b border-[#04A148]/10">
+                <span className="text-gray-500">เบอร์โทรศัพท์</span>
+                <span className="font-mono text-[#183524]">{formatDisplayPhone(phone)}</span>
               </div>
               <div className="flex justify-between py-1">
-                <span className="text-gray-400">สถานะสมาชิก</span>
-                <span className="font-semibold text-emerald-600 flex items-center gap-1">
+                <span className="text-gray-500">สถานะสมาชิก</span>
+                <span className="font-bold text-[#027A36] flex items-center gap-1">
                   <IconCrown className="w-3.5 h-3.5" />
                   สมาชิกทั่วไป
                 </span>
@@ -554,14 +553,15 @@ export default function PhoneRegisterPage() {
               {isLoggedIn ? (
                 <button
                   onClick={() => router.replace('/liff-test')}
-                  className="w-full bg-[#187B43] hover:bg-[#12472B] text-white font-semibold py-3.5 px-6 rounded-2xl shadow-sm transition active:scale-[0.98]"
+                  type="button"
+                  className="w-full bg-[#027A36] hover:bg-[#025625] text-white font-bold py-3.5 px-6 rounded-2xl shadow-sm transition active:scale-[0.98]"
                 >
                   เข้าสู่บัตรสมาชิกดิจิทัล
                 </button>
               ) : (
                 <Link
                   href="/welcome"
-                  className="block w-full bg-[#187B43] hover:bg-[#12472B] text-white font-semibold py-3.5 px-6 rounded-2xl shadow-sm transition active:scale-[0.98]"
+                  className="block w-full bg-[#027A36] hover:bg-[#025625] text-white font-bold py-3.5 px-6 rounded-2xl shadow-sm transition active:scale-[0.98]"
                 >
                   กลับหน้าหลัก
                 </Link>
@@ -571,8 +571,8 @@ export default function PhoneRegisterPage() {
         )}
 
         <footer className="mt-8 text-center">
-          <p className="text-[11px] text-gray-400 font-medium">
-            TJ Member Platform · Tuenjai Panit Group
+          <p className="text-[11px] text-[#027A36]/75 font-semibold">
+            เตือนใจ Member · ครบดี ถูกดี คู่ชุมชน
           </p>
         </footer>
       </div>

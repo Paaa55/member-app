@@ -1,8 +1,14 @@
-
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Geist, Geist_Mono, Noto_Sans_Thai } from "next/font/google";
 import "./globals.css";
 import { LiffProvider } from "./components/LiffProvider";
+
+const notoSansThai = Noto_Sans_Thai({
+  variable: "--font-noto-thai",
+  subsets: ["thai", "latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
+});
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -16,10 +22,14 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "TJ Member",
-    template: "%s | TJ Member",
+    default: "เตือนใจ Member",
+    template: "%s | เตือนใจ Member",
   },
-  description: "ระบบสมาชิก TJ Member - Tuenjai Panit Group",
+  description: "ระบบสมาชิกเตือนใจ Member · ครบดี ถูกดี คู่ชุมชน (Tuenjai Panit Group)",
+};
+
+export const viewport: Viewport = {
+  themeColor: "#04A148",
 };
 
 export default function RootLayout({
@@ -30,7 +40,7 @@ export default function RootLayout({
   return (
     <html
       lang="th"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${notoSansThai.variable} ${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <LiffProvider>

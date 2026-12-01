@@ -1,16 +1,88 @@
 @import "tailwindcss";
 
 :root {
-  --background: #F6F8F5;
-  --foreground: #1A2B20;
+  --tj-green: #04A148;
+  --tj-green-mid: #03873C;
+  --tj-green-dark: #027A36;
+  --tj-green-deep: #025625;
+  --tj-green-soft: #E9F7EF;
+  --tj-red: #E61E2A;
+  --tj-red-soft: #FFF1F2;
+  --background: #F3F8F4;
+  --foreground: #112418;
+  --in-oklab: ;
+  --in-oklch: ;
+}
+
+@supports (background: linear-gradient(in oklab, white, black)) {
+  :root {
+    --in-oklab: in oklab;
+    --in-oklch: in oklch;
+  }
+}
+
+html {
+  color-scheme: light;
 }
 
 body {
-  background-color: #F6F8F5;
-  color: #1A2B20;
-  font-family: var(--font-geist-sans), 'Sukhumvit Set', -apple-system, BlinkMacSystemFont, 'Prompt', 'Noto Sans Thai', 'Thonburi', sans-serif;
+  background-color: var(--background);
+  color: var(--foreground);
+  accent-color: var(--tj-green-dark);
+  font-family: var(--font-noto-thai), var(--font-geist-sans), 'Sukhumvit Set', -apple-system, BlinkMacSystemFont, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* Warm bright community retail page backdrop */
+.tj-page-bg {
+  background-color: var(--background);
+  background-image:
+    radial-gradient(ellipse 90% 42% at 50% -6%, color-mix(in oklab, var(--tj-green) 14%, transparent), transparent 72%),
+    linear-gradient(to bottom var(--in-oklab), #EDF8F1 0%, #F4F8F5 38%, #F6F8F6 100%);
+}
+
+/* Signature Tuenjai emerald membership card gradient (starts at exact #04A148 to blend seamlessly with the logo) */
+.tj-card-gradient {
+  background: linear-gradient(
+    140deg var(--in-oklab),
+    #04A148 0%,
+    #038A3E 48%,
+    #02662D 100%
+  );
+}
+
+/* Subtle dot mesh overlay */
+.tj-card-mesh {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.22) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* Layered realistic card shadow */
+.tj-card-shadow {
+  box-shadow:
+    0 2px 6px rgba(2, 86, 37, 0.08),
+    0 14px 32px -6px rgba(4, 161, 72, 0.28),
+    0 24px 48px -12px rgba(2, 86, 37, 0.22);
+}
+
+.tj-surface-shadow {
+  box-shadow:
+    0 1px 2px rgba(17, 36, 24, 0.04),
+    0 8px 24px -6px rgba(4, 161, 72, 0.08);
+}
+
+/* Accessible focus ring across interactive controls */
+:where(button, a, input, select, [role="button"]):focus-visible {
+  outline: 2px solid var(--tj-green-dark);
+  outline-offset: 2px;
+}
+
+/* Forced Colors Mode safety */
+@media (forced-colors: active) {
+  .tj-card-gradient {
+    border: 2px solid CanvasText;
+  }
 }
 
 /* Custom scrollbar hiding for horizontal tabs */

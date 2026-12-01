@@ -5,6 +5,7 @@ import { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useLiff } from '@/app/components/LiffProvider';
+import TuenjaiLogo from '@/app/components/TuenjaiLogo';
 import { normalizePhoneNumber, formatDisplayPhone } from '@/app/utils/formatters';
 import {
   IconArrowLeft,
@@ -286,10 +287,11 @@ export default function LineRegisterPage() {
   // Loading state
   if (liffLoading || tokenLoading) {
     return (
-      <main className="min-h-screen bg-[#F6F9F5] flex flex-col items-center justify-center p-6 text-center">
-        <div className="w-12 h-12 rounded-full border-3 border-[#187B43]/20 border-t-[#187B43] animate-spin mb-4" />
-        <h2 className="text-base font-semibold text-gray-800">กำลังตรวจสอบข้อมูล LINE</h2>
-        <p className="text-xs text-gray-400 mt-1">กรุณารอสักครู่ ระบบกำลังจัดเตรียมข้อมูลสมาชิก</p>
+      <main className="min-h-screen tj-page-bg flex flex-col items-center justify-center p-6 text-center">
+        <TuenjaiLogo variant="badge" priority className="mb-5" />
+        <div className="w-10 h-10 rounded-full border-3 border-[#04A148]/20 border-t-[#04A148] animate-spin mb-4" />
+        <h2 className="text-base font-extrabold text-[#0C2918]">กำลังตรวจสอบข้อมูล LINE</h2>
+        <p className="text-xs text-gray-500 mt-1">กรุณารอสักครู่ ระบบกำลังจัดเตรียมข้อมูลสมาชิก</p>
       </main>
     );
   }
@@ -297,24 +299,28 @@ export default function LineRegisterPage() {
   // Not logged in with LINE
   if (!isLoggedIn || !user) {
     return (
-      <main className="min-h-screen bg-[#F6F9F5] flex flex-col items-center justify-center p-6">
-        <div className="max-w-sm w-full bg-white rounded-3xl p-6 shadow-sm border border-gray-100 text-center">
-          <div className="w-16 h-16 rounded-2xl bg-emerald-50 border border-emerald-100 flex items-center justify-center mx-auto mb-4 text-[#187B43]">
-            <IconLock className="w-8 h-8" />
+      <main className="min-h-screen tj-page-bg flex flex-col items-center justify-center p-6">
+        <div className="max-w-sm w-full bg-white rounded-[28px] p-6 tj-surface-shadow border border-[#04A148]/15 text-center">
+          <div className="flex justify-center mb-4">
+            <TuenjaiLogo variant="header" />
           </div>
-          <h1 className="text-xl font-bold text-gray-900">กรุณาเข้าสู่ระบบ LINE</h1>
-          <p className="text-sm text-gray-500 mt-2">
-            เพื่อความปลอดภัยและเชื่อมต่อข้อมูลสมาชิก TJ Member กรุณาเข้าสู่ระบบผ่าน LINE
+          <div className="w-14 h-14 rounded-2xl bg-[#E9F7EF] border border-[#04A148]/20 flex items-center justify-center mx-auto mb-4 text-[#027A36]">
+            <IconLock className="w-7 h-7" />
+          </div>
+          <h1 className="text-xl font-extrabold text-[#0C2918]">กรุณาเข้าสู่ระบบ LINE</h1>
+          <p className="text-xs text-gray-600 mt-2 leading-relaxed">
+            เพื่อความปลอดภัยและเชื่อมต่อข้อมูลสมาชิก เตือนใจ Member กรุณาเข้าสู่ระบบผ่าน LINE
           </p>
           <button
             onClick={login}
-            className="w-full mt-6 bg-[#06C755] hover:bg-[#05b34c] text-white font-semibold py-3.5 px-6 rounded-2xl shadow-sm transition active:scale-[0.98]"
+            type="button"
+            className="w-full mt-6 bg-[#06C755] hover:bg-[#05b34c] text-white font-bold py-3.5 px-6 rounded-2xl shadow-[0_8px_20px_rgba(6,199,85,0.25)] transition active:scale-[0.98]"
           >
             เข้าสู่ระบบด้วย LINE
           </button>
           <Link
             href="/welcome"
-            className="inline-block mt-4 text-xs font-medium text-gray-400 hover:text-gray-600"
+            className="inline-block mt-4 text-xs font-semibold text-[#027A36] hover:text-[#025625]"
           >
             กลับหน้าหลัก
           </Link>
@@ -324,20 +330,18 @@ export default function LineRegisterPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#F6F9F5] px-4 py-6">
+    <main className="min-h-screen tj-page-bg px-4 py-6">
       <div className="max-w-md mx-auto">
         {/* Navigation Bar */}
         <div className="flex items-center justify-between mb-4">
           <Link
             href="/welcome"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#187B43] hover:text-[#12472B] py-1 px-2 -ml-2 rounded-lg"
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#027A36] hover:text-[#025625] py-1.5 px-2.5 -ml-2 rounded-xl hover:bg-[#E9F7EF] transition"
           >
             <IconArrowLeft className="w-4 h-4" />
             <span>กลับหน้าหลัก</span>
           </Link>
-          <span className="text-[11px] font-semibold tracking-wider text-gray-400 uppercase">
-            TJ Member Register
-          </span>
+          <TuenjaiLogo variant="header" />
         </div>
 
         {/* Step Progress Bar */}
@@ -345,30 +349,30 @@ export default function LineRegisterPage() {
           <div
             className={`h-1.5 flex-1 rounded-full transition-all duration-300 ${
               step === 'form' || step === 'otp' || step === 'success'
-                ? 'bg-[#187B43]'
-                : 'bg-gray-200'
+                ? 'bg-[#04A148]'
+                : 'bg-[#04A148]/15'
             }`}
           />
           <div
             className={`h-1.5 flex-1 rounded-full transition-all duration-300 ${
-              step === 'otp' || step === 'success' ? 'bg-[#187B43]' : 'bg-gray-200'
+              step === 'otp' || step === 'success' ? 'bg-[#04A148]' : 'bg-[#04A148]/15'
             }`}
           />
           <div
             className={`h-1.5 flex-1 rounded-full transition-all duration-300 ${
-              step === 'success' ? 'bg-[#187B43]' : 'bg-gray-200'
+              step === 'success' ? 'bg-[#04A148]' : 'bg-[#04A148]/15'
             }`}
           />
         </div>
 
         {/* Error Alert Banner */}
         {errorMessage && (
-          <div className="mb-5 bg-red-50 border border-red-200 rounded-2xl p-4 flex items-start gap-3">
-            <div className="text-red-500 mt-0.5 shrink-0">
+          <div className="mb-5 bg-[#FFF1F2] border border-[#E61E2A]/25 rounded-2xl p-4 flex items-start gap-3">
+            <div className="text-[#C81622] mt-0.5 shrink-0">
               <IconAlertTriangle className="w-5 h-5" />
             </div>
-            <div className="flex-1 text-xs text-red-700 leading-relaxed">
-              <p className="font-semibold text-red-800">เกิดข้อผิดพลาด</p>
+            <div className="flex-1 text-xs text-[#991B1B] leading-relaxed">
+              <p className="font-bold text-[#7F1D1D]">เกิดข้อผิดพลาด</p>
               <p className="mt-0.5">{errorMessage}</p>
             </div>
           </div>
@@ -378,50 +382,50 @@ export default function LineRegisterPage() {
         {step === 'form' && (
           <div className="space-y-5">
             <header>
-              <h1 className="text-2xl font-bold text-gray-900 tracking-tight">
+              <h1 className="text-2xl font-extrabold text-[#0C2918] tracking-tight">
                 สมัครสมาชิกด้วย LINE
               </h1>
-              <p className="text-xs text-gray-500 mt-1">
+              <p className="text-xs text-gray-600 mt-1">
                 กรอกข้อมูลเบื้องต้นเพื่อเชื่อมโยงบัญชีและรับสิทธิประโยชน์
               </p>
             </header>
 
             {/* LINE Connected Card */}
-            <div className="bg-white rounded-2xl p-4 border border-gray-100 shadow-sm flex items-center gap-3.5">
+            <div className="bg-white rounded-2xl p-4 border border-[#04A148]/15 tj-surface-shadow flex items-center gap-3.5">
               {user.pictureUrl ? (
                 <img
                   src={user.pictureUrl}
                   alt={user.displayName}
-                  className="w-13 h-13 rounded-2xl object-cover border border-emerald-100 shrink-0"
+                  className="w-13 h-13 rounded-2xl object-cover border border-[#04A148]/20 shrink-0"
                 />
               ) : (
-                <div className="w-13 h-13 rounded-2xl bg-emerald-50 text-[#187B43] flex items-center justify-center shrink-0">
+                <div className="w-13 h-13 rounded-2xl bg-[#E9F7EF] text-[#027A36] flex items-center justify-center shrink-0">
                   <IconUser className="w-6 h-6" />
                 </div>
               )}
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-1.5">
-                  <span className="text-[10px] font-semibold text-[#187B43] bg-emerald-50 border border-emerald-100 px-2 py-0.5 rounded-full inline-flex items-center gap-1">
+                  <span className="text-[10px] font-bold text-[#027A36] bg-[#E9F7EF] border border-[#04A148]/20 px-2 py-0.5 rounded-full inline-flex items-center gap-1">
                     <IconCheck className="w-2.5 h-2.5" />
                     LINE Connected
                   </span>
                 </div>
-                <p className="font-semibold text-sm text-gray-900 truncate mt-1">
+                <p className="font-bold text-sm text-[#0C2918] truncate mt-1">
                   {user.displayName}
                 </p>
-                <p className="text-[11px] text-gray-400">บัญชีนี้จะถูกผูกกับบัตรดิจิทัล TJ Member</p>
+                <p className="text-[11px] text-gray-500">บัญชีนี้จะถูกผูกกับบัตรดิจิทัล เตือนใจ Member</p>
               </div>
             </div>
 
             {/* Registration Form */}
             <form
               onSubmit={handleRequestOtp}
-              className="bg-white rounded-3xl p-5 border border-gray-100 shadow-sm space-y-4"
+              className="bg-white rounded-[26px] p-5 border border-[#04A148]/12 tj-surface-shadow space-y-4"
             >
               <div>
-                <label className="block text-xs font-semibold text-gray-700 mb-1.5 flex items-center gap-1.5">
-                  <IconUser className="w-3.5 h-3.5 text-gray-400" />
-                  ชื่อ - นามสกุล <span className="text-red-500">*</span>
+                <label className="text-xs font-bold text-[#183524] mb-1.5 flex items-center gap-1.5">
+                  <IconUser className="w-3.5 h-3.5 text-[#04A148]" />
+                  ชื่อ - นามสกุล <span className="text-[#E61E2A]">*</span>
                 </label>
                 <input
                   required
@@ -429,14 +433,14 @@ export default function LineRegisterPage() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="ระบุชื่อและนามสกุลจริง"
-                  className="w-full text-sm border border-gray-200 rounded-xl px-3.5 py-3 outline-none focus:border-[#187B43] focus:ring-1 focus:ring-[#187B43] transition bg-gray-50/50"
+                  className="w-full text-sm border border-gray-200 rounded-xl px-3.5 py-3 outline-none focus:border-[#04A148] focus:ring-2 focus:ring-[#04A148]/20 transition bg-[#F9FBFA]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-gray-700 mb-1.5 flex items-center gap-1.5">
-                  <IconPhone className="w-3.5 h-3.5 text-gray-400" />
-                  เบอร์โทรศัพท์มือถือ <span className="text-red-500">*</span>
+                <label className="text-xs font-bold text-[#183524] mb-1.5 flex items-center gap-1.5">
+                  <IconPhone className="w-3.5 h-3.5 text-[#04A148]" />
+                  เบอร์โทรศัพท์มือถือ <span className="text-[#E61E2A]">*</span>
                 </label>
                 <input
                   required
@@ -446,38 +450,38 @@ export default function LineRegisterPage() {
                   value={phone}
                   onChange={(e) => setPhone(e.target.value.replace(/\D/g, ''))}
                   placeholder="08XXXXXXXX"
-                  className="w-full text-sm border border-gray-200 rounded-xl px-3.5 py-3 outline-none focus:border-[#187B43] focus:ring-1 focus:ring-[#187B43] transition bg-gray-50/50 font-mono"
+                  className="w-full text-sm border border-gray-200 rounded-xl px-3.5 py-3 outline-none focus:border-[#04A148] focus:ring-2 focus:ring-[#04A148]/20 transition bg-[#F9FBFA] font-mono"
                 />
-                <p className="text-[11px] text-gray-400 mt-1">
+                <p className="text-[11px] text-gray-500 mt-1">
                   ใช้สำหรับยืนยัน OTP และค้นหาสมาชิกหน้าร้าน
                 </p>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-gray-700 mb-1.5 flex items-center gap-1.5">
-                  <IconCalendar className="w-3.5 h-3.5 text-gray-400" />
+                <label className="text-xs font-bold text-[#183524] mb-1.5 flex items-center gap-1.5">
+                  <IconCalendar className="w-3.5 h-3.5 text-[#04A148]" />
                   วันเกิด <span className="text-gray-400 font-normal">(ไม่บังคับ)</span>
                 </label>
                 <input
                   type="date"
                   value={birthDate}
                   onChange={(e) => setBirthDate(e.target.value)}
-                  className="w-full text-sm border border-gray-200 rounded-xl px-3.5 py-3 outline-none focus:border-[#187B43] focus:ring-1 focus:ring-[#187B43] transition bg-gray-50/50"
+                  className="w-full text-sm border border-gray-200 rounded-xl px-3.5 py-3 outline-none focus:border-[#04A148] focus:ring-2 focus:ring-[#04A148]/20 transition bg-[#F9FBFA]"
                 />
-                <p className="text-[11px] text-gray-400 mt-1">
+                <p className="text-[11px] text-gray-500 mt-1">
                   เพื่อรับสิทธิพิเศษและของขวัญในเดือนเกิด
                 </p>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-gray-700 mb-1.5 flex items-center gap-1.5">
-                  <IconBuilding className="w-3.5 h-3.5 text-gray-400" />
+                <label className="text-xs font-bold text-[#183524] mb-1.5 flex items-center gap-1.5">
+                  <IconBuilding className="w-3.5 h-3.5 text-[#04A148]" />
                   สาขาหลักที่ใช้บริการ <span className="text-gray-400 font-normal">(ไม่บังคับ)</span>
                 </label>
                 <select
                   value={branchCode}
                   onChange={(e) => setBranchCode(e.target.value)}
-                  className="w-full text-sm border border-gray-200 rounded-xl px-3.5 py-3 outline-none focus:border-[#187B43] focus:ring-1 focus:ring-[#187B43] transition bg-gray-50/50 text-gray-700"
+                  className="w-full text-sm border border-gray-200 rounded-xl px-3.5 py-3 outline-none focus:border-[#04A148] focus:ring-2 focus:ring-[#04A148]/20 transition bg-[#F9FBFA] text-[#183524]"
                 >
                   <option value="">เลือกสาขาใกล้บ้าน</option>
                   <option value="HQ">สำนักงานใหญ่ (HQ)</option>
@@ -491,7 +495,7 @@ export default function LineRegisterPage() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full bg-[#187B43] hover:bg-[#12472B] disabled:bg-gray-300 text-white font-semibold py-3.5 px-6 rounded-2xl shadow-sm transition active:scale-[0.98] flex items-center justify-center gap-2"
+                  className="w-full bg-[#027A36] hover:bg-[#025625] disabled:bg-gray-300 text-white font-bold py-3.5 px-6 rounded-2xl shadow-[0_8px_20px_rgba(2,122,54,0.24)] transition active:scale-[0.98] flex items-center justify-center gap-2"
                 >
                   {isSubmitting ? (
                     <>
@@ -511,12 +515,12 @@ export default function LineRegisterPage() {
         {step === 'otp' && (
           <div className="space-y-5">
             <header>
-              <h1 className="text-2xl font-bold text-gray-900 tracking-tight">
+              <h1 className="text-2xl font-extrabold text-[#0C2918] tracking-tight">
                 ยืนยันเบอร์โทรศัพท์
               </h1>
-              <p className="text-xs text-gray-500 mt-1">
+              <p className="text-xs text-gray-600 mt-1">
                 กรอกรหัส OTP 6 หลักที่ระบบส่งไปยังเบอร์{' '}
-                <span className="font-semibold text-gray-800">
+                <span className="font-bold text-[#0C2918]">
                   {formatDisplayPhone(phone)}
                 </span>
               </p>
@@ -524,7 +528,7 @@ export default function LineRegisterPage() {
 
             {/* Demo Mode Notice */}
             <div className="bg-amber-50 border border-amber-200/80 rounded-2xl p-4 text-xs text-amber-900">
-              <div className="flex items-center gap-1.5 font-semibold">
+              <div className="flex items-center gap-1.5 font-bold">
                 <span className="inline-block w-2 h-2 rounded-full bg-amber-500" />
                 <span>DEMO ENVIRONMENT</span>
               </div>
@@ -536,10 +540,10 @@ export default function LineRegisterPage() {
 
             <form
               onSubmit={handleVerifyAndRegister}
-              className="bg-white rounded-3xl p-5 border border-gray-100 shadow-sm space-y-5"
+              className="bg-white rounded-[26px] p-5 border border-[#04A148]/12 tj-surface-shadow space-y-5"
             >
               <div>
-                <label className="block text-xs font-semibold text-gray-700 text-center mb-3">
+                <label className="block text-xs font-bold text-[#183524] text-center mb-3">
                   รหัสยืนยัน OTP 6 หลัก
                 </label>
                 <input
@@ -551,22 +555,22 @@ export default function LineRegisterPage() {
                   value={otp}
                   onChange={(e) => setOtp(e.target.value.replace(/\D/g, ''))}
                   placeholder="------"
-                  className="w-full text-center tracking-[0.5em] text-2xl font-bold text-gray-800 border border-gray-200 rounded-2xl py-3.5 outline-none focus:border-[#187B43] focus:ring-1 focus:ring-[#187B43] bg-gray-50/50 font-mono"
+                  className="w-full text-center tracking-[0.5em] text-2xl font-extrabold text-[#0C2918] border border-gray-200 rounded-2xl py-3.5 outline-none focus:border-[#04A148] focus:ring-2 focus:ring-[#04A148]/20 bg-[#F9FBFA] font-mono"
                 />
               </div>
 
               {/* Resend Cooldown */}
               <div className="text-center">
                 {cooldown > 0 ? (
-                  <p className="text-xs text-gray-400">
-                    ขอรหัสใหม่ได้ใน <span className="font-semibold text-gray-600">{cooldown}</span> วินาที
+                  <p className="text-xs text-gray-500">
+                    ขอรหัสใหม่ได้ใน <span className="font-bold text-[#0C2918]">{cooldown}</span> วินาที
                   </p>
                 ) : (
                   <button
                     type="button"
                     onClick={handleResendOtp}
                     disabled={isSubmitting}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#187B43] hover:text-[#12472B]"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#027A36] hover:text-[#025625]"
                   >
                     <IconRefresh className="w-3.5 h-3.5" />
                     <span>ขอรหัส OTP อีกครั้ง</span>
@@ -578,7 +582,7 @@ export default function LineRegisterPage() {
                 <button
                   type="submit"
                   disabled={isSubmitting || otp.length !== 6}
-                  className="w-full bg-[#187B43] hover:bg-[#12472B] disabled:bg-gray-300 text-white font-semibold py-3.5 px-6 rounded-2xl shadow-sm transition active:scale-[0.98] flex items-center justify-center gap-2"
+                  className="w-full bg-[#027A36] hover:bg-[#025625] disabled:bg-gray-300 text-white font-bold py-3.5 px-6 rounded-2xl shadow-[0_8px_20px_rgba(2,122,54,0.24)] transition active:scale-[0.98] flex items-center justify-center gap-2"
                 >
                   {isSubmitting ? (
                     <>
@@ -597,7 +601,7 @@ export default function LineRegisterPage() {
                     setErrorMessage('');
                     setOtp('');
                   }}
-                  className="w-full text-xs font-medium text-gray-400 hover:text-gray-600 py-2"
+                  className="w-full text-xs font-semibold text-gray-500 hover:text-gray-700 py-2"
                 >
                   แก้ไขข้อมูลเบอร์โทรศัพท์
                 </button>
@@ -608,43 +612,44 @@ export default function LineRegisterPage() {
 
         {/* STEP 3: Success Screen */}
         {step === 'success' && (
-          <div className="bg-white rounded-3xl p-6 border border-gray-100 shadow-sm text-center space-y-5 animate-in fade-in duration-300">
-            <div className="w-16 h-16 rounded-full bg-emerald-50 border border-emerald-100 text-[#187B43] flex items-center justify-center mx-auto">
+          <div className="bg-white rounded-[28px] p-6 border border-[#04A148]/15 tj-surface-shadow text-center space-y-5">
+            <div className="w-16 h-16 rounded-full bg-[#E9F7EF] border border-[#04A148]/25 text-[#027A36] flex items-center justify-center mx-auto">
               <IconCheck className="w-8 h-8" />
             </div>
 
             <div>
-              <h1 className="text-xl font-bold text-gray-900">สมัครสมาชิกสำเร็จ</h1>
-              <p className="text-xs text-gray-500 mt-1">
-                ยินดีต้อนรับสู่ TJ Member บัญชีของคุณพร้อมใช้งานแล้ว
+              <h1 className="text-xl font-extrabold text-[#0C2918]">สมัครสมาชิกสำเร็จ</h1>
+              <p className="text-xs text-gray-600 mt-1">
+                ยินดีต้อนรับสู่ เตือนใจ Member บัญชีของคุณพร้อมใช้งานแล้ว
               </p>
             </div>
 
-            <div className="bg-[#F8FAF7] rounded-2xl p-4 text-left border border-gray-100 space-y-2 text-xs">
-              <div className="flex justify-between py-1 border-b border-gray-100">
-                <span className="text-gray-400">ชื่อสมาชิก</span>
-                <span className="font-semibold text-gray-800">{registeredMember?.name || name}</span>
+            <div className="bg-[#F4FBF6] rounded-2xl p-4 text-left border border-[#04A148]/15 space-y-2 text-xs">
+              <div className="flex justify-between py-1 border-b border-[#04A148]/10">
+                <span className="text-gray-500">ชื่อสมาชิก</span>
+                <span className="font-bold text-[#0C2918]">{registeredMember?.name || name}</span>
               </div>
-              <div className="flex justify-between py-1 border-b border-gray-100">
-                <span className="text-gray-400">หมายเลขสมาชิก</span>
-                <span className="font-mono font-semibold text-[#187B43]">
+              <div className="flex justify-between py-1 border-b border-[#04A148]/10">
+                <span className="text-gray-500">หมายเลขสมาชิก</span>
+                <span className="font-mono font-bold text-[#027A36]">
                   {registeredMember?.memberCode || 'TJ-MEMBER'}
                 </span>
               </div>
               <div className="flex justify-between py-1">
-                <span className="text-gray-400">เบอร์โทรศัพท์</span>
-                <span className="font-mono text-gray-700">{formatDisplayPhone(phone)}</span>
+                <span className="text-gray-500">เบอร์โทรศัพท์</span>
+                <span className="font-mono text-[#183524]">{formatDisplayPhone(phone)}</span>
               </div>
             </div>
 
-            <p className="text-[11px] text-gray-400 flex items-center justify-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#187B43] animate-ping" />
+            <p className="text-[11px] text-[#027A36] font-medium flex items-center justify-center gap-1.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#04A148] animate-ping" />
               <span>กำลังเปิดบัตรสมาชิกดิจิทัล...</span>
             </p>
 
             <button
               onClick={() => router.replace('/liff-test')}
-              className="w-full bg-[#187B43] hover:bg-[#12472B] text-white font-semibold py-3.5 px-6 rounded-2xl shadow-sm transition active:scale-[0.98]"
+              type="button"
+              className="w-full bg-[#027A36] hover:bg-[#025625] text-white font-bold py-3.5 px-6 rounded-2xl shadow-sm transition active:scale-[0.98]"
             >
               เข้าสู่บัตรสมาชิก
             </button>
@@ -652,8 +657,8 @@ export default function LineRegisterPage() {
         )}
 
         <footer className="mt-8 text-center">
-          <p className="text-[11px] text-gray-400 font-medium">
-            TJ Member Platform · Tuenjai Panit Group
+          <p className="text-[11px] text-[#027A36]/75 font-semibold">
+            เตือนใจ Member · ครบดี ถูกดี คู่ชุมชน
           </p>
         </footer>
       </div>

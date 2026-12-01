@@ -186,7 +186,7 @@ export default function LiffTestPage() {
 
   // Member Dashboard: Digital Membership Card Experience
   return (
-    <main className="min-h-screen bg-[#F6F8F5] text-gray-800 pb-12 selection:bg-emerald-200">
+    <main className="min-h-screen tj-page-bg text-[#112418] pb-12 selection:bg-[#04A148]/20">
       <div className="max-w-md mx-auto px-4 pt-4 sm:pt-5">
         {/* Top Header */}
         <DashboardHeader
@@ -230,12 +230,12 @@ export default function LiffTestPage() {
         />
 
         {/* App Footer */}
-        <footer className="mt-8 text-center text-xs text-gray-400 space-y-1">
-          <p className="font-semibold text-gray-500">
-            TJ Member · Tuenjai Panit Group
+        <footer className="mt-8 text-center text-xs text-gray-500 space-y-1">
+          <p className="font-bold text-[#027A36]">
+            เตือนใจ Member · ครบดี ถูกดี คู่ชุมชน
           </p>
-          <p className="text-[11px]">
-            ระบบบัตรสมาชิกดิจิทัลสำหรับลูกค้าคนสำคัญ · v1.1.0
+          <p className="text-[11px] text-gray-400">
+            ระบบบัตรสมาชิกดิจิทัล Tuenjai Panit Group · v1.1.0
           </p>
         </footer>
       </div>
