@@ -2,7 +2,6 @@
 
 import { useEffect } from 'react';
 import { PurchaseHistoryItem } from '@/data/memberCatalog';
-import Barcode from '@/components/ui/Barcode';
 import TuenjaiLogo from '@/components/ui/TuenjaiLogo';
 import { IconArrowLeft, IconClose, IconCoins, IconPhone } from '@/components/ui/Icons';
 
@@ -142,42 +141,20 @@ export default function ReceiptDetailModal({
             {/* Paper Receipt Body */}
             <div className="bg-white px-5 pt-4 pb-5">
               {/* Top Signature Emerald Strip */}
-              <div className="h-1 w-16 mx-auto rounded-full bg-gradient-to-r from-[#04A148] via-[#22C55E] to-[#E61E2A] mb-4" />
+              <div className="h-1 w-14 mx-auto rounded-full bg-gradient-to-r from-[#04A148] via-[#22C55E] to-[#E61E2A] mb-3.5" />
 
-              {/* Store Identity Header */}
+              {/* Compact Store Identity Header */}
               <div className="flex flex-col items-center text-center">
-                <TuenjaiLogo variant="icon" className="h-12 w-12 rounded-2xl shadow-sm mb-2.5" />
+                <TuenjaiLogo variant="icon" className="h-10 w-10 rounded-xl shadow-sm mb-2" />
                 <h3 className="text-[15px] font-extrabold text-[#0C2918] leading-snug">
                   บริษัท เตือนใจพาณิชย์กรุ๊ป จำกัด
                 </h3>
-                <p className="text-[11px] text-gray-500 mt-1 leading-relaxed">
-                  14/5 หมู่ที่ 8 ต.เวียงสระ อ.เวียงสระ จ.สุราษฎร์ธานี 84190
+                <p className="text-xs text-gray-500 mt-0.5">
+                  {receipt.branch} · {receipt.date}
                 </p>
-                <p className="text-[11px] text-gray-500">
-                  Tel. 077-300117 · TAX# 0845556001726 (VAT Included)
+                <p className="mt-1.5 inline-flex items-center rounded-full bg-[#F4FBF6] border border-[#04A148]/15 px-3 py-0.5 font-mono text-[11px] font-bold text-[#027A36]">
+                  {receipt.id}
                 </p>
-
-                <div className="mt-2.5 inline-flex items-center gap-1.5 rounded-full bg-[#E9F7EF] border border-[#04A148]/18 px-3 py-1 text-[11px] font-extrabold text-[#027A36]">
-                  <span>ใบกำกับภาษีอย่างย่อ / ใบเสร็จรับเงิน</span>
-                </div>
-
-                {/* Bill Meta Row */}
-                <div className="mt-3.5 w-full rounded-xl bg-[#F7FBF8] border border-[#04A148]/12 px-3 py-2.5 text-[11px] space-y-1">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-gray-500">เลขที่ใบเสร็จ</span>
-                    <span className="font-mono font-extrabold text-[#0C2918]">{receipt.id}</span>
-                  </div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-gray-500">สาขา / เครื่อง</span>
-                    <span className="font-semibold text-[#143020] truncate">
-                      {receipt.branch} · {receipt.posNo}
-                    </span>
-                  </div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-gray-500">วันที่ / เวลา</span>
-                    <span className="font-semibold text-[#143020]">{receipt.date}</span>
-                  </div>
-                </div>
               </div>
 
               <ReceiptDivider />
@@ -212,26 +189,22 @@ export default function ReceiptDetailModal({
 
                 {/* Totals Summary */}
                 <div className="mt-2 pt-3 border-t border-dashed border-gray-200 space-y-1.5 text-xs">
-                  <div className="flex justify-between text-gray-600">
-                    <span>มูลค่าสินค้า</span>
-                    <span className="font-semibold tabular-nums">{formatBaht(receipt.subtotal)}</span>
-                  </div>
-
                   {receipt.discount > 0 && (
-                    <div className="flex justify-between text-[#C81622]">
-                      <span>ส่วนลดสมาชิก / คูปอง</span>
-                      <span className="font-bold tabular-nums">-{formatBaht(receipt.discount)}</span>
-                    </div>
+                    <>
+                      <div className="flex justify-between text-gray-500">
+                        <span>มูลค่าสินค้า</span>
+                        <span className="font-semibold tabular-nums">{formatBaht(receipt.subtotal)}</span>
+                      </div>
+                      <div className="flex justify-between text-[#C81622]">
+                        <span>ส่วนลดสมาชิก / คูปอง</span>
+                        <span className="font-bold tabular-nums">-{formatBaht(receipt.discount)}</span>
+                      </div>
+                    </>
                   )}
 
-                  <div className="flex justify-between text-gray-600">
-                    <span>มูลค่ารวม (หลังหักส่วนลด)</span>
-                    <span className="font-semibold tabular-nums">{formatBaht(receipt.netTotal)}</span>
-                  </div>
-
-                  <div className="pt-2.5 mt-2 border-t border-gray-200 flex items-baseline justify-between">
+                  <div className="pt-1 flex items-baseline justify-between">
                     <span className="text-sm font-extrabold text-[#0C2918]">
-                      มูลค่าสุทธิ (รวมภาษี)
+                      ยอดสุทธิ <span className="text-[11px] font-semibold text-gray-400">(รวม VAT)</span>
                     </span>
                     <span className="text-xl font-black text-[#027A36] tabular-nums">
                       {formatBaht(receipt.netTotal)} <span className="text-xs font-bold">บาท</span>
@@ -268,12 +241,12 @@ export default function ReceiptDetailModal({
                 )}
               </div>
 
-              {/* 4-Column Member Points Summary (Inspired by Real Tuenjai Slip) */}
+              {/* 4-Column Member Points Summary */}
               <div className="mt-4 rounded-2xl bg-[#F4FBF6] border border-[#04A148]/18 p-3.5">
                 <div className="flex items-center justify-between mb-2.5">
                   <div className="flex items-center gap-1.5 text-xs font-extrabold text-[#0C2918]">
                     <IconCoins className="w-4 h-4 text-[#027A36]" />
-                    <span>สรุปคะแนนสะสมสมาชิก</span>
+                    <span>สรุปคะแนนสะสม</span>
                   </div>
                   <span className="rounded-full bg-[#027A36] px-2.5 py-0.5 text-[10px] font-extrabold text-white">
                     {receipt.pointsEarned}
@@ -308,20 +281,12 @@ export default function ReceiptDetailModal({
                 </div>
               </div>
 
-              {/* Reference Barcode & Return Policy */}
-              <div className="mt-4 pt-3.5 border-t border-dashed border-gray-200 flex flex-col items-center text-center">
-                <Barcode
-                  value={receipt.id.replace(/[^A-Za-z0-9-]/g, '')}
-                  width={1.55}
-                  height={40}
-                  displayValue={false}
-                  lineColor="#0B2214"
-                  className="w-full h-10 max-w-[240px]"
-                />
-                <p className="mt-2 text-[11px] font-semibold text-gray-600">
+              {/* Compact Footer Note */}
+              <div className="mt-4 pt-3 border-t border-dashed border-gray-200 flex flex-col items-center text-center gap-1">
+                <p className="text-[11px] font-medium text-gray-500">
                   *เปลี่ยน/คืนสินค้าได้ภายใน 7 วัน (โปรดแสดงใบเสร็จนี้)
                 </p>
-                <p className="mt-1.5 inline-flex items-center gap-1.5 text-xs font-extrabold text-[#027A36]">
+                <p className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#027A36]">
                   <IconPhone className="w-3.5 h-3.5" />
                   <span>CALL CENTER : 094-410-6555</span>
                 </p>
