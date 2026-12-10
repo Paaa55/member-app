@@ -19,15 +19,15 @@ interface DropletSpec {
 }
 
 const DROPLETS: DropletSpec[] = [
-  { angleDeg: 28, distRatio: 0.42, size: 22, delayMs: 30, durationMs: 490 },
-  { angleDeg: 58, distRatio: 0.54, size: 28, delayMs: 65, durationMs: 520 },
-  { angleDeg: 82, distRatio: 0.46, size: 18, delayMs: 45, durationMs: 470 },
-  { angleDeg: 44, distRatio: 0.34, size: 14, delayMs: 110, durationMs: 440 },
+  { angleDeg: 28, distRatio: 0.42, size: 22, delayMs: 35, durationMs: 540 },
+  { angleDeg: 58, distRatio: 0.54, size: 28, delayMs: 70, durationMs: 575 },
+  { angleDeg: 82, distRatio: 0.46, size: 18, delayMs: 50, durationMs: 520 },
+  { angleDeg: 44, distRatio: 0.34, size: 14, delayMs: 120, durationMs: 485 },
 ];
 
 const APP_ICON_GREEN = '#04A148';
 const BASE_SIZE = 40; // Exact 40x40px size of the Tuenjai icon in DashboardHeader
-const MAIN_DURATION_MS = 640;
+const MAIN_DURATION_MS = 700;
 
 /**
  * 100% GPU-composited liquid reveal animation (locked 60/120fps on LINE WebView).
@@ -208,7 +208,7 @@ export default function LiquidSplashReveal({ onComplete }: LiquidSplashRevealPro
             { transform: `translate3d(${dx}px, ${dy}px, 0) scale(0.52)`, opacity: 0 },
           ],
           {
-            duration: 300,
+            duration: 330,
             easing: 'cubic-bezier(0.4, 0, 0.2, 1)',
             fill: 'forwards',
           },
