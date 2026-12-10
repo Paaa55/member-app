@@ -4,7 +4,6 @@ import { useState, useEffect, type FormEvent } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useLiff } from '@/providers/LiffProvider';
-import TuenjaiLogo from '@/components/ui/TuenjaiLogo';
 import { normalizePhoneNumber, formatDisplayPhone } from '@/lib/formatters';
 import {
   IconArrowLeft,
@@ -261,25 +260,30 @@ export default function PhoneRegisterView({ previewStep }: PhoneRegisterViewProp
   }
 
   return (
-    <main className="w-full min-h-dvh tj-page-bg px-4 py-3.5 flex flex-col">
+    <main className="w-full min-h-dvh tj-page-bg px-4 pt-1.5 pb-3.5 flex flex-col">
       <div className="w-full max-w-md mx-auto flex-1 flex flex-col">
-        {/* Navigation Bar */}
-        <div className="flex items-center justify-between mb-3">
+        {/* Compact Top Back Row (keeps space tight below LINE's native navbar) */}
+        <div className="flex items-center justify-between mb-2">
           <Link
             href="/welcome"
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#027A36] hover:text-[#025625] py-1.5 px-2.5 -ml-2 rounded-xl hover:bg-[#E9F7EF] transition"
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#027A36] hover:text-[#025625] py-1 px-2 -ml-2 rounded-xl hover:bg-[#E9F7EF] transition"
           >
             <IconArrowLeft className="w-4 h-4" />
             <span>กลับหน้าหลัก</span>
           </Link>
-          <div className="flex items-center gap-2">
-            <TuenjaiLogo variant="icon" className="h-8 w-8 rounded-lg" />
-            <span className="text-xs font-extrabold text-[#0C2918]">เตือนใจ Member</span>
-          </div>
+          <span className="text-[11px] font-bold text-[#027A36]/80">
+            {step === 'phone'
+              ? 'ขั้นตอน 1/3'
+              : step === 'otp'
+                ? 'ขั้นตอน 2/3'
+                : step === 'profile'
+                  ? 'ขั้นตอน 3/3'
+                  : 'เสร็จสมบูรณ์'}
+          </span>
         </div>
 
         {/* Progress Bar */}
-        <div className="flex items-center gap-2 mb-4">
+        <div className="flex items-center gap-2 mb-3">
           {['phone', 'otp', 'profile'].map((item, index) => {
             const steps: PhoneRegisterStep[] = ['phone', 'otp', 'profile'];
             const currentIndex = steps.indexOf(step === 'completed' ? 'profile' : step);
@@ -311,19 +315,19 @@ export default function PhoneRegisterView({ previewStep }: PhoneRegisterViewProp
 
         {/* STEP 1: Phone */}
         {step === 'phone' && (
-          <div className="space-y-5">
+          <div className="space-y-3.5">
             <header>
-              <h1 className="text-2xl font-extrabold text-[#0C2918] tracking-tight">
+              <h1 className="text-xl font-extrabold text-[#0C2918] tracking-tight">
                 สมัครสมาชิกด้วยเบอร์โทร
               </h1>
-              <p className="text-xs text-gray-600 mt-1">
+              <p className="text-xs text-gray-600 mt-0.5">
                 สมัครสมาชิกได้สะดวก รวดเร็ว พร้อมรับสิทธิประโยชน์ทันที
               </p>
             </header>
 
             <form
               onSubmit={handlePhoneSubmit}
-              className="bg-white rounded-[26px] p-5 border border-[#04A148]/12 tj-surface-shadow space-y-5"
+              className="bg-white rounded-[22px] p-4 border border-[#04A148]/12 tj-surface-shadow space-y-4"
             >
               <div>
                 <label className="text-xs font-bold text-[#183524] mb-1.5 flex items-center gap-1.5">
@@ -613,7 +617,7 @@ export default function PhoneRegisterView({ previewStep }: PhoneRegisterViewProp
           </div>
         )}
 
-        <footer className="mt-4 pt-2 text-center">
+        <footer className="mt-3 pt-1 text-center">
           <p className="text-[11px] text-[#027A36]/75 font-semibold">
             เตือนใจ Member · ครบดี ถูกดี คู่ชุมชน
           </p>

@@ -378,25 +378,24 @@ export default function LineRegisterView({ previewStep }: LineRegisterViewProps 
   }
 
   return (
-    <main className="w-full min-h-dvh tj-page-bg px-4 py-3.5 flex flex-col">
+    <main className="w-full min-h-dvh tj-page-bg px-4 pt-1.5 pb-3.5 flex flex-col">
       <div className="w-full max-w-md mx-auto flex-1 flex flex-col">
-        {/* Navigation Bar */}
-        <div className="flex items-center justify-between mb-3">
+        {/* Compact Top Back Row (keeps space tight below LINE's native navbar) */}
+        <div className="flex items-center justify-between mb-2">
           <Link
             href="/welcome"
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#027A36] hover:text-[#025625] py-1.5 px-2.5 -ml-2 rounded-xl hover:bg-[#E9F7EF] transition"
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#027A36] hover:text-[#025625] py-1 px-2 -ml-2 rounded-xl hover:bg-[#E9F7EF] transition"
           >
             <IconArrowLeft className="w-4 h-4" />
             <span>กลับหน้าหลัก</span>
           </Link>
-          <div className="flex items-center gap-2">
-            <TuenjaiLogo variant="icon" className="h-8 w-8 rounded-lg" />
-            <span className="text-xs font-extrabold text-[#0C2918]">เตือนใจ Member</span>
-          </div>
+          <span className="text-[11px] font-bold text-[#027A36]/80">
+            {step === 'form' ? 'ขั้นตอน 1/3' : step === 'otp' ? 'ขั้นตอน 2/3' : 'เสร็จสมบูรณ์'}
+          </span>
         </div>
 
         {/* Step Progress Bar */}
-        <div className="flex items-center gap-2 mb-4">
+        <div className="flex items-center gap-2 mb-3">
           <div
             className={`h-1.5 flex-1 rounded-full transition-all duration-300 ${
               step === 'form' || step === 'otp' || step === 'success'
@@ -431,7 +430,7 @@ export default function LineRegisterView({ previewStep }: LineRegisterViewProps 
 
         {/* STEP 1: Registration Form */}
         {step === 'form' && (
-          <div className="space-y-3.5">
+          <div className="space-y-3">
             <header>
               <h1 className="text-xl font-extrabold text-[#0C2918] tracking-tight">
                 สมัครสมาชิกด้วย LINE
@@ -707,7 +706,7 @@ export default function LineRegisterView({ previewStep }: LineRegisterViewProps 
           </div>
         )}
 
-        <footer className="mt-4 pt-2 text-center">
+        <footer className="mt-3 pt-1 text-center">
           <p className="text-[11px] text-[#027A36]/75 font-semibold">
             เตือนใจ Member · ครบดี ถูกดี คู่ชุมชน
           </p>

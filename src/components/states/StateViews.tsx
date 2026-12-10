@@ -91,11 +91,11 @@ export function CheckingView() {
 
 export function LoginPromptView({ onLogin }: { onLogin: () => void }) {
   return (
-    <main className="w-full min-h-dvh tj-page-bg flex items-center justify-center px-4 py-4">
+    <main className="w-full min-h-dvh tj-page-bg flex items-start sm:items-center justify-center px-4 pt-2 pb-4 sm:py-6">
       <div className="w-full max-w-md">
         <section className="w-full overflow-hidden bg-white rounded-[24px] tj-surface-shadow border border-[#04A148]/14 text-center">
           {/* Lush Emerald Hero matching Home Card */}
-          <div className="relative px-6 pt-8 pb-7 text-white overflow-hidden">
+          <div className="relative px-6 pt-5 pb-5 text-white overflow-hidden">
             <TuenjaiCardBackground />
 
             <div className="relative flex flex-col items-center">
@@ -143,7 +143,7 @@ export function LoginPromptView({ onLogin }: { onLogin: () => void }) {
             </div>
           </div>
 
-          <div className="p-6">
+          <div className="p-5 sm:p-6">
             <h2 className="text-base sm:text-lg font-extrabold text-[#0C2918]">
               ยินดีต้อนรับสู่ เตือนใจ Member
             </h2>
@@ -187,11 +187,11 @@ export function RegistrationRequiredView({
   pictureUrl?: string;
 }) {
   return (
-    <main className="w-full min-h-dvh tj-page-bg flex items-center justify-center px-4 py-4">
+    <main className="w-full min-h-dvh tj-page-bg flex items-start sm:items-center justify-center px-4 pt-2 pb-4 sm:py-6">
       <div className="w-full max-w-md">
         <section className="w-full overflow-hidden bg-white rounded-[24px] tj-surface-shadow border border-[#04A148]/14 text-center">
           {/* Brand Emerald Header */}
-          <div className="relative px-6 pt-6 pb-9 text-white overflow-hidden">
+          <div className="relative px-6 pt-5 pb-9 text-white overflow-hidden">
             <TuenjaiCardBackground />
             <div className="relative flex items-center justify-center gap-2.5">
               <TuenjaiLogo
