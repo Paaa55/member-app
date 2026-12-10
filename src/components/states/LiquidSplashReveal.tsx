@@ -11,62 +11,94 @@ interface LiquidSplashRevealProps {
 }
 
 interface DropletConfig {
+  /** Starting polar angle (radians) relative to target icon */
   angle: number;
+  /** Slight curve swirl offset (radians) so droplet glides in a graceful arc */
+  curveSwirl: number;
+  /** Starting distance multiplier relative to maxRadius */
   startDistRatio: number;
+  /** Normalized start delay [0..1] */
   delay: number;
-  maxRadius: number;
+  /** Base droplet diameter in px */
+  size: number;
 }
 
 const DROPLETS: DropletConfig[] = [
-  { angle: 0.45, startDistRatio: 0.92, delay: 0.04, maxRadius: 22 },
-  { angle: 1.05, startDistRatio: 0.98, delay: 0.08, maxRadius: 28 },
-  { angle: 1.55, startDistRatio: 0.88, delay: 0.02, maxRadius: 18 },
-  { angle: 2.15, startDistRatio: 0.95, delay: 0.11, maxRadius: 24 },
-  { angle: 0.78, startDistRatio: 0.78, delay: 0.15, maxRadius: 15 },
+  { angle: 0.42, curveSwirl: 0.24, startDistRatio: 0.56, delay: 0.04, size: 32 },
+  { angle: 1.02, curveSwirl: -0.22, startDistRatio: 0.64, delay: 0.09, size: 38 },
+  { angle: 1.48, curveSwirl: 0.2, startDistRatio: 0.52, delay: 0.06, size: 26 },
+  { angle: 0.72, curveSwirl: -0.18, startDistRatio: 0.44, delay: 0.14, size: 22 },
 ];
 
 const APP_ICON_GREEN = '#04A148';
-const VERTEX_COUNT = 28;
-const TOTAL_DURATION_MS = 980;
-const HOLD_BEFORE_PULL_MS = 90;
+const VERTEX_COUNT = 32;
+const TOTAL_DURATION_MS = 1120;
+const HOLD_BEFORE_PULL_MS = 60;
 
-/** Smooth liquid-pull easing: gentle release then swift organic suction into target */
-function easeLiquidPull(t: number): number {
+/** Extra-silky S-curve (quintic ease-in-out) with zero abrupt velocity jumps */
+function easeInOutQuint(t: number): number {
   if (t <= 0) return 0;
   if (t >= 1) return 1;
   return t < 0.5
-    ? 4 * t * t * t
-    : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    ? 16 * t * t * t * t * t
+    : 1 - Math.pow(-2 * t + 2, 5) / 2;
 }
 
-/** Builds a smooth closed SVG quadratic-midpoint wave contour around (cx, cy) */
-function buildOrganicLiquidPath(
+/** Smooth cubic ease-out for gentle landing and crossfades */
+function easeOutCubic(t: number): number {
+  if (t <= 0) return 0;
+  if (t >= 1) return 1;
+  return 1 - Math.pow(1 - t, 3);
+}
+
+/**
+ * Builds a silky closed organic liquid path around (cx, cy) that smoothly morphs
+ * from a gentle wavy water pool (circle-like, n = 2) into the exact rounded-square
+ * silhouette of the Tuenjai app icon (superellipse, n -> 5.8) as progress -> 1.
+ */
+function buildLiquidMorphPath(
   cx: number,
   cy: number,
-  baseRadius: number,
+  radiusX: number,
+  radiusY: number,
   progress: number,
   phase: number,
   wobbleScale = 1,
 ): string {
-  const wobbleEnvelope = Math.sin(progress * Math.PI);
-  const maxWobble = Math.min(baseRadius * 0.17, 42) * wobbleScale;
+  // Smooth bell curve: 0 at start & end, soft peak in the middle (sin^2 feels calmer & silkier)
+  const sinP = Math.sin(progress * Math.PI);
+  const wobbleEnvelope = sinP * sinP;
+  const maxWobble = Math.min(Math.min(radiusX, radiusY) * 0.12, 30) * wobbleScale;
+
+  // Gradually morph from circle (n = 2) to rounded-xl squircle (n = 5.8) in the final 45%
+  const squircleT = easeOutCubic(Math.max(0, (progress - 0.52) / 0.48));
+  const exponent = 2 + squircleT * 3.8;
+  const invExp = 2 / exponent;
 
   const pts: Array<{ x: number; y: number }> = [];
   for (let i = 0; i < VERTEX_COUNT; i += 1) {
     const theta = (i / VERTEX_COUNT) * Math.PI * 2;
-    const harmonic =
-      0.52 * Math.sin(3 * theta + phase) +
-      0.31 * Math.sin(5 * theta - phase * 1.45) +
-      0.17 * Math.cos(2 * theta + phase * 0.75);
+    const cosT = Math.cos(theta);
+    const sinT = Math.sin(theta);
 
-    const r = Math.max(8, baseRadius + wobbleEnvelope * maxWobble * harmonic);
+    // Slow, calm dual-harmonic liquid surface ripple (no high-frequency jitter)
+    const ripple =
+      0.62 * Math.sin(3 * theta + phase) +
+      0.38 * Math.cos(2 * theta - phase * 0.72);
+
+    const rx = Math.max(6, radiusX + wobbleEnvelope * maxWobble * ripple);
+    const ry = Math.max(6, radiusY + wobbleEnvelope * maxWobble * ripple);
+
+    // Superellipse coordinate (n = 2 => circle, n = 5.8 => rounded-xl square)
+    const sx = Math.sign(cosT) * Math.pow(Math.abs(cosT), invExp);
+    const sy = Math.sign(sinT) * Math.pow(Math.abs(sinT), invExp);
+
     pts.push({
-      x: cx + Math.cos(theta) * r,
-      y: cy + Math.sin(theta) * r,
+      x: cx + sx * rx,
+      y: cy + sy * ry,
     });
   }
 
-  // Smooth closed quadratic curve using midpoints
   const firstMidX = (pts[VERTEX_COUNT - 1].x + pts[0].x) / 2;
   const firstMidY = (pts[VERTEX_COUNT - 1].y + pts[0].y) / 2;
   let d = `M ${firstMidX.toFixed(1)} ${firstMidY.toFixed(1)}`;
@@ -83,17 +115,18 @@ function buildOrganicLiquidPath(
 }
 
 /**
- * Full-screen liquid reveal overlay matching the exact #04A148 Tuenjai app icon color.
- * Seamless handoff from LoadingView: the green water coalesces with trailing droplets
- * and smoothly absorbs directly into the Tuenjai brand icon in DashboardHeader.
+ * Silky 60fps liquid-absorb transition matching the exact #04A148 Tuenjai app icon color.
+ * The full-screen green surface coalesces smoothly with curved trailing droplets,
+ * morphs into the exact rounded-square shape of the brand icon, and absorbs into it.
  */
 export default function LiquidSplashReveal({ onComplete }: LiquidSplashRevealProps) {
   const overlayRef = useRef<HTMLDivElement | null>(null);
   const svgRef = useRef<SVGSVGElement | null>(null);
   const mainPathRef = useRef<SVGPathElement | null>(null);
   const sheenPathRef = useRef<SVGPathElement | null>(null);
-  const dropletRefs = useRef<Array<SVGCircleElement | null>>([]);
+  const dropletRefs = useRef<Array<HTMLDivElement | null>>([]);
   const badgeRef = useRef<HTMLDivElement | null>(null);
+  const labelRef = useRef<HTMLParagraphElement | null>(null);
 
   useIsomorphicLayoutEffect(() => {
     const prefersReducedMotion =
@@ -103,10 +136,10 @@ export default function LiquidSplashReveal({ onComplete }: LiquidSplashRevealPro
     if (prefersReducedMotion) {
       const overlay = overlayRef.current;
       if (overlay) {
-        overlay.style.transition = 'opacity 220ms ease-out';
+        overlay.style.transition = 'opacity 260ms ease-out';
         overlay.style.opacity = '0';
       }
-      const timer = window.setTimeout(onComplete, 240);
+      const timer = window.setTimeout(onComplete, 280);
       return () => window.clearTimeout(timer);
     }
 
@@ -117,22 +150,27 @@ export default function LiquidSplashReveal({ onComplete }: LiquidSplashRevealPro
       svgRef.current.setAttribute('viewBox', `0 0 ${w} ${h}`);
     }
 
-    // Measure the exact position & size of the Tuenjai icon in DashboardHeader
+    // Measure the exact bounding box of the Tuenjai icon in DashboardHeader
     const targetEl = document.querySelector('[data-tj-brand-icon="true"]');
     const rect = targetEl?.getBoundingClientRect();
     const tx = rect ? rect.left + rect.width / 2 : 36;
     const ty = rect ? rect.top + rect.height / 2 : 30;
-    const targetRadius = rect ? Math.max(rect.width, rect.height) * 0.48 : 20;
+    const targetHalfW = rect ? rect.width / 2 : 20;
+    const targetHalfH = rect ? rect.height / 2 : 20;
 
-    // Max distance from target icon to the farthest viewport corner
+    // Max distance from target icon to farthest corner (covers full viewport seamlessly)
     const maxRadius =
       Math.hypot(Math.max(tx, w - tx), Math.max(ty, h - ty)) * 1.12;
 
-    // Paint initial full-screen green path synchronously before clearing container solid bg (zero flash!)
+    // Center-to-target vector so the loading emblem glides naturally into the pulling water
+    const glideDeltaX = tx - w / 2;
+    const glideDeltaY = ty - h / 2;
+
+    // Paint initial full-screen green path synchronously before clearing container solid bg (zero flash)
     if (mainPathRef.current) {
       mainPathRef.current.setAttribute(
         'd',
-        buildOrganicLiquidPath(tx, ty, maxRadius, 0, 0, 1),
+        buildLiquidMorphPath(tx, ty, maxRadius, maxRadius, 0, 0, 1),
       );
     }
     if (overlayRef.current) {
@@ -141,83 +179,108 @@ export default function LiquidSplashReveal({ onComplete }: LiquidSplashRevealPro
 
     let rafId = 0;
     let absorbedDispatched = false;
-    const startTime = performance.now();
+    let lastTimestamp: number | null = null;
+    let elapsedMs = 0;
 
     const tick = (now: number) => {
-      const elapsed = now - startTime;
-
-      if (elapsed < HOLD_BEFORE_PULL_MS) {
+      // Clamp frame delta to max 32ms so initial mount/layout cost never causes a visual jump
+      if (lastTimestamp === null) {
+        lastTimestamp = now;
         rafId = window.requestAnimationFrame(tick);
         return;
       }
 
-      const rawT = Math.min(1, (elapsed - HOLD_BEFORE_PULL_MS) / TOTAL_DURATION_MS);
-      const pull = easeLiquidPull(rawT);
+      const dt = Math.min(32, Math.max(0, now - lastTimestamp));
+      lastTimestamp = now;
+      elapsedMs += dt;
 
-      // Fade out center loading emblem quickly as water begins coalescing
-      if (badgeRef.current) {
-        const badgeOpacity = Math.max(0, 1 - rawT * 4.2);
-        const badgeScale = 1 - Math.min(1, rawT * 3) * 0.14;
-        badgeRef.current.style.opacity = String(badgeOpacity);
-        badgeRef.current.style.transform = `scale(${badgeScale.toFixed(3)})`;
+      if (elapsedMs < HOLD_BEFORE_PULL_MS) {
+        rafId = window.requestAnimationFrame(tick);
+        return;
       }
 
-      // Shrink main organic liquid pool straight into the app icon center (tx, ty)
-      const currentRadius = maxRadius * (1 - pull) + targetRadius * pull;
-      const phase = rawT * 9.5;
+      const rawT = Math.min(1, (elapsedMs - HOLD_BEFORE_PULL_MS) / TOTAL_DURATION_MS);
+      const pull = easeInOutQuint(rawT);
+
+      // Smoothly glide & dissolve the center emblem toward the top-left icon along with the water
+      if (badgeRef.current) {
+        const glideT = easeOutCubic(Math.min(1, rawT / 0.42));
+        const fadeT = easeOutCubic(Math.min(1, rawT / 0.32));
+        const gx = glideDeltaX * glideT * 0.42;
+        const gy = glideDeltaY * glideT * 0.42;
+        const scale = 1 - glideT * 0.36;
+        badgeRef.current.style.transform = `translate3d(${gx.toFixed(1)}px, ${gy.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
+        badgeRef.current.style.opacity = Math.max(0, 1 - fadeT).toFixed(3);
+      }
+
+      if (labelRef.current) {
+        const labelFade = easeOutCubic(Math.min(1, rawT / 0.18));
+        labelRef.current.style.opacity = Math.max(0, 1 - labelFade).toFixed(3);
+      }
+
+      // Smoothly contract and morph the green liquid into the exact rounded-square icon bounds
+      const currentRx = maxRadius * (1 - pull) + targetHalfW * pull;
+      const currentRy = maxRadius * (1 - pull) + targetHalfH * pull;
+      const phase = rawT * 4.4;
 
       if (mainPathRef.current) {
         mainPathRef.current.setAttribute(
           'd',
-          buildOrganicLiquidPath(tx, ty, currentRadius, rawT, phase, 1),
+          buildLiquidMorphPath(tx, ty, currentRx, currentRy, rawT, phase, 1),
         );
       }
 
-      // Subtle swirling wet sheen inside the shrinking liquid
+      // Soft translucent water highlight gliding gently inside the liquid pool
       if (sheenPathRef.current) {
-        const sheenRadius = currentRadius * 0.72;
+        const sheenRx = currentRx * 0.68;
+        const sheenRy = currentRy * 0.68;
         sheenPathRef.current.setAttribute(
           'd',
-          buildOrganicLiquidPath(tx, ty, sheenRadius, rawT, -phase * 1.15, 1.25),
+          buildLiquidMorphPath(tx, ty, sheenRx, sheenRy, rawT, -phase * 0.85, 1.15),
         );
-        const sheenAlpha = Math.sin(rawT * Math.PI) * 0.16;
+        const sheenAlpha = Math.sin(rawT * Math.PI) ** 2 * 0.14;
         sheenPathRef.current.style.opacity = sheenAlpha.toFixed(3);
       }
 
-      // Animate trailing water droplets rushing inward to coalesce into the icon
+      // GPU-accelerated curved trailing droplets merging smoothly into the icon
       DROPLETS.forEach((drop, idx) => {
         const el = dropletRefs.current[idx];
         if (!el) return;
 
-        const localT = Math.max(0, Math.min(1, (rawT - drop.delay) / (0.86 - drop.delay)));
+        const localT = Math.max(
+          0,
+          Math.min(1, (rawT - drop.delay) / (0.84 - drop.delay)),
+        );
         if (localT <= 0 || localT >= 1) {
           el.style.opacity = '0';
           return;
         }
 
-        const dropPull = easeLiquidPull(localT);
-        const startDist = maxRadius * 0.55 * drop.startDistRatio;
-        const dist = startDist * (1 - dropPull);
-        const dx = tx + Math.cos(drop.angle) * dist;
-        const dy = ty + Math.sin(drop.angle) * dist;
-        const dr = drop.maxRadius * Math.sin(localT * Math.PI) * (1 - dropPull * 0.35);
+        const dropPull = easeInOutQuint(localT);
+        const currentAngle = drop.angle + drop.curveSwirl * Math.sin(localT * Math.PI);
+        const dist = maxRadius * drop.startDistRatio * (1 - dropPull);
+        const dx = tx + Math.cos(currentAngle) * dist;
+        const dy = ty + Math.sin(currentAngle) * dist;
 
-        el.setAttribute('cx', dx.toFixed(1));
-        el.setAttribute('cy', dy.toFixed(1));
-        el.setAttribute('r', Math.max(0, dr).toFixed(1));
-        el.style.opacity = (1 - Math.pow(localT, 3)).toFixed(3);
+        // Subtle teardrop stretch aligned toward the icon
+        const stretch = 1 + Math.sin(localT * Math.PI) * 0.35;
+        const scale = Math.sin(localT * Math.PI) * (1 - dropPull * 0.28);
+        const rotDeg = (Math.atan2(ty - dy, tx - dx) * 180) / Math.PI;
+
+        el.style.transform = `translate3d(${(dx - drop.size / 2).toFixed(1)}px, ${(dy - drop.size / 2).toFixed(1)}px, 0) rotate(${rotDeg.toFixed(1)}deg) scale(${(scale * stretch).toFixed(3)}, ${(scale / Math.sqrt(stretch)).toFixed(3)})`;
+        el.style.opacity = Math.min(1, Math.sin(localT * Math.PI) * 1.4).toFixed(3);
       });
 
-      // Trigger subtle splash-absorb pop on the real brand icon right as liquid lands inside it
-      if (!absorbedDispatched && rawT >= 0.82) {
+      // Trigger gentle liquid-absorb settle on the real brand icon right as water settles in
+      if (!absorbedDispatched && rawT >= 0.78) {
         absorbedDispatched = true;
         window.dispatchEvent(new CustomEvent('tj:brand-icon-absorb'));
       }
 
-      // Dissolve the final tiny #04A148 circle seamlessly into the exact #04A148 icon
-      if (overlayRef.current && rawT > 0.84) {
-        const fadeOut = Math.max(0, 1 - (rawT - 0.84) / 0.16);
-        overlayRef.current.style.opacity = fadeOut.toFixed(3);
+      // Gentle cubic crossfade over the final 22% once liquid matches the exact icon silhouette
+      if (overlayRef.current && rawT > 0.78) {
+        const fadeProgress = easeOutCubic((rawT - 0.78) / 0.22);
+        overlayRef.current.style.opacity = Math.max(0, 1 - fadeProgress).toFixed(3);
       }
 
       if (rawT < 1) {
@@ -239,9 +302,9 @@ export default function LiquidSplashReveal({ onComplete }: LiquidSplashRevealPro
       ref={overlayRef}
       aria-hidden="true"
       style={{ backgroundColor: APP_ICON_GREEN }}
-      className="fixed inset-0 z-50 pointer-events-none overflow-hidden"
+      className="fixed inset-0 z-50 pointer-events-none overflow-hidden will-change-[opacity]"
     >
-      {/* Full-viewport organic liquid SVG matching exact #04A148 app icon green */}
+      {/* Full-viewport organic liquid-to-squircle SVG matching exact #04A148 app icon */}
       <svg
         ref={svgRef}
         className="block h-full w-full"
@@ -249,34 +312,45 @@ export default function LiquidSplashReveal({ onComplete }: LiquidSplashRevealPro
       >
         <path ref={mainPathRef} fill={APP_ICON_GREEN} />
         <path ref={sheenPathRef} fill="#FFFFFF" style={{ opacity: 0 }} />
-        {DROPLETS.map((_, idx) => (
-          <circle
-            key={idx}
-            ref={(el) => {
-              dropletRefs.current[idx] = el;
-            }}
-            fill={APP_ICON_GREEN}
-            r="0"
-            style={{ opacity: 0 }}
-          />
-        ))}
       </svg>
 
-      {/* Center brand emblem fading cleanly as the green water pulls away */}
-      <div
-        ref={badgeRef}
-        className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center"
-      >
-        <div className="relative flex h-28 w-28 items-center justify-center">
-          <TuenjaiLogo
-            variant="icon"
-            priority
-            className="h-20 w-20 aspect-square rounded-[22px] shadow-[0_12px_28px_rgba(1,59,25,0.28)] ring-4 ring-white/95"
-          />
+      {/* GPU-accelerated trailing water droplets */}
+      {DROPLETS.map((drop, idx) => (
+        <div
+          key={idx}
+          ref={(el) => {
+            dropletRefs.current[idx] = el;
+          }}
+          style={{
+            width: `${drop.size}px`,
+            height: `${drop.size}px`,
+            backgroundColor: APP_ICON_GREEN,
+            opacity: 0,
+          }}
+          className="fixed top-0 left-0 rounded-full will-change-transform"
+        />
+      ))}
+
+      {/* Center brand emblem gliding smoothly into the pulling liquid */}
+      <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center">
+        <div
+          ref={badgeRef}
+          className="flex flex-col items-center will-change-transform"
+        >
+          <div className="relative flex h-28 w-28 items-center justify-center">
+            <TuenjaiLogo
+              variant="icon"
+              priority
+              className="h-20 w-20 aspect-square rounded-[22px] shadow-[0_12px_28px_rgba(1,59,25,0.28)] ring-4 ring-white/95"
+            />
+          </div>
+          <p
+            ref={labelRef}
+            className="mt-2.5 text-base font-extrabold text-white tracking-tight"
+          >
+            เตือนใจ Member
+          </p>
         </div>
-        <p className="mt-2.5 text-base font-extrabold text-white tracking-tight">
-          เตือนใจ Member
-        </p>
       </div>
     </div>
   );
