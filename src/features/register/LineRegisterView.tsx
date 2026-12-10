@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useLiff } from '@/providers/LiffProvider';
 import TuenjaiLogo from '@/components/ui/TuenjaiLogo';
+import TuenjaiCardBackground from '@/components/ui/TuenjaiCardBackground';
 import { normalizePhoneNumber, formatDisplayPhone } from '@/lib/formatters';
 import {
   IconArrowLeft,
@@ -428,51 +429,55 @@ export default function LineRegisterView({ previewStep }: LineRegisterViewProps 
           </div>
         )}
 
-        {/* STEP 1: Registration Form */}
+        {/* STEP 1: Registration Form (Home-Style 2-Card Layout) */}
         <div className="flex-1 flex flex-col justify-center pb-4">
         {step === 'form' && (
           <div className="space-y-3">
-            <header>
-              <h1 className="text-xl font-extrabold text-[#0C2918] tracking-tight">
-                สมัครสมาชิกด้วย LINE
-              </h1>
-              <p className="text-xs text-gray-600 mt-0.5">
-                กรอกข้อมูลเบื้องต้นเพื่อเชื่อมโยงบัญชีและรับสิทธิประโยชน์
-              </p>
-            </header>
+            {/* Emerald LINE Identity Hero Card (Matches Home MembershipCard DNA) */}
+            <section className="relative w-full overflow-hidden rounded-[20px] tj-card-shadow text-white border border-white/25 p-3.5">
+              <TuenjaiCardBackground />
+              <div className="relative flex items-center justify-between gap-2.5">
+                <div className="flex items-center gap-3 min-w-0">
+                  {user.pictureUrl ? (
+                    <img
+                      src={user.pictureUrl}
+                      alt={user.displayName}
+                      className="h-11 w-11 rounded-full object-cover ring-2 ring-white/90 shadow-md shrink-0"
+                    />
+                  ) : (
+                    <div className="h-11 w-11 rounded-full bg-[#025625] text-white flex items-center justify-center ring-2 ring-white/75 shrink-0">
+                      <IconUser className="w-5 h-5" />
+                    </div>
+                  )}
+                  <div className="min-w-0">
+                    <h1 className="text-[15px] font-extrabold text-white tracking-tight truncate leading-snug">
+                      สมัครสมาชิกด้วย LINE
+                    </h1>
+                    <p className="text-[11px] text-emerald-100/95 truncate">
+                      {user.displayName}
+                    </p>
+                  </div>
+                </div>
 
-            {/* LINE Connected Card */}
-            <div className="bg-white rounded-2xl p-3 border border-[#04A148]/15 tj-surface-shadow flex items-center gap-3">
-              {user.pictureUrl ? (
-                <img
-                  src={user.pictureUrl}
-                  alt={user.displayName}
-                  className="w-11 h-11 rounded-xl object-cover border border-[#04A148]/20 shrink-0"
-                />
-              ) : (
-                <div className="w-11 h-11 rounded-xl bg-[#E9F7EF] text-[#027A36] flex items-center justify-center shrink-0">
-                  <IconUser className="w-5 h-5" />
-                </div>
-              )}
-              <div className="flex-1 min-w-0">
-                <div className="flex items-center gap-1.5">
-                  <span className="text-[10px] font-bold text-[#027A36] bg-[#E9F7EF] border border-[#04A148]/20 px-2 py-0.5 rounded-full inline-flex items-center gap-1">
-                    <IconCheck className="w-2.5 h-2.5" />
-                    LINE Connected
-                  </span>
-                </div>
-                <p className="font-bold text-sm text-[#0C2918] truncate mt-0.5">
-                  {user.displayName}
-                </p>
-                <p className="text-[11px] text-gray-500 truncate">บัญชีนี้จะถูกผูกกับบัตรดิจิทัล เตือนใจ Member</p>
+                <span className="shrink-0 inline-flex items-center gap-1 rounded-full bg-[#013B19]/55 border border-[#FFF08A]/50 px-2.5 py-1 text-[10px] font-extrabold text-[#FFF7C2] backdrop-blur-md">
+                  <IconCheck className="w-2.5 h-2.5 text-[#86EFAC]" />
+                  <span>LINE</span>
+                </span>
               </div>
-            </div>
+            </section>
 
-            {/* Registration Form */}
+            {/* White Surface Form Card (Matches Home Cards) */}
             <form
               onSubmit={handleRequestOtp}
-              className="w-full overflow-hidden bg-white rounded-[22px] p-4 border border-[#04A148]/12 tj-surface-shadow space-y-3"
+              className="w-full overflow-hidden rounded-[20px] bg-white p-4 border border-[#04A148]/12 tj-surface-shadow space-y-3"
             >
+              <div className="flex items-center gap-2 pb-0.5">
+                <span className="h-3.5 w-1 rounded-full bg-[#04A148]" aria-hidden="true" />
+                <h2 className="text-[13px] font-extrabold text-[#0C2918]">
+                  ข้อมูลสมาชิกเบื้องต้น
+                </h2>
+              </div>
+
               <div className="min-w-0">
                 <label className="text-xs font-bold text-[#183524] mb-1 flex items-center gap-1.5">
                   <IconUser className="w-3.5 h-3.5 text-[#04A148]" />
@@ -484,7 +489,7 @@ export default function LineRegisterView({ previewStep }: LineRegisterViewProps 
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="ระบุชื่อและนามสกุลจริง"
-                  className="w-full min-w-0 max-w-full box-border text-base border border-gray-200 rounded-xl px-3.5 py-2.5 outline-none focus:border-[#04A148] focus:ring-2 focus:ring-[#04A148]/20 transition bg-[#F9FBFA]"
+                  className="w-full min-w-0 max-w-full box-border text-base border border-transparent rounded-xl px-3.5 py-2.5 outline-none focus:border-[#04A148]/45 focus:bg-white transition bg-[#F4F8F5] text-[#0C2918]"
                 />
               </div>
 
@@ -501,7 +506,7 @@ export default function LineRegisterView({ previewStep }: LineRegisterViewProps 
                   value={phone}
                   onChange={(e) => setPhone(e.target.value.replace(/\D/g, ''))}
                   placeholder="08XXXXXXXX"
-                  className="w-full min-w-0 max-w-full box-border text-base border border-gray-200 rounded-xl px-3.5 py-2.5 outline-none focus:border-[#04A148] focus:ring-2 focus:ring-[#04A148]/20 transition bg-[#F9FBFA] font-mono"
+                  className="w-full min-w-0 max-w-full box-border text-base border border-transparent rounded-xl px-3.5 py-2.5 outline-none focus:border-[#04A148]/45 focus:bg-white transition bg-[#F4F8F5] text-[#0C2918] font-mono"
                 />
                 <p className="text-[11px] text-gray-500 mt-1">
                   ใช้สำหรับยืนยัน OTP และค้นหาสมาชิกหน้าร้าน
@@ -517,7 +522,7 @@ export default function LineRegisterView({ previewStep }: LineRegisterViewProps 
                   type="date"
                   value={birthDate}
                   onChange={(e) => setBirthDate(e.target.value)}
-                  className="block w-full min-w-0 max-w-full box-border appearance-none text-base border border-gray-200 rounded-xl px-3.5 py-2.5 outline-none focus:border-[#04A148] focus:ring-2 focus:ring-[#04A148]/20 transition bg-[#F9FBFA]"
+                  className="block w-full min-w-0 max-w-full box-border appearance-none text-base border border-transparent rounded-xl px-3.5 py-2.5 outline-none focus:border-[#04A148]/45 focus:bg-white transition bg-[#F4F8F5] text-[#0C2918]"
                 />
                 <p className="text-[11px] text-gray-500 mt-1">
                   เพื่อรับสิทธิพิเศษและของขวัญในเดือนเกิด
@@ -532,7 +537,7 @@ export default function LineRegisterView({ previewStep }: LineRegisterViewProps 
                 <select
                   value={branchCode}
                   onChange={(e) => setBranchCode(e.target.value)}
-                  className="w-full min-w-0 max-w-full box-border text-base border border-gray-200 rounded-xl px-3.5 py-2.5 outline-none focus:border-[#04A148] focus:ring-2 focus:ring-[#04A148]/20 transition bg-[#F9FBFA] text-[#183524]"
+                  className="w-full min-w-0 max-w-full box-border text-base border border-transparent rounded-xl px-3.5 py-2.5 outline-none focus:border-[#04A148]/45 focus:bg-white transition bg-[#F4F8F5] text-[#0C2918]"
                 >
                   <option value="">เลือกสาขาใกล้บ้าน</option>
                   <option value="HQ">สำนักงานใหญ่ (HQ)</option>
@@ -542,11 +547,11 @@ export default function LineRegisterView({ previewStep }: LineRegisterViewProps 
                 </select>
               </div>
 
-              <div className="pt-2">
+              <div className="pt-1.5">
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full bg-[#027A36] hover:bg-[#025625] disabled:bg-gray-300 text-white font-bold py-3.5 px-6 rounded-2xl shadow-[0_8px_20px_rgba(2,122,54,0.24)] transition active:scale-[0.98] flex items-center justify-center gap-2"
+                  className="w-full bg-[#027A36] hover:bg-[#025625] disabled:bg-gray-300 text-white font-bold py-3.5 px-6 rounded-2xl shadow-[0_8px_20px_rgba(2,122,54,0.24)] transition active:scale-[0.98] flex items-center justify-center gap-2 text-sm"
                 >
                   {isSubmitting ? (
                     <>
@@ -562,59 +567,63 @@ export default function LineRegisterView({ previewStep }: LineRegisterViewProps 
           </div>
         )}
 
-        {/* STEP 2: OTP Verification */}
+        {/* STEP 2: OTP Verification (Home-Style 2-Card Layout) */}
         {step === 'otp' && (
-          <div className="space-y-5">
-            <header>
-              <h1 className="text-2xl font-extrabold text-[#0C2918] tracking-tight">
-                ยืนยันเบอร์โทรศัพท์
-              </h1>
-              <p className="text-xs text-gray-600 mt-1">
-                กรอกรหัส OTP 6 หลักที่ระบบส่งไปยังเบอร์{' '}
-                <span className="font-bold text-[#0C2918]">
-                  {formatDisplayPhone(phone)}
-                </span>
-              </p>
-            </header>
-
-            {/* Demo Mode Notice */}
-            <div className="bg-amber-50 border border-amber-200/80 rounded-2xl p-4 text-xs text-amber-900">
-              <div className="flex items-center gap-1.5 font-bold">
-                <span className="inline-block w-2 h-2 rounded-full bg-amber-500" />
-                <span>DEMO ENVIRONMENT</span>
+          <div className="space-y-3">
+            {/* Emerald OTP Header Card */}
+            <section className="relative w-full overflow-hidden rounded-[20px] tj-card-shadow text-white border border-white/25 p-4">
+              <TuenjaiCardBackground />
+              <div className="relative flex items-center justify-between gap-2.5">
+                <div className="min-w-0">
+                  <h1 className="text-base font-extrabold text-white tracking-tight">
+                    ยืนยันเบอร์โทรศัพท์
+                  </h1>
+                  <p className="text-xs text-emerald-100/95 mt-0.5">
+                    ส่งรหัส OTP 6 หลักไปยัง{' '}
+                    <span className="font-mono font-extrabold text-[#FFF08A]">
+                      {formatDisplayPhone(phone)}
+                    </span>
+                  </p>
+                </div>
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#013A18]/40 border border-white/20 text-[#FFF08A]">
+                  <IconPhone className="w-5 h-5" />
+                </div>
               </div>
-              <p className="mt-1 text-amber-800 leading-relaxed">
-                ในระบบทดสอบ รหัส OTP จะถูกบันทึกใน Terminal Log ของ Backend
-                หรือใช้รหัสยืนยัน 6 หลักที่ระบบสร้างขึ้น
-              </p>
-            </div>
+            </section>
 
+            {/* White OTP Form Card */}
             <form
               onSubmit={handleVerifyAndRegister}
-              className="bg-white rounded-[26px] p-5 border border-[#04A148]/12 tj-surface-shadow space-y-5"
+              className="rounded-[20px] bg-white p-4 sm:p-5 border border-[#04A148]/12 tj-surface-shadow space-y-4"
             >
-              <div>
-                <label className="block text-xs font-bold text-[#183524] text-center mb-3">
-                  รหัสยืนยัน OTP 6 หลัก
-                </label>
-                <input
-                  autoFocus={!isPreview}
-                  required
-                  type="text"
-                  inputMode="numeric"
-                  maxLength={6}
-                  value={otp}
-                  onChange={(e) => setOtp(e.target.value.replace(/\D/g, ''))}
-                  placeholder="------"
-                  className="w-full text-center tracking-[0.5em] text-2xl font-extrabold text-[#0C2918] border border-gray-200 rounded-2xl py-3.5 outline-none focus:border-[#04A148] focus:ring-2 focus:ring-[#04A148]/20 bg-[#F9FBFA] font-mono"
-                />
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <span className="h-3.5 w-1 rounded-full bg-[#04A148]" aria-hidden="true" />
+                  <label className="text-[13px] font-extrabold text-[#0C2918]">
+                    กรอกรหัสยืนยัน OTP 6 หลัก
+                  </label>
+                </div>
+                <span className="rounded-full bg-[#F4FBF6] border border-[#04A148]/15 px-2 py-0.5 text-[10px] font-bold text-[#027A36]">
+                  SMS OTP
+                </span>
               </div>
 
-              {/* Resend Cooldown */}
+              <input
+                autoFocus={!isPreview}
+                required
+                type="text"
+                inputMode="numeric"
+                maxLength={6}
+                value={otp}
+                onChange={(e) => setOtp(e.target.value.replace(/\D/g, ''))}
+                placeholder="------"
+                className="w-full text-center tracking-[0.5em] text-2xl font-extrabold text-[#0C2918] border border-transparent rounded-2xl py-3.5 outline-none focus:border-[#04A148]/45 focus:bg-white bg-[#F4F8F5] font-mono transition"
+              />
+
               <div className="text-center">
                 {cooldown > 0 ? (
                   <p className="text-xs text-gray-500">
-                    ขอรหัสใหม่ได้ใน <span className="font-bold text-[#0C2918]">{cooldown}</span> วินาที
+                    ขอรหัสใหม่ได้ใน <span className="font-bold text-[#0C2918] tabular-nums">{cooldown}</span> วินาที
                   </p>
                 ) : (
                   <button
@@ -629,11 +638,11 @@ export default function LineRegisterView({ previewStep }: LineRegisterViewProps 
                 )}
               </div>
 
-              <div className="pt-2 space-y-2.5">
+              <div className="space-y-2">
                 <button
                   type="submit"
                   disabled={isSubmitting || otp.length !== 6}
-                  className="w-full bg-[#027A36] hover:bg-[#025625] disabled:bg-gray-300 text-white font-bold py-3.5 px-6 rounded-2xl shadow-[0_8px_20px_rgba(2,122,54,0.24)] transition active:scale-[0.98] flex items-center justify-center gap-2"
+                  className="w-full bg-[#027A36] hover:bg-[#025625] disabled:bg-gray-300 text-white font-bold py-3.5 px-6 rounded-2xl shadow-[0_8px_20px_rgba(2,122,54,0.24)] transition active:scale-[0.98] flex items-center justify-center gap-2 text-sm"
                 >
                   {isSubmitting ? (
                     <>
@@ -652,7 +661,7 @@ export default function LineRegisterView({ previewStep }: LineRegisterViewProps 
                     setErrorMessage('');
                     setOtp('');
                   }}
-                  className="w-full text-xs font-semibold text-gray-500 hover:text-gray-700 py-2"
+                  className="w-full rounded-2xl bg-[#F4FBF6] hover:bg-[#E9F7EF] text-xs font-bold text-[#027A36] py-2.5 transition"
                 >
                   แก้ไขข้อมูลเบอร์โทรศัพท์
                 </button>
@@ -661,49 +670,48 @@ export default function LineRegisterView({ previewStep }: LineRegisterViewProps 
           </div>
         )}
 
-        {/* STEP 3: Success Screen */}
+        {/* STEP 3: Success Screen (Home-Style 2-Card Layout) */}
         {step === 'success' && (
-          <div className="bg-white rounded-[28px] p-6 border border-[#04A148]/15 tj-surface-shadow text-center space-y-5">
-            <div className="w-16 h-16 rounded-full bg-[#E9F7EF] border border-[#04A148]/25 text-[#027A36] flex items-center justify-center mx-auto">
-              <IconCheck className="w-8 h-8" />
-            </div>
-
-            <div>
-              <h1 className="text-xl font-extrabold text-[#0C2918]">สมัครสมาชิกสำเร็จ</h1>
-              <p className="text-xs text-gray-600 mt-1">
-                ยินดีต้อนรับสู่ เตือนใจ Member บัญชีของคุณพร้อมใช้งานแล้ว
-              </p>
-            </div>
-
-            <div className="bg-[#F4FBF6] rounded-2xl p-4 text-left border border-[#04A148]/15 space-y-2 text-xs">
-              <div className="flex justify-between py-1 border-b border-[#04A148]/10">
-                <span className="text-gray-500">ชื่อสมาชิก</span>
-                <span className="font-bold text-[#0C2918]">{registeredMember?.name || name}</span>
+          <div className="space-y-3">
+            <section className="relative w-full overflow-hidden rounded-[20px] tj-card-shadow text-white border border-white/25 p-5 text-center">
+              <TuenjaiCardBackground />
+              <div className="relative flex flex-col items-center">
+                <div className="w-13 h-13 rounded-2xl bg-white/20 border border-white/35 text-[#FFF08A] flex items-center justify-center backdrop-blur-md">
+                  <IconCheck className="w-7 h-7" />
+                </div>
+                <h1 className="mt-3 text-lg font-extrabold text-white">สมัครสมาชิกสำเร็จ</h1>
+                <p className="text-xs text-emerald-100/95 mt-0.5">
+                  ยินดีต้อนรับสู่ เตือนใจ Member บัตรของคุณพร้อมใช้งานแล้ว
+                </p>
               </div>
-              <div className="flex justify-between py-1 border-b border-[#04A148]/10">
-                <span className="text-gray-500">หมายเลขสมาชิก</span>
-                <span className="font-mono font-bold text-[#027A36]">
-                  {registeredMember?.memberCode || 'TJ-MEMBER'}
-                </span>
-              </div>
-              <div className="flex justify-between py-1">
-                <span className="text-gray-500">เบอร์โทรศัพท์</span>
-                <span className="font-mono text-[#183524]">{formatDisplayPhone(phone)}</span>
-              </div>
-            </div>
+            </section>
 
-            <p className="text-[11px] text-[#027A36] font-medium flex items-center justify-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#04A148] animate-ping" />
-              <span>กำลังเปิดบัตรสมาชิกดิจิทัล...</span>
-            </p>
+            <section className="rounded-[20px] bg-white p-4 sm:p-5 border border-[#04A148]/12 tj-surface-shadow space-y-4">
+              <div className="rounded-2xl bg-[#F4FBF6] p-3.5 border border-[#04A148]/14 space-y-2 text-xs">
+                <div className="flex justify-between py-1 border-b border-[#04A148]/10">
+                  <span className="text-gray-500">ชื่อสมาชิก</span>
+                  <span className="font-bold text-[#0C2918]">{registeredMember?.name || name}</span>
+                </div>
+                <div className="flex justify-between py-1 border-b border-[#04A148]/10">
+                  <span className="text-gray-500">หมายเลขสมาชิก</span>
+                  <span className="font-mono font-bold text-[#027A36]">
+                    {registeredMember?.memberCode || 'TJ-MEMBER'}
+                  </span>
+                </div>
+                <div className="flex justify-between py-1">
+                  <span className="text-gray-500">เบอร์โทรศัพท์</span>
+                  <span className="font-mono text-[#183524]">{formatDisplayPhone(phone)}</span>
+                </div>
+              </div>
 
-            <button
-              onClick={() => router.replace('/liff-test')}
-              type="button"
-              className="w-full bg-[#027A36] hover:bg-[#025625] text-white font-bold py-3.5 px-6 rounded-2xl shadow-sm transition active:scale-[0.98]"
-            >
-              เข้าสู่บัตรสมาชิก
-            </button>
+              <button
+                onClick={() => router.replace('/liff-test')}
+                type="button"
+                className="w-full bg-[#027A36] hover:bg-[#025625] text-white font-bold py-3.5 px-6 rounded-2xl shadow-[0_8px_20px_rgba(2,122,54,0.24)] transition active:scale-[0.98] text-sm"
+              >
+                เข้าสู่บัตรสมาชิกดิจิทัล
+              </button>
+            </section>
           </div>
         )}
         </div>

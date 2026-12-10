@@ -4,6 +4,7 @@ import { useState, useEffect, type FormEvent } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useLiff } from '@/providers/LiffProvider';
+import TuenjaiCardBackground from '@/components/ui/TuenjaiCardBackground';
 import { normalizePhoneNumber, formatDisplayPhone } from '@/lib/formatters';
 import {
   IconArrowLeft,
@@ -313,28 +314,41 @@ export default function PhoneRegisterView({ previewStep }: PhoneRegisterViewProp
           </div>
         )}
 
-        {/* STEP 1: Phone */}
+        {/* STEP 1: Phone (Home-Style 2-Card Layout) */}
         <div className="flex-1 flex flex-col justify-center pb-4">
         {step === 'phone' && (
-          <div className="space-y-3.5">
-            <header>
-              <h1 className="text-xl font-extrabold text-[#0C2918] tracking-tight">
-                สมัครสมาชิกด้วยเบอร์โทร
-              </h1>
-              <p className="text-xs text-gray-600 mt-0.5">
-                สมัครสมาชิกได้สะดวก รวดเร็ว พร้อมรับสิทธิประโยชน์ทันที
-              </p>
-            </header>
+          <div className="space-y-3">
+            {/* Emerald Step Header Card */}
+            <section className="relative w-full overflow-hidden rounded-[20px] tj-card-shadow text-white border border-white/25 p-4">
+              <TuenjaiCardBackground />
+              <div className="relative flex items-center justify-between gap-2.5">
+                <div className="min-w-0">
+                  <h1 className="text-base font-extrabold text-white tracking-tight">
+                    สมัครสมาชิกด้วยเบอร์โทร
+                  </h1>
+                  <p className="text-xs text-emerald-100/95 mt-0.5">
+                    สมัครง่าย รวดเร็ว รับสิทธิประโยชน์ทุกสาขา
+                  </p>
+                </div>
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#013A18]/40 border border-white/20 text-[#FFF08A]">
+                  <IconPhone className="w-5 h-5" />
+                </div>
+              </div>
+            </section>
 
+            {/* White Phone Form Card */}
             <form
               onSubmit={handlePhoneSubmit}
-              className="bg-white rounded-[22px] p-4 border border-[#04A148]/12 tj-surface-shadow space-y-4"
+              className="rounded-[20px] bg-white p-4 sm:p-5 border border-[#04A148]/12 tj-surface-shadow space-y-4"
             >
-              <div>
-                <label className="text-xs font-bold text-[#183524] mb-1.5 flex items-center gap-1.5">
-                  <IconPhone className="w-3.5 h-3.5 text-[#04A148]" />
-                  เบอร์โทรศัพท์มือถือ <span className="text-[#E61E2A]">*</span>
+              <div className="flex items-center gap-2">
+                <span className="h-3.5 w-1 rounded-full bg-[#04A148]" aria-hidden="true" />
+                <label className="text-[13px] font-extrabold text-[#0C2918]">
+                  กรอกเบอร์โทรศัพท์มือถือ <span className="text-[#E61E2A]">*</span>
                 </label>
+              </div>
+
+              <div>
                 <input
                   autoFocus={!isPreview}
                   type="tel"
@@ -346,86 +360,86 @@ export default function PhoneRegisterView({ previewStep }: PhoneRegisterViewProp
                     setPhone(event.target.value.replace(/\D/g, ''))
                   }
                   placeholder="08XXXXXXXX"
-                  className="w-full text-base border border-gray-200 rounded-xl px-4 py-3.5 outline-none focus:border-[#04A148] focus:ring-2 focus:ring-[#04A148]/20 transition bg-[#F9FBFA] font-mono tracking-wider"
+                  className="w-full min-w-0 max-w-full box-border text-base border border-transparent rounded-xl px-4 py-3 outline-none focus:border-[#04A148]/45 focus:bg-white transition bg-[#F4F8F5] text-[#0C2918] font-mono tracking-wider"
                 />
                 <p className="text-[11px] text-gray-500 mt-1.5">
-                  เราจะส่งรหัสยืนยัน OTP ไปยังเบอร์นี้เพื่อความปลอดภัย
+                  เราจะส่งรหัสยืนยัน OTP 6 หลักไปยังเบอร์นี้เพื่อความปลอดภัย
                 </p>
               </div>
 
-              <div className="pt-2">
-                <button
-                  type="submit"
-                  disabled={isSubmitting || phone.length !== 10}
-                  className="w-full bg-[#027A36] hover:bg-[#025625] disabled:bg-gray-300 text-white font-bold py-3.5 px-6 rounded-2xl shadow-[0_8px_20px_rgba(2,122,54,0.24)] transition active:scale-[0.98] flex items-center justify-center gap-2"
-                >
-                  {isSubmitting ? (
-                    <>
-                      <div className="w-4 h-4 rounded-full border-2 border-white/30 border-t-white animate-spin" />
-                      <span>กำลังส่งรหัส OTP...</span>
-                    </>
-                  ) : (
-                    <span>ขอรหัสยืนยัน OTP</span>
-                  )}
-                </button>
-              </div>
+              <button
+                type="submit"
+                disabled={isSubmitting || phone.length !== 10}
+                className="w-full bg-[#027A36] hover:bg-[#025625] disabled:bg-gray-300 text-white font-bold py-3.5 px-6 rounded-2xl shadow-[0_8px_20px_rgba(2,122,54,0.24)] transition active:scale-[0.98] flex items-center justify-center gap-2 text-sm"
+              >
+                {isSubmitting ? (
+                  <>
+                    <div className="w-4 h-4 rounded-full border-2 border-white/30 border-t-white animate-spin" />
+                    <span>กำลังส่งรหัส OTP...</span>
+                  </>
+                ) : (
+                  <span>ขอรหัสยืนยัน OTP</span>
+                )}
+              </button>
             </form>
           </div>
         )}
 
-        {/* STEP 2: OTP */}
+        {/* STEP 2: OTP (Home-Style 2-Card Layout) */}
         {step === 'otp' && (
-          <div className="space-y-5">
-            <header>
-              <h1 className="text-2xl font-extrabold text-[#0C2918] tracking-tight">
-                ยืนยันเบอร์โทรศัพท์
-              </h1>
-              <p className="text-xs text-gray-600 mt-1">
-                กรอกรหัส OTP 6 หลักที่ระบบส่งไปยังเบอร์{' '}
-                <span className="font-bold text-[#0C2918]">
-                  {formatDisplayPhone(phone)}
+          <div className="space-y-3">
+            <section className="relative w-full overflow-hidden rounded-[20px] tj-card-shadow text-white border border-white/25 p-4">
+              <TuenjaiCardBackground />
+              <div className="relative flex items-center justify-between gap-2.5">
+                <div className="min-w-0">
+                  <h1 className="text-base font-extrabold text-white tracking-tight">
+                    ยืนยันเบอร์โทรศัพท์
+                  </h1>
+                  <p className="text-xs text-emerald-100/95 mt-0.5">
+                    ส่งรหัส OTP 6 หลักไปยัง{' '}
+                    <span className="font-mono font-extrabold text-[#FFF08A]">
+                      {formatDisplayPhone(phone)}
+                    </span>
+                  </p>
+                </div>
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#013A18]/40 border border-white/20 text-[#FFF08A]">
+                  <IconPhone className="w-5 h-5" />
+                </div>
+              </div>
+            </section>
+
+            <div className="rounded-[20px] bg-white p-4 sm:p-5 border border-[#04A148]/12 tj-surface-shadow space-y-4">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <span className="h-3.5 w-1 rounded-full bg-[#04A148]" aria-hidden="true" />
+                  <label className="text-[13px] font-extrabold text-[#0C2918]">
+                    กรอกรหัสยืนยัน OTP 6 หลัก
+                  </label>
+                </div>
+                <span className="rounded-full bg-[#F4FBF6] border border-[#04A148]/15 px-2 py-0.5 text-[10px] font-bold text-[#027A36]">
+                  SMS OTP
                 </span>
-              </p>
-            </header>
-
-            {/* Demo Notice */}
-            <div className="bg-amber-50 border border-amber-200/80 rounded-2xl p-4 text-xs text-amber-900">
-              <div className="flex items-center gap-1.5 font-bold">
-                <span className="inline-block w-2 h-2 rounded-full bg-amber-500" />
-                <span>DEMO ENVIRONMENT</span>
-              </div>
-              <p className="mt-1 text-amber-800 leading-relaxed">
-                ในระบบทดสอบ รหัส OTP จะถูกบันทึกใน Terminal Log ของ Backend
-                หรือใช้รหัสยืนยัน 6 หลักที่ระบบสร้างขึ้น
-              </p>
-            </div>
-
-            <div className="bg-white rounded-[26px] p-5 border border-[#04A148]/12 tj-surface-shadow space-y-5">
-              <div>
-                <label className="block text-xs font-bold text-[#183524] text-center mb-3">
-                  รหัสยืนยัน OTP 6 หลัก
-                </label>
-                <input
-                  autoFocus={!isPreview}
-                  required
-                  type="text"
-                  inputMode="numeric"
-                  maxLength={6}
-                  value={otp}
-                  onChange={(event) => {
-                    setOtp(event.target.value.replace(/\D/g, ''));
-                    setErrorMessage('');
-                  }}
-                  placeholder="------"
-                  className="w-full text-center tracking-[0.5em] text-2xl font-extrabold text-[#0C2918] border border-gray-200 rounded-2xl py-3.5 outline-none focus:border-[#04A148] focus:ring-2 focus:ring-[#04A148]/20 bg-[#F9FBFA] font-mono"
-                />
               </div>
 
-              {/* Resend Cooldown */}
+              <input
+                autoFocus={!isPreview}
+                required
+                type="text"
+                inputMode="numeric"
+                maxLength={6}
+                value={otp}
+                onChange={(event) => {
+                  setOtp(event.target.value.replace(/\D/g, ''));
+                  setErrorMessage('');
+                }}
+                placeholder="------"
+                className="w-full text-center tracking-[0.5em] text-2xl font-extrabold text-[#0C2918] border border-transparent rounded-2xl py-3.5 outline-none focus:border-[#04A148]/45 focus:bg-white bg-[#F4F8F5] font-mono transition"
+              />
+
               <div className="text-center">
                 {cooldown > 0 ? (
                   <p className="text-xs text-gray-500">
-                    ขอรหัสใหม่ได้ใน <span className="font-bold text-[#0C2918]">{cooldown}</span> วินาที
+                    ขอรหัสใหม่ได้ใน <span className="font-bold text-[#0C2918] tabular-nums">{cooldown}</span> วินาที
                   </p>
                 ) : (
                   <button
@@ -440,12 +454,12 @@ export default function PhoneRegisterView({ previewStep }: PhoneRegisterViewProp
                 )}
               </div>
 
-              <div className="pt-2 space-y-2.5">
+              <div className="space-y-2">
                 <button
                   type="button"
                   onClick={handleVerifyOtp}
                   disabled={isSubmitting || otp.length !== 6}
-                  className="w-full bg-[#027A36] hover:bg-[#025625] disabled:bg-gray-300 text-white font-bold py-3.5 px-6 rounded-2xl shadow-[0_8px_20px_rgba(2,122,54,0.24)] transition active:scale-[0.98] flex items-center justify-center gap-2"
+                  className="w-full bg-[#027A36] hover:bg-[#025625] disabled:bg-gray-300 text-white font-bold py-3.5 px-6 rounded-2xl shadow-[0_8px_20px_rgba(2,122,54,0.24)] transition active:scale-[0.98] flex items-center justify-center gap-2 text-sm"
                 >
                   {isSubmitting ? (
                     <>
@@ -464,7 +478,7 @@ export default function PhoneRegisterView({ previewStep }: PhoneRegisterViewProp
                     setOtp('');
                     setErrorMessage('');
                   }}
-                  className="w-full text-xs font-semibold text-gray-500 hover:text-gray-700 py-2"
+                  className="w-full rounded-2xl bg-[#F4FBF6] hover:bg-[#E9F7EF] text-xs font-bold text-[#027A36] py-2.5 transition"
                 >
                   แก้ไขเบอร์โทรศัพท์
                 </button>
@@ -473,23 +487,38 @@ export default function PhoneRegisterView({ previewStep }: PhoneRegisterViewProp
           </div>
         )}
 
-        {/* STEP 3: Profile */}
+        {/* STEP 3: Profile (Home-Style 2-Card Layout) */}
         {step === 'profile' && (
-          <div className="space-y-3.5">
-            <header>
-              <h1 className="text-xl font-extrabold text-[#0C2918] tracking-tight">
-                ข้อมูลส่วนบุคคล
-              </h1>
-              <p className="text-xs text-[#027A36] mt-0.5 flex items-center gap-1 font-bold">
-                <IconCheck className="w-3.5 h-3.5" />
-                ยืนยันเบอร์ {formatDisplayPhone(phone)} สำเร็จแล้ว
-              </p>
-            </header>
+          <div className="space-y-3">
+            <section className="relative w-full overflow-hidden rounded-[20px] tj-card-shadow text-white border border-white/25 p-4">
+              <TuenjaiCardBackground />
+              <div className="relative flex items-center justify-between gap-2.5">
+                <div className="min-w-0">
+                  <h1 className="text-base font-extrabold text-white tracking-tight">
+                    ข้อมูลส่วนบุคคล
+                  </h1>
+                  <p className="text-xs text-[#FFF08A] mt-0.5 flex items-center gap-1 font-bold">
+                    <IconCheck className="w-3.5 h-3.5 text-[#86EFAC]" />
+                    <span>ยืนยันเบอร์ {formatDisplayPhone(phone)} แล้ว</span>
+                  </p>
+                </div>
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#013A18]/40 border border-white/20 text-[#FFF08A]">
+                  <IconUser className="w-5 h-5" />
+                </div>
+              </div>
+            </section>
 
             <form
               onSubmit={handleProfileSubmit}
-              className="w-full overflow-hidden bg-white rounded-[22px] p-4 border border-[#04A148]/12 tj-surface-shadow space-y-3.5"
+              className="w-full overflow-hidden rounded-[20px] bg-white p-4 border border-[#04A148]/12 tj-surface-shadow space-y-3"
             >
+              <div className="flex items-center gap-2 pb-0.5">
+                <span className="h-3.5 w-1 rounded-full bg-[#04A148]" aria-hidden="true" />
+                <h2 className="text-[13px] font-extrabold text-[#0C2918]">
+                  กรอกข้อมูลสำหรับออกบัตร
+                </h2>
+              </div>
+
               <div className="min-w-0">
                 <label className="text-xs font-bold text-[#183524] mb-1 flex items-center gap-1.5">
                   <IconUser className="w-3.5 h-3.5 text-[#04A148]" />
@@ -502,7 +531,7 @@ export default function PhoneRegisterView({ previewStep }: PhoneRegisterViewProp
                   value={name}
                   onChange={(event) => setName(event.target.value)}
                   placeholder="ระบุชื่อและนามสกุลจริง"
-                  className="w-full min-w-0 max-w-full box-border text-base border border-gray-200 rounded-xl px-3.5 py-2.5 outline-none focus:border-[#04A148] focus:ring-2 focus:ring-[#04A148]/20 transition bg-[#F9FBFA]"
+                  className="w-full min-w-0 max-w-full box-border text-base border border-transparent rounded-xl px-3.5 py-2.5 outline-none focus:border-[#04A148]/45 focus:bg-white transition bg-[#F4F8F5] text-[#0C2918]"
                 />
               </div>
 
@@ -515,19 +544,19 @@ export default function PhoneRegisterView({ previewStep }: PhoneRegisterViewProp
                   type="date"
                   value={birthDate}
                   onChange={(event) => setBirthDate(event.target.value)}
-                  className="block w-full min-w-0 max-w-full box-border appearance-none text-base border border-gray-200 rounded-xl px-3.5 py-2.5 outline-none focus:border-[#04A148] focus:ring-2 focus:ring-[#04A148]/20 transition bg-[#F9FBFA]"
+                  className="block w-full min-w-0 max-w-full box-border appearance-none text-base border border-transparent rounded-xl px-3.5 py-2.5 outline-none focus:border-[#04A148]/45 focus:bg-white transition bg-[#F4F8F5] text-[#0C2918]"
                 />
               </div>
 
-              <div>
-                <label className="text-xs font-bold text-[#183524] mb-1.5 flex items-center gap-1.5">
+              <div className="min-w-0">
+                <label className="text-xs font-bold text-[#183524] mb-1 flex items-center gap-1.5">
                   <IconBuilding className="w-3.5 h-3.5 text-[#04A148]" />
                   สาขาหลักที่ใช้บริการ <span className="text-gray-400 font-normal">(ไม่บังคับ)</span>
                 </label>
                 <select
                   value={branchCode}
                   onChange={(event) => setBranchCode(event.target.value)}
-                  className="w-full min-w-0 max-w-full box-border text-base border border-gray-200 rounded-xl px-3.5 py-2.5 outline-none focus:border-[#04A148] focus:ring-2 focus:ring-[#04A148]/20 transition bg-[#F9FBFA] text-[#183524]"
+                  className="w-full min-w-0 max-w-full box-border text-base border border-transparent rounded-xl px-3.5 py-2.5 outline-none focus:border-[#04A148]/45 focus:bg-white transition bg-[#F4F8F5] text-[#0C2918]"
                 >
                   <option value="">เลือกสาขาใกล้บ้าน</option>
                   <option value="HQ">สำนักงานใหญ่ (HQ)</option>
@@ -537,11 +566,11 @@ export default function PhoneRegisterView({ previewStep }: PhoneRegisterViewProp
                 </select>
               </div>
 
-              <div className="pt-2">
+              <div className="pt-1.5">
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full bg-[#027A36] hover:bg-[#025625] disabled:bg-gray-300 text-white font-bold py-3.5 px-6 rounded-2xl shadow-[0_8px_20px_rgba(2,122,54,0.24)] transition active:scale-[0.98] flex items-center justify-center gap-2"
+                  className="w-full bg-[#027A36] hover:bg-[#025625] disabled:bg-gray-300 text-white font-bold py-3.5 px-6 rounded-2xl shadow-[0_8px_20px_rgba(2,122,54,0.24)] transition active:scale-[0.98] flex items-center justify-center gap-2 text-sm"
                 >
                   {isSubmitting ? (
                     <>
@@ -557,64 +586,66 @@ export default function PhoneRegisterView({ previewStep }: PhoneRegisterViewProp
           </div>
         )}
 
-        {/* STEP 4: Completed */}
+        {/* STEP 4: Completed (Home-Style 2-Card Layout) */}
         {step === 'completed' && (
-          <div className="bg-white rounded-[28px] p-6 border border-[#04A148]/15 tj-surface-shadow text-center space-y-5">
-            <div className="w-16 h-16 rounded-full bg-[#E9F7EF] border border-[#04A148]/25 text-[#027A36] flex items-center justify-center mx-auto">
-              <IconCheck className="w-8 h-8" />
-            </div>
+          <div className="space-y-3">
+            <section className="relative w-full overflow-hidden rounded-[20px] tj-card-shadow text-white border border-white/25 p-5 text-center">
+              <TuenjaiCardBackground />
+              <div className="relative flex flex-col items-center">
+                <div className="w-13 h-13 rounded-2xl bg-white/20 border border-white/35 text-[#FFF08A] flex items-center justify-center backdrop-blur-md">
+                  <IconCheck className="w-7 h-7" />
+                </div>
+                <h1 className="mt-3 text-lg font-extrabold text-white">สมัครสมาชิกสำเร็จ</h1>
+                <p className="text-xs text-emerald-100/95 mt-0.5">
+                  ข้อมูลของคุณถูกบันทึกในระบบเรียบร้อยแล้ว
+                </p>
+              </div>
+            </section>
 
-            <div>
-              <h1 className="text-xl font-extrabold text-[#0C2918]">สมัครสมาชิกสำเร็จ</h1>
-              <p className="text-xs text-gray-600 mt-1">
-                ข้อมูลของคุณถูกบันทึกในระบบเรียบร้อยแล้ว
-              </p>
-            </div>
+            <section className="rounded-[20px] bg-white p-4 sm:p-5 border border-[#04A148]/12 tj-surface-shadow space-y-4">
+              <div className="rounded-2xl bg-[#F4FBF6] p-3.5 border border-[#04A148]/14 space-y-2 text-xs">
+                <div className="flex justify-between py-1 border-b border-[#04A148]/10">
+                  <span className="text-gray-500">ชื่อสมาชิก</span>
+                  <span className="font-bold text-[#0C2918]">
+                    {registeredMember?.name || name}
+                  </span>
+                </div>
+                <div className="flex justify-between py-1 border-b border-[#04A148]/10">
+                  <span className="text-gray-500">หมายเลขสมาชิก</span>
+                  <span className="font-mono font-bold text-[#027A36]">
+                    {registeredMember?.memberCode || 'TJ-MEMBER'}
+                  </span>
+                </div>
+                <div className="flex justify-between py-1 border-b border-[#04A148]/10">
+                  <span className="text-gray-500">เบอร์โทรศัพท์</span>
+                  <span className="font-mono text-[#183524]">{formatDisplayPhone(phone)}</span>
+                </div>
+                <div className="flex justify-between py-1">
+                  <span className="text-gray-500">สถานะสมาชิก</span>
+                  <span className="font-bold text-[#027A36] flex items-center gap-1">
+                    <IconCrown className="w-3.5 h-3.5" />
+                    สมาชิกทั่วไป
+                  </span>
+                </div>
+              </div>
 
-            <div className="bg-[#F4FBF6] rounded-2xl p-4 text-left border border-[#04A148]/15 space-y-2 text-xs">
-              <div className="flex justify-between py-1 border-b border-[#04A148]/10">
-                <span className="text-gray-500">ชื่อสมาชิก</span>
-                <span className="font-bold text-[#0C2918]">
-                  {registeredMember?.name || name}
-                </span>
-              </div>
-              <div className="flex justify-between py-1 border-b border-[#04A148]/10">
-                <span className="text-gray-500">หมายเลขสมาชิก</span>
-                <span className="font-mono font-bold text-[#027A36]">
-                  {registeredMember?.memberCode || 'TJ-MEMBER'}
-                </span>
-              </div>
-              <div className="flex justify-between py-1 border-b border-[#04A148]/10">
-                <span className="text-gray-500">เบอร์โทรศัพท์</span>
-                <span className="font-mono text-[#183524]">{formatDisplayPhone(phone)}</span>
-              </div>
-              <div className="flex justify-between py-1">
-                <span className="text-gray-500">สถานะสมาชิก</span>
-                <span className="font-bold text-[#027A36] flex items-center gap-1">
-                  <IconCrown className="w-3.5 h-3.5" />
-                  สมาชิกทั่วไป
-                </span>
-              </div>
-            </div>
-
-            <div className="space-y-2.5 pt-2">
               {isLoggedIn ? (
                 <button
                   onClick={() => router.replace('/liff-test')}
                   type="button"
-                  className="w-full bg-[#027A36] hover:bg-[#025625] text-white font-bold py-3.5 px-6 rounded-2xl shadow-sm transition active:scale-[0.98]"
+                  className="w-full bg-[#027A36] hover:bg-[#025625] text-white font-bold py-3.5 px-6 rounded-2xl shadow-[0_8px_20px_rgba(2,122,54,0.24)] transition active:scale-[0.98] text-sm"
                 >
                   เข้าสู่บัตรสมาชิกดิจิทัล
                 </button>
               ) : (
                 <Link
                   href="/welcome"
-                  className="block w-full bg-[#027A36] hover:bg-[#025625] text-white font-bold py-3.5 px-6 rounded-2xl shadow-sm transition active:scale-[0.98]"
+                  className="block w-full text-center bg-[#027A36] hover:bg-[#025625] text-white font-bold py-3.5 px-6 rounded-2xl shadow-[0_8px_20px_rgba(2,122,54,0.24)] transition active:scale-[0.98] text-sm"
                 >
                   กลับหน้าหลัก
                 </Link>
               )}
-            </div>
+            </section>
           </div>
         )}
         </div>

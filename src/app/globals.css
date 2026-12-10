@@ -288,3 +288,25 @@ input[type="date"] {
     animation: none;
   }
 }
+
+
+/* Gentle breathing motion for the 80% organic green liquid splash on LoadingView */
+@keyframes tj-liquid-breathe {
+  0%, 100% {
+    transform: scale(1) translateY(0px);
+  }
+  50% {
+    transform: scale(1.018) translateY(-2px);
+  }
+}
+
+.tj-liquid-breathe {
+  transform-origin: center;
+  animation: tj-liquid-breathe 4.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tj-liquid-breathe {
+    animation: none;
+  }
+}
