@@ -6,27 +6,36 @@ import { useRouter } from 'next/navigation';
 import { useGeolocation } from '@/hooks/useGeolocation';
 import { calculateHaversineDistanceMeters } from '@/lib/geo';
 import { fetchBranches } from '@/services/branchesApi';
-import {
-  Branch,
-  BranchDataSource,
-  BranchSortMode,
-  BranchWithDistance,
-} from '@/types/branch';
-import { IconArrowLeft, IconInfo, IconRefresh, IconStore } from '@/components/ui/Icons';
+import { Branch, BranchSortMode, BranchWithDistance } from '@/types/branch';
+import { IconArrowLeft, IconRefresh, IconStore } from '@/components/ui/Icons';
 
 import BranchMap from './BranchMap';
 import BranchSearchFilter from './BranchSearchFilter';
 import BranchList from './BranchList';
 import BranchDetailSheet from './BranchDetailSheet';
 
-export default function NearbyBranchesView() {
+interface NearbyBranchesViewProps {
+  /**
+   * When true, renders as an in-dashboard tab/page inside the main LINE MINI App
+   * shell (preserving DashboardHeader & BottomNav, matching CouponsTab).
+   */
+  embedded?: boolean;
+  onBack?: () => void;
+}
+
+export default function NearbyBranchesView({
+  embedded = false,
+  onBack,
+}: NearbyBranchesViewProps) {
   const router = useRouter();
-  const { location, status: geoStatus, errorMessage: geoErrorMessage, requestLocation } =
-    useGeolocation(true);
+  const {
+    location,
+    status: geoStatus,
+    errorMessage: geoErrorMessage,
+    requestLocation,
+  } = useGeolocation(true);
 
   const [rawBranches, setRawBranches] = useState<Branch[]>([]);
-  const [dataSource, setDataSource] = useState<BranchDataSource>('demo');
-  const [hasDemoData, setHasDemoData] = useState(false);
   const [isLoadingBranches, setIsLoadingBranches] = useState(true);
 
   const [searchQuery, setSearchQuery] = useState('');
@@ -43,8 +52,6 @@ export default function NearbyBranchesView() {
     try {
       const result = await fetchBranches(signal);
       setRawBranches(result.branches);
-      setDataSource(result.dataSource);
-      setHasDemoData(result.hasDemoData);
     } catch (err) {
       if (err instanceof DOMException && err.name === 'AbortError') return;
     } finally {
@@ -64,7 +71,6 @@ export default function NearbyBranchesView() {
     return () => controller.abort();
   }, [loadBranches]);
 
-  // Attach Haversine straight-line distances whenever user location is available
   const branchesWithDistance = useMemo<BranchWithDistance[]>(() => {
     return rawBranches.map((branch) => {
       if (!location) {
@@ -90,7 +96,6 @@ export default function NearbyBranchesView() {
     });
   }, [rawBranches, location]);
 
-  // Filter by search keyword & sort according to active mode
   const displayedBranches = useMemo<BranchWithDistance[]>(() => {
     const keyword = searchQuery.trim().toLowerCase();
 
@@ -142,16 +147,103 @@ export default function NearbyBranchesView() {
   }, []);
 
   const handleBack = useCallback(() => {
+    if (onBack) {
+      onBack();
+      return;
+    }
     if (typeof window !== 'undefined' && window.history.length > 1) {
       router.back();
     } else {
       router.push('/liff-test');
     }
-  }, [router]);
+  }, [onBack, router]);
+
+  const content = (
+    <div className="space-y-3.5">
+      {/* Embedded Tab Header (Matches CouponsTab.tsx style seamlessly) */}
+      {embedded && (
+        <div className="flex items-center justify-between gap-2 px-0.5">
+          <div className="flex items-center gap-2 min-w-0">
+            {onBack && (
+              <button
+                type="button"
+                onClick={handleBack}
+                aria-label="กลับหน้าหลัก"
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-white text-[#0C2918] border border-[#04A148]/18 shadow-2xs hover:bg-[#E9F7EF] hover:text-[#027A36] active:scale-95 transition"
+              >
+                <IconArrowLeft className="h-4 w-4" />
+              </button>
+            )}
+            <div className="min-w-0">
+              <h2 className="text-base font-extrabold text-[#0C2918] leading-tight">
+                เตือนใจใกล้ฉัน
+              </h2>
+              <p className="text-xs text-gray-500">
+                แตะหมุดบนแผนที่หรือเลือกรายการเพื่อดูรายละเอียดสาขา
+              </p>
+            </div>
+          </div>
+
+          <span className="shrink-0 rounded-full bg-[#E9F7EF] border border-[#04A148]/20 px-3 py-1 text-xs font-extrabold text-[#027A36]">
+            {rawBranches.length} สาขา
+          </span>
+        </div>
+      )}
+
+      {/* 1. Prominent Interactive Mapbox Section */}
+      <BranchMap
+        branches={displayedBranches}
+        userLocation={location}
+        geoStatus={geoStatus}
+        selectedBranchId={selectedBranchId}
+        focusNonce={focusNonce}
+        onSelectBranch={handleSelectBranchFromMap}
+        onRequestLocation={requestLocation}
+        isExpanded={isMapExpanded}
+        onToggleExpand={() => setIsMapExpanded((prev) => !prev)}
+      />
+
+      {/* 2. Search, Filter & Geolocation Guidance */}
+      <BranchSearchFilter
+        searchQuery={searchQuery}
+        onSearchChange={setSearchQuery}
+        sortMode={sortMode}
+        onChangeSortMode={setSortMode}
+        totalCount={rawBranches.length}
+        matchedCount={displayedBranches.length}
+        hasUserLocation={Boolean(location)}
+        geoStatus={geoStatus}
+        geoErrorMessage={geoErrorMessage}
+        onRequestLocation={requestLocation}
+        onShowAllBranches={handleShowAllBranches}
+      />
+
+      {/* 3. Nearby Branches List */}
+      <BranchList
+        branches={displayedBranches}
+        selectedBranchId={selectedBranchId}
+        isLoading={isLoadingBranches}
+        searchQuery={searchQuery}
+        onSelectBranch={handleSelectBranchFromList}
+        onClearSearch={() => setSearchQuery('')}
+      />
+
+      {/* 4. Branch Detail Bottom Sheet (Matches Promotion Detail Modal Style) */}
+      <BranchDetailSheet
+        branch={isDetailOpen ? selectedBranch : null}
+        userLocation={location}
+        onClose={() => setIsDetailOpen(false)}
+      />
+    </div>
+  );
+
+  if (embedded) {
+    return content;
+  }
 
   return (
     <main className="min-h-dvh tj-page-bg text-[#112418] pb-[calc(2rem+env(safe-area-inset-bottom))] selection:bg-[#04A148]/20">
-      {/* Sticky LINE MINI App Header */}
+      {/* Standalone Route Sticky Header (/branches) */}
       <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-[#04A148]/12 pt-[env(safe-area-inset-top)] shadow-[0_2px_12px_rgba(12,41,24,0.04)]">
         <div className="max-w-md mx-auto px-4 py-2.5 flex items-center justify-between gap-2.5">
           <div className="flex items-center gap-2.5 min-w-0">
@@ -179,86 +271,22 @@ export default function NearbyBranchesView() {
             </div>
           </div>
 
-          <div className="flex items-center gap-1.5 shrink-0">
-            {hasDemoData && (
-              <span className="rounded-full bg-amber-100 border border-amber-300/80 px-2.5 py-1 text-[10px] font-extrabold text-amber-800">
-                Demo Mode
-              </span>
-            )}
-            <button
-              type="button"
-              onClick={() => void loadBranches()}
-              disabled={isLoadingBranches}
-              aria-label="รีเฟรชข้อมูลสาขา"
-              title="รีเฟรชข้อมูลสาขา"
-              className="flex h-8.5 w-8.5 items-center justify-center rounded-full bg-white text-[#143723] border border-gray-200/90 shadow-xs hover:text-[#027A36] hover:border-[#04A148]/45 active:scale-95 transition disabled:opacity-50"
-            >
-              <div className={isLoadingBranches ? 'animate-spin text-[#04A148]' : ''}>
-                <IconRefresh className="h-3.5 w-3.5" />
-              </div>
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => void loadBranches()}
+            disabled={isLoadingBranches}
+            aria-label="รีเฟรชข้อมูลสาขา"
+            title="รีเฟรชข้อมูลสาขา"
+            className="flex h-8.5 w-8.5 items-center justify-center rounded-full bg-white text-[#143723] border border-gray-200/90 shadow-xs hover:text-[#027A36] hover:border-[#04A148]/45 active:scale-95 transition disabled:opacity-50"
+          >
+            <div className={isLoadingBranches ? 'animate-spin text-[#04A148]' : ''}>
+              <IconRefresh className="h-3.5 w-3.5" />
+            </div>
+          </button>
         </div>
       </header>
 
-      <div className="max-w-md mx-auto px-4 pt-3.5 space-y-3.5">
-        {/* Transparent Demo Notice Banner (only when displaying demo branches) */}
-        {hasDemoData && (
-          <div className="flex items-start gap-2 rounded-2xl border border-amber-200/90 bg-amber-50/90 px-3.5 py-2.5 text-[11px] text-amber-900">
-            <IconInfo className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
-            <p className="leading-relaxed">
-              <strong className="font-extrabold">ข้อมูลสาขาจำลอง (Demo Data):</strong>{' '}
-              รายการและพิกัดด้านล่างใช้สำหรับทดสอบระบบแผนที่และการค้นหาสาขาเท่านั้น
-              {dataSource === 'demo' ? ' พร้อมเชื่อมต่อข้อมูลสาขาจริงจาก API ได้ทันที' : ''}
-            </p>
-          </div>
-        )}
-
-        {/* 1. Interactive Mapbox Section */}
-        <BranchMap
-          branches={displayedBranches}
-          userLocation={location}
-          geoStatus={geoStatus}
-          selectedBranchId={selectedBranchId}
-          focusNonce={focusNonce}
-          onSelectBranch={handleSelectBranchFromMap}
-          onRequestLocation={requestLocation}
-          isExpanded={isMapExpanded}
-          onToggleExpand={() => setIsMapExpanded((prev) => !prev)}
-        />
-
-        {/* 2. Search, Filter & Geolocation Guidance */}
-        <BranchSearchFilter
-          searchQuery={searchQuery}
-          onSearchChange={setSearchQuery}
-          sortMode={sortMode}
-          onChangeSortMode={setSortMode}
-          totalCount={rawBranches.length}
-          matchedCount={displayedBranches.length}
-          hasUserLocation={Boolean(location)}
-          geoStatus={geoStatus}
-          geoErrorMessage={geoErrorMessage}
-          onRequestLocation={requestLocation}
-          onShowAllBranches={handleShowAllBranches}
-        />
-
-        {/* 3. Nearby Branches List */}
-        <BranchList
-          branches={displayedBranches}
-          selectedBranchId={selectedBranchId}
-          isLoading={isLoadingBranches}
-          searchQuery={searchQuery}
-          onSelectBranch={handleSelectBranchFromList}
-          onClearSearch={() => setSearchQuery('')}
-        />
-      </div>
-
-      {/* 4. Branch Detail Bottom Sheet */}
-      <BranchDetailSheet
-        branch={isDetailOpen ? selectedBranch : null}
-        userLocation={location}
-        onClose={() => setIsDetailOpen(false)}
-      />
+      <div className="max-w-md mx-auto px-4 pt-3.5">{content}</div>
     </main>
   );
 }

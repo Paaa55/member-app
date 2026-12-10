@@ -2,7 +2,6 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { useRouter } from 'next/navigation';
 import { Member } from '@/types/member';
 import {
   MISSION_ITEMS,
@@ -26,12 +25,16 @@ import {
 interface HomeSubMenuProps {
   member: Member;
   onOpenAllPromos: () => void;
+  onOpenBranches: () => void;
 }
 
 type SubModalType = 'missions' | 'history' | 'redeem' | null;
 
-export default function HomeSubMenu({ member, onOpenAllPromos }: HomeSubMenuProps) {
-  const router = useRouter();
+export default function HomeSubMenu({
+  member,
+  onOpenAllPromos,
+  onOpenBranches,
+}: HomeSubMenuProps) {
   const [activeModal, setActiveModal] = useState<SubModalType>(null);
   const [selectedReceipt, setSelectedReceipt] = useState<PurchaseHistoryItem | null>(null);
   const [redeemedId, setRedeemedId] = useState<string | null>(null);
@@ -73,7 +76,7 @@ export default function HomeSubMenu({ member, onOpenAllPromos }: HomeSubMenuProp
       icon: IconStore,
       tileStyle:
         'bg-gradient-to-br from-[#06B853] to-[#027A36] text-white shadow-[0_6px_14px_rgba(4,161,72,0.32)]',
-      onClick: () => router.push('/branches'),
+      onClick: onOpenBranches,
     },
     {
       id: 'history',

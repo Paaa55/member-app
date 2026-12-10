@@ -30,23 +30,21 @@ function createBranchMarkerElement(
   button.className = 'group relative flex flex-col items-center cursor-pointer focus:outline-none';
   button.style.zIndex = isSelected ? '20' : '10';
 
-  // Floating label pill when selected
   if (isSelected) {
     const label = document.createElement('span');
     label.textContent = branch.name;
     label.className =
-      'mb-1 max-w-[175px] truncate rounded-full bg-[#0C2918] px-2.5 py-1 text-[10px] font-extrabold text-white shadow-lg ring-2 ring-white/90';
+      'mb-1.5 max-w-[190px] truncate rounded-full bg-[#0C2918] px-2.5 py-1 text-[10px] font-extrabold text-white shadow-lg ring-2 ring-white';
     button.appendChild(label);
   }
 
-  // Pin body (Tuenjai emerald green)
   const pin = document.createElement('div');
   pin.className = isSelected
-    ? 'relative flex h-10 w-10 items-center justify-center rounded-full bg-[#027A36] text-white ring-[3px] ring-[#FFF08A] shadow-[0_6px_18px_rgba(2,86,37,0.45)] scale-110 transition-transform'
-    : 'relative flex h-9 w-9 items-center justify-center rounded-full bg-[#04A148] text-white ring-2 ring-white shadow-[0_4px_12px_rgba(4,161,72,0.4)] hover:scale-110 transition-transform';
+    ? 'relative flex h-11 w-11 items-center justify-center rounded-full bg-[#027A36] text-white ring-[3.5px] ring-[#FFF08A] shadow-[0_8px_22px_rgba(2,86,37,0.5)] scale-110 transition-transform'
+    : 'relative flex h-10 w-10 items-center justify-center rounded-full bg-[#04A148] text-white ring-[2.5px] ring-white shadow-[0_6px_16px_rgba(2,86,37,0.42)] hover:scale-110 transition-transform';
 
   pin.innerHTML = `
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
       <path stroke-linecap="round" stroke-linejoin="round" d="M3 9l1.5-5h15L21 9M4 9v11a1 1 0 001 1h14a1 1 0 001-1V9M9 21v-7h6v7M3 9a3 3 0 006 0 3 3 0 006 0 3 3 0 006 0" />
     </svg>
   `;
@@ -56,15 +54,14 @@ function createBranchMarkerElement(
     demoDot.textContent = 'D';
     demoDot.title = 'Demo Branch';
     demoDot.className =
-      'absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-[#F59E0B] text-[9px] font-black text-white ring-1.5 ring-white';
+      'absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-[#F59E0B] text-[9px] font-black text-white ring-2 ring-white';
     pin.appendChild(demoDot);
   }
 
-  // Pin pointer triangle
   const tip = document.createElement('div');
   tip.className = isSelected
     ? 'h-2.5 w-2.5 -mt-1.5 rotate-45 bg-[#027A36] ring-1 ring-[#FFF08A]/80'
-    : 'h-2 w-2 -mt-1 rotate-45 bg-[#04A148]';
+    : 'h-2.5 w-2.5 -mt-1.5 rotate-45 bg-[#04A148]';
 
   button.appendChild(pin);
   button.appendChild(tip);
@@ -75,15 +72,15 @@ function createBranchMarkerElement(
 function createUserLocationMarkerElement(): HTMLDivElement {
   const wrapper = document.createElement('div');
   wrapper.setAttribute('aria-label', 'ตำแหน่งปัจจุบันของคุณ');
-  wrapper.className = 'relative flex h-8 w-8 items-center justify-center pointer-events-none';
+  wrapper.className = 'relative flex h-9 w-9 items-center justify-center pointer-events-none';
 
   const pulse = document.createElement('span');
   pulse.className =
-    'absolute h-6 w-6 rounded-full bg-[#2563EB]/45 tj-user-marker-pulse';
+    'absolute h-7 w-7 rounded-full bg-[#2563EB]/45 tj-user-marker-pulse';
 
   const dot = document.createElement('span');
   dot.className =
-    'relative h-4 w-4 rounded-full bg-[#2563EB] ring-[3px] ring-white shadow-[0_2px_10px_rgba(37,99,235,0.6)]';
+    'relative h-4.5 w-4.5 rounded-full bg-[#2563EB] ring-[3px] ring-white shadow-[0_2px_12px_rgba(37,99,235,0.65)]';
 
   wrapper.appendChild(pulse);
   wrapper.appendChild(dot);
@@ -142,8 +139,6 @@ export default function BranchMap({
       bounds.extend([branch.longitude, branch.latitude]);
     }
 
-    // Include user location in bounds only if within reasonable proximity (< 80 km)
-    // so far-away demo branches don't zoom out to country level unnecessarily
     if (userLocation) {
       const nearestMeters = branches.reduce(
         (min, b) =>
@@ -156,13 +151,12 @@ export default function BranchMap({
     }
 
     map.fitBounds(bounds, {
-      padding: { top: 52, bottom: 52, left: 40, right: 40 },
+      padding: { top: 56, bottom: 56, left: 44, right: 44 },
       maxZoom: 15,
       duration: 750,
     });
   }, [branches, userLocation]);
 
-  // Initialize Mapbox GL JS instance once
   useEffect(() => {
     if (!mapboxToken || !mapContainerRef.current) return;
 
@@ -173,7 +167,7 @@ export default function BranchMap({
         container: mapContainerRef.current,
         style: 'mapbox://styles/mapbox/streets-v12',
         center: DEFAULT_MAP_CENTER,
-        zoom: 12.2,
+        zoom: 12.6,
         attributionControl: true,
         cooperativeGestures: false,
       });
@@ -189,7 +183,6 @@ export default function BranchMap({
       });
 
       mapInstance.on('error', (event) => {
-        // Only surface fatal initialization errors, ignore transient tile warnings
         if (!mapInstance?.loaded() && event?.error) {
           setMapError('ไม่สามารถโหลดแผนที่ Mapbox ได้ กรุณาตรวจสอบ Token หรือการเชื่อมต่ออินเทอร์เน็ต');
         }
@@ -214,7 +207,6 @@ export default function BranchMap({
     };
   }, [mapboxToken]);
 
-  // Resize map smoothly when container height toggles
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
@@ -224,7 +216,6 @@ export default function BranchMap({
     return () => window.clearTimeout(timer);
   }, [isExpanded]);
 
-  // Render active branch markers
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
@@ -256,7 +247,6 @@ export default function BranchMap({
     }
   }, [branches, selectedBranchId, mapReady, onSelectBranch, fitAllBranches]);
 
-  // Render distinct customer location marker
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
@@ -280,7 +270,6 @@ export default function BranchMap({
     }
   }, [userLocation, mapReady]);
 
-  // Focus map when user selects a branch from list or marker
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !selectedBranchId) return;
@@ -290,7 +279,7 @@ export default function BranchMap({
 
     map.flyTo({
       center: [target.longitude, target.latitude],
-      zoom: Math.max(map.getZoom(), 14.5),
+      zoom: Math.max(map.getZoom(), 14.8),
       duration: 650,
       essential: true,
     });
@@ -301,7 +290,7 @@ export default function BranchMap({
     if (userLocation && map) {
       map.flyTo({
         center: [userLocation.longitude, userLocation.latitude],
-        zoom: 14.8,
+        zoom: 15,
         duration: 700,
         essential: true,
       });
@@ -313,7 +302,7 @@ export default function BranchMap({
 
   if (!mapboxToken) {
     return (
-      <div className="relative flex h-[250px] w-full flex-col items-center justify-center rounded-[22px] border border-amber-200 bg-amber-50/90 px-5 text-center">
+      <div className="relative flex h-[300px] w-full flex-col items-center justify-center rounded-[22px] border border-amber-200 bg-amber-50/90 px-5 text-center">
         <div className="mb-2.5 flex h-11 w-11 items-center justify-center rounded-2xl bg-amber-100 text-amber-700">
           <IconAlertTriangle className="h-5 w-5" />
         </div>
@@ -325,7 +314,7 @@ export default function BranchMap({
           <code className="rounded bg-white px-1.5 py-0.5 text-[11px] font-bold text-[#027A36]">
             NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN
           </code>{' '}
-          เพื่อแสดงแผนที่ Mapbox คุณยังสามารถค้นหาและดูรายการสาขาด้านล่างได้ตามปกติ
+          เพื่อแสดงแผนที่ Mapbox
         </p>
       </div>
     );
@@ -333,17 +322,19 @@ export default function BranchMap({
 
   return (
     <div
-      className={`tj-mapbox-container relative w-full overflow-hidden rounded-[22px] border border-[#04A148]/18 bg-[#E8F3EC] tj-surface-shadow transition-[height] duration-300 ${
-        isExpanded ? 'h-[56dvh] min-h-[340px]' : 'h-[38dvh] min-h-[250px] max-h-[340px]'
+      className={`tj-mapbox-container relative w-full overflow-hidden rounded-[22px] border-2 border-[#04A148]/22 bg-[#E8F3EC] shadow-[0_10px_28px_-6px_rgba(2,86,37,0.18)] transition-[height] duration-300 ${
+        isExpanded
+          ? 'h-[62dvh] min-h-[400px]'
+          : 'h-[45dvh] min-h-[320px] max-h-[420px]'
       }`}
     >
       {/* Mapbox Canvas Container */}
       <div ref={mapContainerRef} className="h-full w-full" aria-label="แผนที่สาขาเตือนใจ" />
 
-      {/* Loading overlay before tiles finish initial load */}
+      {/* Initial tile loading indicator */}
       {!mapReady && !mapError && (
-        <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-[#EBF6EF]/80 backdrop-blur-[1px]">
-          <div className="flex items-center gap-2 rounded-full bg-white/95 px-3.5 py-1.5 text-xs font-bold text-[#027A36] shadow-sm border border-[#04A148]/15">
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-[#EBF6EF]/85">
+          <div className="flex items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-bold text-[#027A36] shadow-md border border-[#04A148]/18">
             <span className="h-2 w-2 rounded-full bg-[#04A148] animate-ping" />
             <span>กำลังโหลดแผนที่...</span>
           </div>
@@ -363,14 +354,14 @@ export default function BranchMap({
         </div>
       )}
 
-      {/* Top-Left Legend Badge */}
+      {/* Top-Left Compact Map Legend */}
       <div className="pointer-events-none absolute top-3 left-3 z-10 flex flex-wrap items-center gap-1.5">
-        <div className="flex items-center gap-1.5 rounded-full bg-white/95 px-2.5 py-1 text-[10px] font-bold text-[#0C2918] shadow-sm border border-[#04A148]/15 backdrop-blur-xs">
+        <div className="flex items-center gap-1.5 rounded-full bg-white/95 px-2.5 py-1 text-[10px] font-extrabold text-[#0C2918] shadow-sm border border-[#04A148]/18">
           <span className="h-2.5 w-2.5 rounded-full bg-[#04A148] ring-2 ring-[#E9F7EF]" />
           <span>สาขา ({branches.length})</span>
         </div>
         {userLocation && (
-          <div className="flex items-center gap-1.5 rounded-full bg-white/95 px-2.5 py-1 text-[10px] font-bold text-[#1D4ED8] shadow-sm border border-blue-200 backdrop-blur-xs">
+          <div className="flex items-center gap-1.5 rounded-full bg-white/95 px-2.5 py-1 text-[10px] font-extrabold text-[#1D4ED8] shadow-sm border border-blue-200">
             <span className="h-2.5 w-2.5 rounded-full bg-[#2563EB] ring-2 ring-blue-100" />
             <span>ตำแหน่งคุณ</span>
           </div>
@@ -381,19 +372,19 @@ export default function BranchMap({
       <button
         type="button"
         onClick={onToggleExpand}
-        className="absolute bottom-8 left-3 z-10 rounded-full bg-white/95 px-3 py-1.5 text-[11px] font-bold text-[#0C2918] shadow-md border border-[#04A148]/15 hover:bg-[#F2FBF6] active:scale-95 transition backdrop-blur-xs"
+        className="absolute bottom-8 left-3 z-10 rounded-full bg-white/95 px-3 py-1.5 text-[11px] font-bold text-[#0C2918] shadow-md border border-[#04A148]/18 hover:bg-[#F2FBF6] active:scale-95 transition"
       >
         {isExpanded ? 'ย่อแผนที่' : 'ขยายแผนที่'}
       </button>
 
-      {/* Bottom-Right Floating Map Actions: Fit All & Recenter to Current Location */}
+      {/* Bottom-Right Floating Map Controls */}
       <div className="absolute bottom-8 right-3 z-10 flex flex-col gap-2">
         <button
           type="button"
           onClick={fitAllBranches}
           title="แสดงสาขาทั้งหมดบนแผนที่"
           aria-label="แสดงสาขาทั้งหมดบนแผนที่"
-          className="flex h-10 w-10 items-center justify-center rounded-2xl bg-white/95 text-[#0C2918] shadow-md border border-[#04A148]/18 hover:bg-[#F2FBF6] hover:text-[#027A36] active:scale-95 transition"
+          className="flex h-10 w-10 items-center justify-center rounded-2xl bg-white/95 text-[#0C2918] shadow-md border border-[#04A148]/20 hover:bg-[#F2FBF6] hover:text-[#027A36] active:scale-95 transition"
         >
           <IconMap className="h-4.5 w-4.5" />
         </button>
@@ -405,7 +396,7 @@ export default function BranchMap({
           aria-label="กลับไปยังตำแหน่งปัจจุบัน"
           className={`flex h-10 w-10 items-center justify-center rounded-2xl shadow-md border active:scale-95 transition ${
             userLocation
-              ? 'bg-[#2563EB] text-white border-white/80 hover:bg-[#1D4ED8]'
+              ? 'bg-[#2563EB] text-white border-white/85 hover:bg-[#1D4ED8]'
               : 'bg-white/95 text-[#027A36] border-[#04A148]/25 hover:bg-[#E9F7EF]'
           }`}
         >

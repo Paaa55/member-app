@@ -31,6 +31,7 @@ import NotificationsTab from '@/features/notifications/NotificationsTab';
 import ProfileTab from '@/features/profile/ProfileTab';
 import BirthdayBanner from '@/features/birthday/BirthdayBanner';
 import HappyBirthdayModal from '@/features/birthday/HappyBirthdayModal';
+import NearbyBranchesView from '@/features/branches/NearbyBranchesView';
 
 export default function LiffTestPage() {
   const {
@@ -55,6 +56,7 @@ export default function LiffTestPage() {
 
   // Navigation & Modals
   const [activeTab, setActiveTab] = useState<MainTabId>('home');
+  const [showBranches, setShowBranches] = useState(false);
   const [isScannerModalOpen, setIsScannerModalOpen] = useState(false);
   const [selectedPromo, setSelectedPromo] = useState<PromoItem | null>(null);
   const [showAllPromos, setShowAllPromos] = useState(false);
@@ -305,7 +307,7 @@ export default function LiffTestPage() {
 
       <div className="max-w-md mx-auto px-4 pt-3.5">
         {/* TAB: HOME */}
-        {activeTab === 'home' && (
+        {activeTab === 'home' && !showBranches && (
           <>
             {/* 1. Barcode-only Membership Card */}
             <MembershipCard
@@ -319,6 +321,10 @@ export default function LiffTestPage() {
             <HomeSubMenu
               member={member}
               onOpenAllPromos={() => setShowAllPromos(true)}
+              onOpenBranches={() => {
+                setShowBranches(true);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
             />
 
             {/* 2.5 Non-blocking Birthday / Birth-Month Banner (Option 3) */}
@@ -344,6 +350,17 @@ export default function LiffTestPage() {
               onViewAllCoupons={() => setActiveTab('coupons')}
             />
           </>
+        )}
+
+        {/* SUB-PAGE: NEARBY BRANCHES (Switches cleanly inside dashboard shell like CouponsTab) */}
+        {activeTab === 'home' && showBranches && (
+          <NearbyBranchesView
+            embedded
+            onBack={() => {
+              setShowBranches(false);
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+          />
         )}
 
         {/* TAB: COUPONS */}
@@ -410,6 +427,7 @@ export default function LiffTestPage() {
       <BottomNav
         activeTab={activeTab}
         onChangeTab={(tab) => {
+          setShowBranches(false);
           setActiveTab(tab);
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }}
