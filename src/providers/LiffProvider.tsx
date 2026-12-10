@@ -41,7 +41,7 @@ const AUTO_LOGIN_GUARD_KEY = 'tj_liff_auto_login_tried';
 const RETURN_PATH_KEY = 'tj_liff_return_path';
 
 // Routes where External Browser auto-login MUST NOT hijack the page (e.g. phone registration)
-const MANUAL_LOGIN_PATHS = ['/welcome', '/register/phone', '/register/line', '/branches'];
+const MANUAL_LOGIN_PATHS = ['/welcome', '/register/phone', '/register/line', '/branches', '/preview'];
 
 const OAUTH_QUERY_KEYS = [
   'code',

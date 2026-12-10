@@ -15,7 +15,8 @@ interface BranchListProps {
   selectedBranchId: string | null;
   isLoading: boolean;
   searchQuery: string;
-  onSelectBranch: (branch: BranchWithDistance) => void;
+  onFocusBranch: (branch: BranchWithDistance) => void;
+  onOpenBranchDetail: (branch: BranchWithDistance) => void;
   onClearSearch: () => void;
 }
 
@@ -24,7 +25,8 @@ export default function BranchList({
   selectedBranchId,
   isLoading,
   searchQuery,
-  onSelectBranch,
+  onFocusBranch,
+  onOpenBranchDetail,
   onClearSearch,
 }: BranchListProps) {
   if (isLoading) {
@@ -83,12 +85,19 @@ export default function BranchList({
         const isDriving = branch.distanceSource === 'driving';
 
         return (
-          <button
+          <div
             key={branch.id}
-            type="button"
-            onClick={() => onSelectBranch(branch)}
+            role="button"
+            tabIndex={0}
+            onClick={() => onFocusBranch(branch)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                onFocusBranch(branch);
+              }
+            }}
             aria-pressed={isSelected}
-            className={`group w-full text-left rounded-[20px] border p-3 transition active:scale-[0.99] tj-surface-shadow ${
+            className={`group w-full cursor-pointer text-left rounded-[20px] border p-3 transition active:scale-[0.99] tj-surface-shadow ${
               isSelected
                 ? 'border-[#04A148] bg-[#F2FBF6] ring-2 ring-[#04A148]/20'
                 : 'border-[#04A148]/14 bg-white hover:border-[#04A148]/35 hover:bg-[#FAFDFA]'
@@ -111,7 +120,7 @@ export default function BranchList({
                 )}
               </div>
 
-              {/* Branch Details (Clean typography without cluttered badge bubbles) */}
+              {/* Branch Details */}
               <div className="min-w-0 flex-1">
                 <div className="flex items-start justify-between gap-2.5">
                   <div className="min-w-0">
@@ -144,7 +153,7 @@ export default function BranchList({
                   {branch.address}
                 </p>
 
-                {/* Opening Hours + Tap Cue */}
+                {/* Opening Hours + Dedicated "รายละเอียด" Button */}
                 <div className="mt-2 flex items-center justify-between gap-2 border-t border-gray-100 pt-2">
                   <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#027A36] truncate">
                     <IconClock className="h-3.5 w-3.5 shrink-0" />
@@ -153,14 +162,21 @@ export default function BranchList({
                     </span>
                   </span>
 
-                  <span className="inline-flex shrink-0 items-center gap-0.5 text-[11px] font-bold text-[#027A36] group-hover:translate-x-0.5 transition-transform">
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onOpenBranchDetail(branch);
+                    }}
+                    className="inline-flex shrink-0 items-center gap-0.5 rounded-lg bg-[#E9F7EF] px-2.5 py-1 text-[11px] font-extrabold text-[#027A36] hover:bg-[#027A36] hover:text-white active:scale-95 transition"
+                  >
                     <span>รายละเอียด</span>
                     <IconChevronRight className="h-3.5 w-3.5" />
-                  </span>
+                  </button>
                 </div>
               </div>
             </div>
-          </button>
+          </div>
         );
       })}
     </section>

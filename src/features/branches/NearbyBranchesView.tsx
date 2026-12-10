@@ -213,13 +213,19 @@ export default function NearbyBranchesView({
     return branchesWithDistance.find((b) => b.id === selectedBranchId) ?? null;
   }, [branchesWithDistance, selectedBranchId]);
 
-  const handleSelectBranchFromList = useCallback((branch: BranchWithDistance) => {
+  const handleFocusBranchFromList = useCallback((branch: BranchWithDistance) => {
     setSelectedBranchId(branch.id);
     setFocusNonce((n) => n + 1);
-    setIsDetailOpen(true);
+    setIsDetailOpen(false);
     if (typeof window !== 'undefined') {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
+  }, []);
+
+  const handleOpenBranchDetailFromList = useCallback((branch: BranchWithDistance) => {
+    setSelectedBranchId(branch.id);
+    setFocusNonce((n) => n + 1);
+    setIsDetailOpen(true);
   }, []);
 
   const handleSelectBranchFromMap = useCallback((branch: BranchWithDistance) => {
@@ -271,7 +277,8 @@ export default function NearbyBranchesView({
         selectedBranchId={selectedBranchId}
         isLoading={isLoadingBranches}
         searchQuery={searchQuery}
-        onSelectBranch={handleSelectBranchFromList}
+        onFocusBranch={handleFocusBranchFromList}
+        onOpenBranchDetail={handleOpenBranchDetailFromList}
         onClearSearch={() => setSearchQuery('')}
       />
 
