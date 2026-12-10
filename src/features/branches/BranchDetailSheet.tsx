@@ -5,7 +5,8 @@ import { useEffect } from 'react';
 import {
   buildNavigationUrl,
   buildTelHref,
-  formatStraightLineDistance,
+  formatDistance,
+  formatDrivingDuration,
 } from '@/lib/geo';
 import { BranchWithDistance, UserLocation } from '@/types/branch';
 import {
@@ -47,7 +48,9 @@ export default function BranchDetailSheet({
 
   if (!branch) return null;
 
-  const formattedDistance = formatStraightLineDistance(branch.distanceMeters);
+  const formattedDistance = formatDistance(branch.distanceMeters);
+  const formattedDuration = formatDrivingDuration(branch.durationSeconds);
+  const isDriving = branch.distanceSource === 'driving';
   const telHref = buildTelHref(branch.phone);
   const navigationUrl = buildNavigationUrl(branch, userLocation);
 
@@ -84,7 +87,7 @@ export default function BranchDetailSheet({
         {/* Scrollable Body (Matches Promotion Detail Modal) */}
         <div className="flex-1 overflow-y-auto overscroll-contain px-5 py-4 space-y-4">
           {/* Framed Branch Image Banner */}
-          <div className="overflow-hidden rounded-[18px] tj-surface-shadow border border-[#04A148]/12 bg-white">
+          <div className="overflow-hidden rounded-[20px] tj-surface-shadow border border-[#04A148]/12 bg-white">
             {branch.imageUrl ? (
               <img
                 src={branch.imageUrl}
@@ -100,7 +103,7 @@ export default function BranchDetailSheet({
           </div>
 
           <div className="space-y-3.5">
-            {/* Badge & Distance / Code Row */}
+            {/* Badge & Distance Row */}
             <div className="flex items-center justify-between gap-2">
               <span
                 className={`rounded-full border px-2.5 py-0.5 text-[11px] font-bold ${
@@ -109,11 +112,19 @@ export default function BranchDetailSheet({
                     : 'bg-[#E9F7EF] border-[#04A148]/20 text-[#027A36]'
                 }`}
               >
-                {branch.isDemo ? `Demo · ${branch.branchCode}` : `เปิดให้บริการ · ${branch.branchCode}`}
+                {branch.isDemo
+                  ? `Demo · ${branch.branchCode}`
+                  : `เปิดให้บริการ · ${branch.branchCode}`}
               </span>
 
               <span className="text-[11px] font-semibold text-[#027A36] tabular-nums">
-                {formattedDistance ? `~${formattedDistance} (ระยะเส้นตรง)` : branch.openingHours || 'เปิดบริการทุกวัน'}
+                {formattedDistance
+                  ? isDriving
+                    ? formattedDuration
+                      ? `${formattedDistance} · ขับรถ ${formattedDuration}`
+                      : `${formattedDistance} (ระยะขับรถ)`
+                    : `~${formattedDistance} (ระยะเส้นตรง)`
+                  : branch.openingHours || 'เปิดบริการทุกวัน'}
               </span>
             </div>
 
@@ -128,7 +139,7 @@ export default function BranchDetailSheet({
             </div>
 
             {/* Mint Info Box (Matches Promotion Highlights Card) */}
-            <div className="rounded-2xl bg-[#F4FBF6] border border-[#04A148]/15 p-3.5 space-y-2.5">
+            <div className="rounded-[20px] bg-[#F4FBF6] border border-[#04A148]/15 p-3.5 space-y-2.5">
               <p className="text-xs font-bold text-[#0C2918]">ข้อมูลติดต่อและเวลาทำการ</p>
               <ul className="space-y-2">
                 <li className="flex items-start gap-2.5 text-xs text-[#1D3B29]">
@@ -150,7 +161,11 @@ export default function BranchDetailSheet({
                   <li className="flex items-start gap-2.5 text-[11px] text-gray-600 pt-1 border-t border-[#04A148]/10">
                     <IconInfo className="w-3.5 h-3.5 text-[#04A148] shrink-0 mt-0.5" />
                     <span>
-                      ระยะทาง ~{formattedDistance} เป็นระยะทางเส้นตรงโดยประมาณ กด “นำทาง” เพื่อดูเส้นทางขับรถจริงผ่าน Google Maps
+                      {isDriving
+                        ? `ระยะทางขับรถจริง ${formattedDistance}${
+                            formattedDuration ? ` (ประมาณ ${formattedDuration})` : ''
+                          } คำนวณจากเส้นทางถนน Mapbox`
+                        : `ระยะทาง ~${formattedDistance} เป็นระยะทางเส้นตรงโดยประมาณ กด “นำทาง” เพื่อดูเส้นทางขับรถจริงผ่าน Google Maps`}
                     </span>
                   </li>
                 )}

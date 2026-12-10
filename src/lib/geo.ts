@@ -10,7 +10,7 @@ function toRadians(degrees: number): number {
  * Calculates straight-line (great-circle) distance between two WGS-84 coordinates
  * using the Haversine formula. Returns distance in meters.
  *
- * Important: This represents straight-line distance, NOT driving distance.
+ * Used as a resilient fallback when road-routing distance (Mapbox Matrix API) is unavailable.
  */
 export function calculateHaversineDistanceMeters(
   lat1: number,
@@ -32,17 +32,18 @@ export function calculateHaversineDistanceMeters(
 }
 
 /**
- * Formats straight-line distance for Thai UI display:
+ * Formats distance for Thai UI display:
  * - Under 1 km: meters (e.g. "450 ม.")
  * - 1 km and above: kilometers with appropriate rounding (e.g. "2.4 กม.", "15 กม.")
  */
-export function formatStraightLineDistance(meters: number | null | undefined): string | null {
+export function formatDistance(meters: number | null | undefined): string | null {
   if (meters === null || meters === undefined || Number.isNaN(meters) || meters < 0) {
     return null;
   }
 
   if (meters < 1000) {
-    const roundedMeters = meters < 100 ? Math.max(1, Math.round(meters)) : Math.round(meters / 10) * 10;
+    const roundedMeters =
+      meters < 100 ? Math.max(1, Math.round(meters)) : Math.round(meters / 10) * 10;
     return `${roundedMeters.toLocaleString('th-TH')} ม.`;
   }
 
@@ -52,6 +53,30 @@ export function formatStraightLineDistance(meters: number | null | undefined): s
   }
 
   return `${Math.round(km).toLocaleString('th-TH')} กม.`;
+}
+
+/** Backwards-compatible alias */
+export const formatStraightLineDistance = formatDistance;
+
+/**
+ * Formats driving duration in seconds into concise Thai travel time (e.g. "6 นาที", "1 ชม. 15 นาที").
+ */
+export function formatDrivingDuration(seconds: number | null | undefined): string | null {
+  if (seconds === null || seconds === undefined || Number.isNaN(seconds) || seconds < 0) {
+    return null;
+  }
+
+  const totalMinutes = Math.max(1, Math.round(seconds / 60));
+  if (totalMinutes < 60) {
+    return `${totalMinutes} นาที`;
+  }
+
+  const hours = Math.floor(totalMinutes / 60);
+  const remainingMinutes = totalMinutes % 60;
+  if (remainingMinutes === 0) {
+    return `${hours} ชม.`;
+  }
+  return `${hours} ชม. ${remainingMinutes} นาที`;
 }
 
 /**

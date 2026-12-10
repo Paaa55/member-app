@@ -14,11 +14,17 @@ export interface Branch {
   updatedAt: string;
 }
 
+export type DistanceSource = 'driving' | 'straight_line';
+
 export interface BranchWithDistance extends Branch {
-  /** Straight-line distance in meters (Haversine formula), or null when user location is unavailable */
+  /** Distance in meters (Mapbox driving distance when available, else Haversine fallback) */
   distanceMeters: number | null;
-  /** Straight-line distance in kilometers (Haversine formula), or null when user location is unavailable */
+  /** Distance in kilometers */
   distanceKm: number | null;
+  /** Estimated driving duration in seconds (available when distanceSource === 'driving') */
+  durationSeconds: number | null;
+  /** Indicates whether distance is real road driving distance or straight-line fallback */
+  distanceSource: DistanceSource | null;
 }
 
 export interface UserLocation {

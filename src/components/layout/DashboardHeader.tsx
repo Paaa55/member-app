@@ -1,16 +1,14 @@
 'use client';
 
-import { IconPin, IconRefresh } from '@/components/ui/Icons';
+import { IconRefresh } from '@/components/ui/Icons';
 import TuenjaiLogo from '@/components/ui/TuenjaiLogo';
 
 interface DashboardHeaderProps {
-  branchName?: string;
   isRefreshing: boolean;
   onRefresh: () => void;
 }
 
 export default function DashboardHeader({
-  branchName = 'สาขาสำนักงานใหญ่',
   isRefreshing,
   onRefresh,
 }: DashboardHeaderProps) {
@@ -34,13 +32,8 @@ export default function DashboardHeader({
           </div>
         </div>
 
-        {/* Right controls: Branch Pill & Refresh Button */}
-        <div className="flex items-center gap-1.5 shrink-0">
-          <div className="flex items-center gap-1.5 rounded-full bg-[#F2F9F5] px-3 py-1.5 text-[11px] font-bold text-[#143723] border border-[#04A148]/18">
-            <IconPin className="w-3.5 h-3.5 text-[#04A148] shrink-0" />
-            <span className="truncate max-w-[100px] sm:max-w-[122px]">{branchName}</span>
-          </div>
-
+        {/* Right control: Refresh Button */}
+        <div className="flex items-center shrink-0">
           <button
             onClick={onRefresh}
             disabled={isRefreshing}

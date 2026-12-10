@@ -6,7 +6,7 @@ import { IconBell, IconCoins, IconHome, IconTicket } from '@/components/ui/Icons
 export type MainTabId = 'home' | 'coupons' | 'points' | 'notifications' | 'profile';
 
 interface BottomNavProps {
-  activeTab: MainTabId;
+  activeTab: MainTabId | null;
   onChangeTab: (tab: MainTabId) => void;
   profilePictureUrl?: string;
   memberName: string;

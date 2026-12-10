@@ -300,7 +300,6 @@ export default function LiffTestPage() {
     <main className="min-h-screen tj-page-bg text-[#112418] pb-[calc(4.75rem+env(safe-area-inset-bottom))] selection:bg-[#04A148]/20">
       {/* Pinned Top Navbar */}
       <DashboardHeader
-        branchName={member.homeBranchCode ? `สาขา ${member.homeBranchCode}` : 'สาขาสำนักงานใหญ่'}
         isRefreshing={isRefreshing}
         onRefresh={() => authenticate(true)}
       />
@@ -354,13 +353,7 @@ export default function LiffTestPage() {
 
         {/* SUB-PAGE: NEARBY BRANCHES (Switches cleanly inside dashboard shell like CouponsTab) */}
         {activeTab === 'home' && showBranches && (
-          <NearbyBranchesView
-            embedded
-            onBack={() => {
-              setShowBranches(false);
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }}
-          />
+          <NearbyBranchesView embedded />
         )}
 
         {/* TAB: COUPONS */}
@@ -425,7 +418,7 @@ export default function LiffTestPage() {
 
       {/* Fixed Bottom Main Navigation */}
       <BottomNav
-        activeTab={activeTab}
+        activeTab={showBranches ? null : activeTab}
         onChangeTab={(tab) => {
           setShowBranches(false);
           setActiveTab(tab);

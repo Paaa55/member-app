@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 'use client';
 
-import { formatStraightLineDistance } from '@/lib/geo';
+import { formatDistance, formatDrivingDuration } from '@/lib/geo';
 import { BranchWithDistance } from '@/types/branch';
 import {
   IconChevronRight,
@@ -52,7 +52,7 @@ export default function BranchList({
 
   if (branches.length === 0) {
     return (
-      <div className="rounded-[22px] border border-[#04A148]/14 bg-white px-5 py-9 text-center tj-surface-shadow">
+      <div className="rounded-[20px] border border-[#04A148]/14 bg-white px-5 py-9 text-center tj-surface-shadow">
         <div className="mx-auto mb-3 flex h-13 w-13 items-center justify-center rounded-2xl bg-[#E9F7EF] text-[#027A36]">
           <IconSearch className="h-6 w-6" />
         </div>
@@ -66,7 +66,7 @@ export default function BranchList({
           <button
             type="button"
             onClick={onClearSearch}
-            className="mt-4 inline-flex items-center justify-center rounded-xl bg-[#027A36] px-4 py-2 text-xs font-bold text-white hover:bg-[#025625] active:scale-95 transition"
+            className="mt-4 inline-flex items-center justify-center rounded-2xl bg-[#027A36] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#025625] active:scale-95 transition"
           >
             แสดงสาขาทั้งหมด
           </button>
@@ -79,7 +79,9 @@ export default function BranchList({
     <section aria-label="รายการสาขาใกล้ฉัน" className="space-y-2.5">
       {branches.map((branch) => {
         const isSelected = branch.id === selectedBranchId;
-        const formattedDistance = formatStraightLineDistance(branch.distanceMeters);
+        const formattedDistance = formatDistance(branch.distanceMeters);
+        const formattedDuration = formatDrivingDuration(branch.durationSeconds);
+        const isDriving = branch.distanceSource === 'driving';
 
         return (
           <button
@@ -135,15 +137,19 @@ export default function BranchList({
                     </h3>
                   </div>
 
-                  {/* Straight-line Distance Pill */}
+                  {/* Driving / Fallback Distance Pill */}
                   {formattedDistance && (
                     <div className="shrink-0 text-right">
                       <span className="inline-flex items-center gap-1 rounded-full bg-[#E9F7EF] border border-[#04A148]/22 px-2.5 py-1 text-[11px] font-extrabold text-[#027A36] tabular-nums">
                         <IconPin className="h-3 w-3 shrink-0" />
-                        <span>~{formattedDistance}</span>
+                        <span>{isDriving ? formattedDistance : `~${formattedDistance}`}</span>
                       </span>
-                      <span className="mt-0.5 block text-[9px] font-medium text-gray-400">
-                        ระยะเส้นตรง
+                      <span className="mt-0.5 block text-[9px] font-medium text-gray-500">
+                        {isDriving
+                          ? formattedDuration
+                            ? `ขับรถ ${formattedDuration}`
+                            : 'ระยะขับรถ'
+                          : 'ระยะเส้นตรง'}
                       </span>
                     </div>
                   )}

@@ -302,7 +302,7 @@ export default function BranchMap({
 
   if (!mapboxToken) {
     return (
-      <div className="relative flex h-[300px] w-full flex-col items-center justify-center rounded-[22px] border border-amber-200 bg-amber-50/90 px-5 text-center">
+      <div className="relative flex h-[300px] w-full flex-col items-center justify-center rounded-[20px] border border-amber-200 bg-amber-50/90 px-5 text-center">
         <div className="mb-2.5 flex h-11 w-11 items-center justify-center rounded-2xl bg-amber-100 text-amber-700">
           <IconAlertTriangle className="h-5 w-5" />
         </div>
@@ -322,7 +322,7 @@ export default function BranchMap({
 
   return (
     <div
-      className={`tj-mapbox-container relative w-full overflow-hidden rounded-[22px] border-2 border-[#04A148]/22 bg-[#E8F3EC] shadow-[0_10px_28px_-6px_rgba(2,86,37,0.18)] transition-[height] duration-300 ${
+      className={`tj-mapbox-container relative w-full overflow-hidden rounded-[20px] border-2 border-[#04A148]/22 bg-[#E8F3EC] shadow-[0_10px_28px_-6px_rgba(2,86,37,0.18)] transition-[height] duration-300 ${
         isExpanded
           ? 'h-[62dvh] min-h-[400px]'
           : 'h-[45dvh] min-h-[320px] max-h-[420px]'

@@ -17,6 +17,8 @@ interface BranchSearchFilterProps {
   totalCount: number;
   matchedCount: number;
   hasUserLocation: boolean;
+  hasDrivingDistances: boolean;
+  isCalculatingDriving: boolean;
   geoStatus: GeolocationStatus;
   geoErrorMessage: string | null;
   onRequestLocation: () => void;
@@ -31,6 +33,8 @@ export default function BranchSearchFilter({
   totalCount,
   matchedCount,
   hasUserLocation,
+  hasDrivingDistances,
+  isCalculatingDriving,
   geoStatus,
   geoErrorMessage,
   onRequestLocation,
@@ -46,7 +50,7 @@ export default function BranchSearchFilter({
 
   return (
     <section aria-label="ค้นหาและตัวกรองสาขา" className="space-y-2.5">
-      {/* Search Box */}
+      {/* Search Box (16px font size prevents iOS Safari / LINE WebView auto-zoom on focus) */}
       <div className="relative">
         <span className="pointer-events-none absolute inset-y-0 left-3.5 flex items-center text-[#027A36]">
           <IconSearch className="h-4.5 w-4.5" />
@@ -57,7 +61,7 @@ export default function BranchSearchFilter({
           onChange={(e) => onSearchChange(e.target.value)}
           placeholder="ค้นหาชื่อสาขา หรือที่อยู่..."
           aria-label="ค้นหาชื่อสาขา"
-          className="w-full rounded-2xl border border-[#04A148]/20 bg-white py-3 pl-10 pr-10 text-sm font-medium text-[#0C2918] placeholder:text-gray-400 tj-surface-shadow focus:border-[#04A148] transition"
+          className="w-full rounded-[20px] border border-[#04A148]/20 bg-white py-3 pl-10 pr-10 text-[16px] leading-snug font-medium text-[#0C2918] placeholder:text-sm placeholder:text-gray-400 tj-surface-shadow focus:border-[#04A148] transition"
         />
         {searchQuery && (
           <button
@@ -113,7 +117,7 @@ export default function BranchSearchFilter({
 
       {/* Geolocation Requesting Pill */}
       {geoStatus === 'requesting' && !hasUserLocation && (
-        <div className="flex items-center gap-2 rounded-2xl border border-[#04A148]/18 bg-[#E9F7EF]/85 px-3.5 py-2.5 text-xs font-semibold text-[#025625]">
+        <div className="flex items-center gap-2 rounded-[20px] border border-[#04A148]/18 bg-[#E9F7EF]/85 px-3.5 py-2.5 text-xs font-semibold text-[#025625]">
           <span className="h-2 w-2 shrink-0 rounded-full bg-[#04A148] animate-ping" />
           <span>กำลังขออนุญาตและตรวจจับตำแหน่งปัจจุบันของคุณ...</span>
         </div>
@@ -123,10 +127,10 @@ export default function BranchSearchFilter({
       {showGeoNotice && (
         <div
           role="status"
-          className="rounded-2xl border border-amber-200 bg-amber-50/95 p-3 text-xs text-amber-950"
+          className="rounded-[20px] border border-amber-200 bg-amber-50/95 p-3.5 text-xs text-amber-950"
         >
           <div className="flex items-start gap-2.5">
-            <div className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-amber-200/70 text-amber-800">
+            <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-amber-200/70 text-amber-800">
               <IconInfo className="h-3.5 w-3.5" />
             </div>
             <div className="min-w-0 flex-1">
@@ -144,7 +148,7 @@ export default function BranchSearchFilter({
                 <button
                   type="button"
                   onClick={onRequestLocation}
-                  className="mt-2 inline-flex items-center gap-1.5 rounded-xl bg-amber-600 px-3 py-1.5 text-[11px] font-bold text-white hover:bg-amber-700 active:scale-95 transition"
+                  className="mt-2.5 inline-flex items-center gap-1.5 rounded-2xl bg-amber-600 px-3.5 py-1.5 text-[11px] font-bold text-white hover:bg-amber-700 active:scale-95 transition"
                 >
                   <IconLocate className="h-3.5 w-3.5" />
                   <span>ลองระบุตำแหน่งอีกครั้ง</span>
@@ -155,12 +159,16 @@ export default function BranchSearchFilter({
         </div>
       )}
 
-      {/* Clear Straight-Line Distance Disclosure when location is active */}
+      {/* Distance Calculation Status / Source Note */}
       {hasUserLocation && (
         <p className="flex items-center gap-1.5 px-1 text-[11px] font-medium text-gray-500">
           <IconInfo className="h-3.5 w-3.5 shrink-0 text-[#04A148]" />
           <span>
-            ระยะทางที่แสดงเป็นระยะทางเส้นตรงโดยประมาณ (Haversine) ไม่ใช่ระยะทางขับรถจริง
+            {isCalculatingDriving
+              ? 'กำลังคำนวณระยะทางตามเส้นทางจริง...'
+              : hasDrivingDistances
+                ? 'ระยะทางและเวลาคำนวณตามเส้นทางขับรถจริง (Mapbox)'
+                : 'ระยะทางที่แสดงเป็นระยะทางเส้นตรงโดยประมาณ (ไม่สามารถคำนวณเส้นทางถนนได้ชั่วคราว)'}
           </span>
         </p>
       )}
