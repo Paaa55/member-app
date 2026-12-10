@@ -40,10 +40,17 @@ export default function DashboardHeader({
             className={`relative shrink-0 ${isAbsorbing ? 'tj-icon-absorb' : ''}`}
           >
             {isAbsorbing && (
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute -inset-1 rounded-2xl border-2 border-[#04A148]/60 tj-icon-splash-ring"
-              />
+              <>
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -inset-1 rounded-2xl border-2 border-[#04A148]/65 tj-icon-splash-ring"
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -inset-1 rounded-2xl border border-[#04A148]/40 tj-icon-splash-ring"
+                  style={{ animationDelay: '110ms' }}
+                />
+              </>
             )}
             <TuenjaiLogo
               variant="icon"

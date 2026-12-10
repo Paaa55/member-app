@@ -275,11 +275,11 @@ input[type="date"] {
 }
 
 .tj-icon-absorb {
-  animation: tj-icon-absorb-pop 620ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: tj-icon-absorb-pop 480ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .tj-icon-splash-ring {
-  animation: tj-icon-splash-ring 660ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: tj-icon-splash-ring 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
