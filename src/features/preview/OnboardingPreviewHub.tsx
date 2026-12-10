@@ -82,8 +82,8 @@ export default function OnboardingPreviewHub({
       aria-label="พรีวิวหน้าสมัครสมาชิก"
       className="fixed inset-0 z-50 bg-[#F2F7F4] overflow-y-auto overscroll-contain"
     >
-      {/* Active Onboarding Screen (100% Real UI Components) */}
-      <div className={isDockCollapsed ? 'pb-16' : 'pb-32'}>
+      {/* Active Onboarding Screen (100% Real UI Components, no extra bottom padding forcing scroll) */}
+      <div className="w-full min-h-dvh">
         {activeScreen === 'welcome' && <WelcomePage />}
 
         {activeScreen === 'login' && (

@@ -233,3 +233,15 @@ body {
     animation: none;
   }
 }
+
+
+/* Prevent iOS Safari / LINE WebView native <input type="date"> from overflowing container width */
+input[type="date"] {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  -webkit-appearance: none;
+  appearance: none;
+}

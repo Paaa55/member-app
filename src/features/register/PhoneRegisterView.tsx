@@ -261,10 +261,10 @@ export default function PhoneRegisterView({ previewStep }: PhoneRegisterViewProp
   }
 
   return (
-    <main className="min-h-dvh tj-page-bg px-4 py-5">
-      <div className="max-w-md mx-auto">
+    <main className="w-full min-h-dvh tj-page-bg px-4 py-3.5 flex flex-col">
+      <div className="w-full max-w-md mx-auto flex-1 flex flex-col">
         {/* Navigation Bar */}
-        <div className="flex items-center justify-between mb-4">
+        <div className="flex items-center justify-between mb-3">
           <Link
             href="/welcome"
             className="inline-flex items-center gap-1.5 text-xs font-bold text-[#027A36] hover:text-[#025625] py-1.5 px-2.5 -ml-2 rounded-xl hover:bg-[#E9F7EF] transition"
@@ -279,7 +279,7 @@ export default function PhoneRegisterView({ previewStep }: PhoneRegisterViewProp
         </div>
 
         {/* Progress Bar */}
-        <div className="flex items-center gap-2 mb-6">
+        <div className="flex items-center gap-2 mb-4">
           {['phone', 'otp', 'profile'].map((item, index) => {
             const steps: PhoneRegisterStep[] = ['phone', 'otp', 'profile'];
             const currentIndex = steps.indexOf(step === 'completed' ? 'profile' : step);
@@ -331,7 +331,7 @@ export default function PhoneRegisterView({ previewStep }: PhoneRegisterViewProp
                   เบอร์โทรศัพท์มือถือ <span className="text-[#E61E2A]">*</span>
                 </label>
                 <input
-                  autoFocus
+                  autoFocus={!isPreview}
                   type="tel"
                   inputMode="numeric"
                   required
@@ -401,7 +401,7 @@ export default function PhoneRegisterView({ previewStep }: PhoneRegisterViewProp
                   รหัสยืนยัน OTP 6 หลัก
                 </label>
                 <input
-                  autoFocus
+                  autoFocus={!isPreview}
                   required
                   type="text"
                   inputMode="numeric"
@@ -470,12 +470,12 @@ export default function PhoneRegisterView({ previewStep }: PhoneRegisterViewProp
 
         {/* STEP 3: Profile */}
         {step === 'profile' && (
-          <div className="space-y-5">
+          <div className="space-y-3.5">
             <header>
-              <h1 className="text-2xl font-extrabold text-[#0C2918] tracking-tight">
+              <h1 className="text-xl font-extrabold text-[#0C2918] tracking-tight">
                 ข้อมูลส่วนบุคคล
               </h1>
-              <p className="text-xs text-[#027A36] mt-1 flex items-center gap-1 font-bold">
+              <p className="text-xs text-[#027A36] mt-0.5 flex items-center gap-1 font-bold">
                 <IconCheck className="w-3.5 h-3.5" />
                 ยืนยันเบอร์ {formatDisplayPhone(phone)} สำเร็จแล้ว
               </p>
@@ -483,26 +483,26 @@ export default function PhoneRegisterView({ previewStep }: PhoneRegisterViewProp
 
             <form
               onSubmit={handleProfileSubmit}
-              className="bg-white rounded-[26px] p-5 border border-[#04A148]/12 tj-surface-shadow space-y-4"
+              className="w-full overflow-hidden bg-white rounded-[22px] p-4 border border-[#04A148]/12 tj-surface-shadow space-y-3.5"
             >
-              <div>
-                <label className="text-xs font-bold text-[#183524] mb-1.5 flex items-center gap-1.5">
+              <div className="min-w-0">
+                <label className="text-xs font-bold text-[#183524] mb-1 flex items-center gap-1.5">
                   <IconUser className="w-3.5 h-3.5 text-[#04A148]" />
                   ชื่อ - นามสกุล <span className="text-[#E61E2A]">*</span>
                 </label>
                 <input
                   required
-                  autoFocus
+                  autoFocus={!isPreview}
                   type="text"
                   value={name}
                   onChange={(event) => setName(event.target.value)}
                   placeholder="ระบุชื่อและนามสกุลจริง"
-                  className="w-full text-sm border border-gray-200 rounded-xl px-3.5 py-3 outline-none focus:border-[#04A148] focus:ring-2 focus:ring-[#04A148]/20 transition bg-[#F9FBFA]"
+                  className="w-full min-w-0 max-w-full box-border text-base border border-gray-200 rounded-xl px-3.5 py-2.5 outline-none focus:border-[#04A148] focus:ring-2 focus:ring-[#04A148]/20 transition bg-[#F9FBFA]"
                 />
               </div>
 
-              <div>
-                <label className="text-xs font-bold text-[#183524] mb-1.5 flex items-center gap-1.5">
+              <div className="min-w-0 overflow-hidden">
+                <label className="text-xs font-bold text-[#183524] mb-1 flex items-center gap-1.5">
                   <IconCalendar className="w-3.5 h-3.5 text-[#04A148]" />
                   วันเกิด <span className="text-gray-400 font-normal">(ไม่บังคับ)</span>
                 </label>
@@ -510,7 +510,7 @@ export default function PhoneRegisterView({ previewStep }: PhoneRegisterViewProp
                   type="date"
                   value={birthDate}
                   onChange={(event) => setBirthDate(event.target.value)}
-                  className="w-full text-sm border border-gray-200 rounded-xl px-3.5 py-3 outline-none focus:border-[#04A148] focus:ring-2 focus:ring-[#04A148]/20 transition bg-[#F9FBFA]"
+                  className="block w-full min-w-0 max-w-full box-border appearance-none text-base border border-gray-200 rounded-xl px-3.5 py-2.5 outline-none focus:border-[#04A148] focus:ring-2 focus:ring-[#04A148]/20 transition bg-[#F9FBFA]"
                 />
               </div>
 
@@ -522,7 +522,7 @@ export default function PhoneRegisterView({ previewStep }: PhoneRegisterViewProp
                 <select
                   value={branchCode}
                   onChange={(event) => setBranchCode(event.target.value)}
-                  className="w-full text-sm border border-gray-200 rounded-xl px-3.5 py-3 outline-none focus:border-[#04A148] focus:ring-2 focus:ring-[#04A148]/20 transition bg-[#F9FBFA] text-[#183524]"
+                  className="w-full min-w-0 max-w-full box-border text-base border border-gray-200 rounded-xl px-3.5 py-2.5 outline-none focus:border-[#04A148] focus:ring-2 focus:ring-[#04A148]/20 transition bg-[#F9FBFA] text-[#183524]"
                 >
                   <option value="">เลือกสาขาใกล้บ้าน</option>
                   <option value="HQ">สำนักงานใหญ่ (HQ)</option>
@@ -613,7 +613,7 @@ export default function PhoneRegisterView({ previewStep }: PhoneRegisterViewProp
           </div>
         )}
 
-        <footer className="mt-8 text-center">
+        <footer className="mt-4 pt-2 text-center">
           <p className="text-[11px] text-[#027A36]/75 font-semibold">
             เตือนใจ Member · ครบดี ถูกดี คู่ชุมชน
           </p>

@@ -9,6 +9,10 @@ import {
   DrivingDistanceMetric,
   fetchDrivingDistances,
 } from '@/services/mapboxMatrixApi';
+import {
+  fetchDrivingRoute,
+  RouteLineString,
+} from '@/services/mapboxDirectionsApi';
 import { Branch, BranchSortMode, BranchWithDistance } from '@/types/branch';
 
 import BranchMap from './BranchMap';
@@ -51,6 +55,7 @@ export default function NearbyBranchesView({
   const [isDetailOpen, setIsDetailOpen] = useState(false);
   const [focusNonce, setFocusNonce] = useState(0);
   const [isMapExpanded, setIsMapExpanded] = useState(false);
+  const [routeGeometry, setRouteGeometry] = useState<RouteLineString | null>(null);
 
   const loadBranches = useCallback(async (signal?: AbortSignal, showLoading = true) => {
     if (showLoading) {
@@ -213,6 +218,30 @@ export default function NearbyBranchesView({
     return branchesWithDistance.find((b) => b.id === selectedBranchId) ?? null;
   }, [branchesWithDistance, selectedBranchId]);
 
+  // Fetch driving route polyline from user's location to the selected branch
+  useEffect(() => {
+    if (!location || !selectedBranch) {
+      queueMicrotask(() => setRouteGeometry(null));
+      return;
+    }
+
+    const controller = new AbortController();
+    fetchDrivingRoute(location, selectedBranch, controller.signal)
+      .then((route) => {
+        if (!controller.signal.aborted) {
+          setRouteGeometry(route?.geometry ?? null);
+        }
+      })
+      .catch((err) => {
+        if (err instanceof DOMException && err.name === 'AbortError') return;
+        if (!controller.signal.aborted) {
+          setRouteGeometry(null);
+        }
+      });
+
+    return () => controller.abort();
+  }, [location, selectedBranch, focusNonce]);
+
   const handleFocusBranchFromList = useCallback((branch: BranchWithDistance) => {
     setSelectedBranchId(branch.id);
     setFocusNonce((n) => n + 1);
@@ -248,6 +277,7 @@ export default function NearbyBranchesView({
         geoStatus={geoStatus}
         selectedBranchId={selectedBranchId}
         focusNonce={focusNonce}
+        routeGeometry={routeGeometry}
         onSelectBranch={handleSelectBranchFromMap}
         onRequestLocation={requestLocation}
         isExpanded={isMapExpanded}

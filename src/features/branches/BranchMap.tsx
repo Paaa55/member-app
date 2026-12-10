@@ -5,8 +5,13 @@ import mapboxgl from 'mapbox-gl';
 import 'mapbox-gl/dist/mapbox-gl.css';
 
 import { DEFAULT_MAP_CENTER } from '@/data/demoBranches';
+import { RouteLineString } from '@/services/mapboxDirectionsApi';
 import { BranchWithDistance, GeolocationStatus, UserLocation } from '@/types/branch';
 import { IconAlertTriangle, IconLocate, IconMap } from '@/components/ui/Icons';
+
+const ROUTE_SOURCE_ID = 'tj-driving-route-source';
+const ROUTE_CASING_LAYER_ID = 'tj-driving-route-casing';
+const ROUTE_LINE_LAYER_ID = 'tj-driving-route-line';
 
 interface BranchMapProps {
   branches: BranchWithDistance[];
@@ -14,6 +19,7 @@ interface BranchMapProps {
   geoStatus: GeolocationStatus;
   selectedBranchId: string | null;
   focusNonce: number;
+  routeGeometry: RouteLineString | null;
   onSelectBranch: (branch: BranchWithDistance) => void;
   onRequestLocation: () => void;
   isExpanded: boolean;
@@ -94,6 +100,7 @@ export default function BranchMap({
   geoStatus,
   selectedBranchId,
   focusNonce,
+  routeGeometry,
   onSelectBranch,
   onRequestLocation,
   isExpanded,
@@ -178,6 +185,46 @@ export default function BranchMap({
       );
 
       mapInstance.on('load', () => {
+        if (mapInstance && !mapInstance.getSource(ROUTE_SOURCE_ID)) {
+          mapInstance.addSource(ROUTE_SOURCE_ID, {
+            type: 'geojson',
+            data: {
+              type: 'FeatureCollection',
+              features: [],
+            },
+          });
+
+          mapInstance.addLayer({
+            id: ROUTE_CASING_LAYER_ID,
+            type: 'line',
+            source: ROUTE_SOURCE_ID,
+            layout: {
+              'line-join': 'round',
+              'line-cap': 'round',
+            },
+            paint: {
+              'line-color': '#FFFFFF',
+              'line-width': 8,
+              'line-opacity': 0.92,
+            },
+          });
+
+          mapInstance.addLayer({
+            id: ROUTE_LINE_LAYER_ID,
+            type: 'line',
+            source: ROUTE_SOURCE_ID,
+            layout: {
+              'line-join': 'round',
+              'line-cap': 'round',
+            },
+            paint: {
+              'line-color': '#04A148',
+              'line-width': 4.5,
+              'line-opacity': 0.95,
+            },
+          });
+        }
+
         setMapReady(true);
         setMapError(null);
       });
@@ -270,9 +317,45 @@ export default function BranchMap({
     }
   }, [userLocation, mapReady]);
 
+  // Draw or clear the driving route polyline on the map when a branch is selected
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !mapReady) return;
+
+    const source = map.getSource(ROUTE_SOURCE_ID) as mapboxgl.GeoJSONSource | undefined;
+    if (!source) return;
+
+    if (!routeGeometry || routeGeometry.coordinates.length < 2) {
+      source.setData({
+        type: 'FeatureCollection',
+        features: [],
+      });
+      return;
+    }
+
+    source.setData({
+      type: 'Feature',
+      properties: {},
+      geometry: routeGeometry,
+    });
+
+    const bounds = new mapboxgl.LngLatBounds();
+    for (const coord of routeGeometry.coordinates) {
+      bounds.extend(coord);
+    }
+
+    map.fitBounds(bounds, {
+      padding: { top: 72, bottom: 72, left: 44, right: 44 },
+      maxZoom: 15.5,
+      duration: 750,
+    });
+  }, [routeGeometry, mapReady]);
+
+  // Focus map when user selects a branch (when no route polyline is available to fit)
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !selectedBranchId) return;
+    if (routeGeometry && routeGeometry.coordinates.length >= 2) return;
 
     const target = branches.find((b) => b.id === selectedBranchId);
     if (!target) return;
@@ -283,7 +366,7 @@ export default function BranchMap({
       duration: 650,
       essential: true,
     });
-  }, [selectedBranchId, focusNonce, branches]);
+  }, [selectedBranchId, focusNonce, branches, routeGeometry]);
 
   const handleRecenterToUser = () => {
     const map = mapRef.current;

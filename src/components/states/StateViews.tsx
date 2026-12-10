@@ -91,9 +91,9 @@ export function CheckingView() {
 
 export function LoginPromptView({ onLogin }: { onLogin: () => void }) {
   return (
-    <main className="min-h-dvh tj-page-bg flex items-center justify-center px-4 py-6">
+    <main className="w-full min-h-dvh tj-page-bg flex items-center justify-center px-4 py-4">
       <div className="w-full max-w-md">
-        <section className="overflow-hidden bg-white rounded-[24px] tj-surface-shadow border border-[#04A148]/14 text-center">
+        <section className="w-full overflow-hidden bg-white rounded-[24px] tj-surface-shadow border border-[#04A148]/14 text-center">
           {/* Lush Emerald Hero matching Home Card */}
           <div className="relative px-6 pt-8 pb-7 text-white overflow-hidden">
             <TuenjaiCardBackground />
@@ -187,11 +187,11 @@ export function RegistrationRequiredView({
   pictureUrl?: string;
 }) {
   return (
-    <main className="min-h-dvh tj-page-bg flex items-center justify-center px-4 py-6">
+    <main className="w-full min-h-dvh tj-page-bg flex items-center justify-center px-4 py-4">
       <div className="w-full max-w-md">
-        <section className="overflow-hidden bg-white rounded-[24px] tj-surface-shadow border border-[#04A148]/14 text-center">
+        <section className="w-full overflow-hidden bg-white rounded-[24px] tj-surface-shadow border border-[#04A148]/14 text-center">
           {/* Brand Emerald Header */}
-          <div className="relative px-6 pt-6 pb-8 text-white overflow-hidden">
+          <div className="relative px-6 pt-6 pb-9 text-white overflow-hidden">
             <TuenjaiCardBackground />
             <div className="relative flex items-center justify-center gap-2.5">
               <TuenjaiLogo
@@ -212,7 +212,7 @@ export function RegistrationRequiredView({
 
           <div className="px-6 pb-6">
             {/* Overlapping LINE Profile Avatar */}
-            <div className="-mt-6 mb-3 flex justify-center">
+            <div className="relative z-10 -mt-9 mb-3 flex justify-center">
               {pictureUrl ? (
                 <img
                   src={pictureUrl}

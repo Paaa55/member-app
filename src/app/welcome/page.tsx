@@ -5,13 +5,7 @@ import Link from 'next/link';
 import { useLiff } from '@/providers/LiffProvider';
 import TuenjaiLogo from '@/components/ui/TuenjaiLogo';
 import TuenjaiCardBackground from '@/components/ui/TuenjaiCardBackground';
-import {
-  IconCheck,
-  IconCoins,
-  IconPhone,
-  IconStore,
-  IconTicket,
-} from '@/components/ui/Icons';
+import { IconCheck, IconPhone } from '@/components/ui/Icons';
 
 export default function WelcomePage() {
   const router = useRouter();
@@ -36,12 +30,12 @@ export default function WelcomePage() {
   }
 
   return (
-    <main className="min-h-dvh tj-page-bg flex items-center justify-center px-4 py-6">
+    <main className="w-full min-h-dvh tj-page-bg flex items-center justify-center px-4 py-4">
       <div className="w-full max-w-md">
         {/* Main Welcome Card */}
-        <section className="overflow-hidden rounded-[24px] bg-white tj-surface-shadow border border-[#04A148]/14">
+        <section className="w-full overflow-hidden rounded-[24px] bg-white tj-surface-shadow border border-[#04A148]/14">
           {/* Lush Emerald Hero matching Home Membership Card */}
-          <div className="relative px-6 pt-8 pb-7 text-center text-white overflow-hidden">
+          <div className="relative px-6 pt-7 pb-6 text-center text-white overflow-hidden">
             <TuenjaiCardBackground />
 
             <div className="relative flex flex-col items-center">
@@ -49,50 +43,29 @@ export default function WelcomePage() {
               <TuenjaiLogo
                 variant="icon"
                 priority
-                className="h-20 w-20 rounded-[22px] ring-4 ring-white/95 shadow-[0_12px_28px_rgba(2,56,24,0.32)]"
+                className="h-18 w-18 rounded-[20px] ring-4 ring-white/95 shadow-[0_12px_28px_rgba(2,56,24,0.32)]"
               />
 
-              <h1 className="mt-4 text-xl sm:text-2xl font-extrabold text-white tracking-tight">
+              <h1 className="mt-3.5 text-xl font-extrabold text-white tracking-tight">
                 เตือนใจ Member
               </h1>
               <p className="mt-1 text-xs font-semibold text-emerald-100/95 tracking-wide">
                 ครบดี ถูกดี คู่ชุมชน · Tuenjai Panit Group
               </p>
 
-              {/* 3 Highlight Perks */}
-              <div className="mt-5 grid grid-cols-3 gap-2 w-full">
-                <div className="rounded-2xl bg-[#013A18]/32 border border-white/15 px-2 py-2.5 backdrop-blur-sm">
-                  <div className="mx-auto flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-[#FFB020] to-[#EA580C] text-white shadow-xs">
-                    <IconCoins className="w-4 h-4" />
-                  </div>
-                  <p className="mt-1.5 text-[11px] font-bold text-white leading-tight">
-                    สะสมแต้ม
-                  </p>
-                </div>
-
-                <div className="rounded-2xl bg-[#013A18]/32 border border-white/15 px-2 py-2.5 backdrop-blur-sm">
-                  <div className="mx-auto flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-[#FF3B47] to-[#D91620] text-white shadow-xs">
-                    <IconTicket className="w-4 h-4" />
-                  </div>
-                  <p className="mt-1.5 text-[11px] font-bold text-white leading-tight">
-                    คูปองส่วนลด
-                  </p>
-                </div>
-
-                <div className="rounded-2xl bg-[#013A18]/32 border border-white/15 px-2 py-2.5 backdrop-blur-sm">
-                  <div className="mx-auto flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-[#22A7F0] to-[#0284C7] text-white shadow-xs">
-                    <IconStore className="w-4 h-4" />
-                  </div>
-                  <p className="mt-1.5 text-[11px] font-bold text-white leading-tight">
-                    ใช้ได้ทุกสาขา
-                  </p>
-                </div>
-              </div>
+              {/* Inline Highlights Text Row (Replaces 3 cards for a clean, calm hero) */}
+              <p className="mt-3.5 inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs font-bold text-[#FFF7C2]">
+                <span>สะสมแต้ม</span>
+                <span aria-hidden="true" className="text-white/50">·</span>
+                <span>คูปองส่วนลด</span>
+                <span aria-hidden="true" className="text-white/50">·</span>
+                <span>ใช้ได้ทุกสาขา</span>
+              </p>
             </div>
           </div>
 
           {/* Actions Area */}
-          <div className="p-6">
+          <div className="p-5 sm:p-6">
             <h2 className="text-base sm:text-lg font-extrabold text-[#0C2918] text-center">
               ยินดีต้อนรับสมาชิกเตือนใจ
             </h2>
@@ -120,7 +93,7 @@ export default function WelcomePage() {
             </button>
 
             {/* Divider */}
-            <div className="flex items-center gap-3 my-4">
+            <div className="flex items-center gap-3 my-3.5">
               <div className="h-px bg-gray-200 flex-1" />
               <span className="text-xs font-medium text-gray-400">หรือ</span>
               <div className="h-px bg-gray-200 flex-1" />
@@ -129,20 +102,20 @@ export default function WelcomePage() {
             {/* Secondary CTA: Phone Register */}
             <Link
               href="/register/phone"
-              className="flex items-center justify-center gap-2 w-full text-center rounded-2xl border-2 border-[#027A36] text-[#027A36] hover:bg-[#E9F7EF] active:scale-[0.98] font-bold py-3.5 text-sm transition"
+              className="flex items-center justify-center gap-2 w-full text-center rounded-2xl border-2 border-[#027A36] text-[#027A36] hover:bg-[#E9F7EF] active:scale-[0.98] font-bold py-3 text-sm transition"
             >
               <IconPhone className="w-4 h-4" />
               <span>สมัครสมาชิกด้วยเบอร์โทรศัพท์</span>
             </Link>
 
             {error && (
-              <p className="mt-4 text-xs font-semibold text-[#C81622] bg-[#FFF1F2] border border-[#E61E2A]/20 rounded-xl px-3.5 py-2.5 text-center">
+              <p className="mt-3.5 text-xs font-semibold text-[#C81622] bg-[#FFF1F2] border border-[#E61E2A]/20 rounded-xl px-3.5 py-2.5 text-center">
                 {error}
               </p>
             )}
 
             {user && (
-              <div className="mt-4 p-3 bg-[#E9F7EF] border border-[#04A148]/20 rounded-2xl flex items-center justify-center gap-2 text-center">
+              <div className="mt-3.5 p-2.5 bg-[#E9F7EF] border border-[#04A148]/20 rounded-2xl flex items-center justify-center gap-2 text-center">
                 <IconCheck className="w-4 h-4 text-[#027A36] shrink-0" />
                 <p className="text-xs font-bold text-[#0C2918] truncate">
                   เข้าสู่ระบบ LINE แล้ว: {user.displayName}
@@ -152,7 +125,7 @@ export default function WelcomePage() {
           </div>
         </section>
 
-        <p className="text-center text-[11px] font-semibold text-[#027A36]/75 mt-4">
+        <p className="text-center text-[11px] font-semibold text-[#027A36]/75 mt-3">
           เตือนใจ Member · ครบดี ถูกดี คู่ชุมชน
         </p>
       </div>
