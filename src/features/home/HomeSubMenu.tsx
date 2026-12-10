@@ -183,39 +183,134 @@ export default function HomeSubMenu({
                 </div>
               )}
 
-              {/* Purchase History */}
-              {activeModal === 'history' && (
-                <div className="space-y-2.5">
-                  {PURCHASE_HISTORY_ITEMS.map((item) => (
-                    <button
-                      key={item.id}
-                      type="button"
-                      onClick={() => setSelectedReceipt(item)}
-                      className="w-full text-left rounded-2xl border border-[#04A148]/15 bg-[#F8FAF9] hover:bg-[#EFF8F2] hover:border-[#04A148]/35 active:scale-[0.99] p-3.5 transition"
-                    >
-                      <div className="flex justify-between items-start gap-2">
-                        <div>
-                          <span className="text-xs font-extrabold text-[#0C2918]">{item.branch}</span>
-                          <p className="text-[11px] text-gray-500 mt-0.5">{item.date}</p>
+              {/* Purchase History (Upgraded Summary Hero + Rich Digital Receipt Cards) */}
+              {activeModal === 'history' && (() => {
+                const totalSpend = PURCHASE_HISTORY_ITEMS.reduce((sum, i) => sum + i.netTotal, 0);
+                const totalPoints = PURCHASE_HISTORY_ITEMS.reduce(
+                  (sum, i) => sum + i.pointsEarnedNum,
+                  0,
+                );
+                const totalSavings = PURCHASE_HISTORY_ITEMS.reduce((sum, i) => sum + i.discount, 0);
+
+                return (
+                  <div className="space-y-3.5">
+                    {/* Emerald Spending Summary Card */}
+                    <div className="relative overflow-hidden rounded-[20px] tj-card-shadow p-4 text-white border border-white/20">
+                      <TuenjaiCardBackground />
+                      <div className="relative">
+                        <div className="flex items-start justify-between gap-2">
+                          <div>
+                            <p className="text-[11px] font-semibold text-white/90">
+                              ยอดช้อปสะสมล่าสุด
+                            </p>
+                            <p className="mt-0.5 text-2xl font-black text-[#FFF08A] tabular-nums">
+                              {totalSpend.toLocaleString('th-TH', {
+                                minimumFractionDigits: 2,
+                                maximumFractionDigits: 2,
+                              })}{' '}
+                              <span className="text-xs font-bold text-white/90">บาท</span>
+                            </p>
+                          </div>
+                          <span className="rounded-xl bg-[#013B19]/45 border border-white/20 px-2.5 py-1 text-[11px] font-bold text-white">
+                            {PURCHASE_HISTORY_ITEMS.length} ใบเสร็จ
+                          </span>
                         </div>
-                        <div className="text-right">
-                          <span className="text-sm font-extrabold text-[#0C2918]">{item.amount}</span>
-                          <p className="text-[11px] font-bold text-[#027A36]">{item.pointsEarned}</p>
+
+                        <div className="mt-3 grid grid-cols-2 gap-2">
+                          <div className="rounded-xl bg-[#013B19]/35 border border-white/15 px-3 py-2 backdrop-blur-xs">
+                            <p className="text-[10px] font-medium text-emerald-100/90">
+                              คะแนนที่ได้รับรวม
+                            </p>
+                            <p className="mt-0.5 text-sm font-extrabold text-[#FFF08A] tabular-nums">
+                              +{totalPoints.toLocaleString()} แต้ม
+                            </p>
+                          </div>
+                          <div className="rounded-xl bg-[#013B19]/35 border border-white/15 px-3 py-2 backdrop-blur-xs">
+                            <p className="text-[10px] font-medium text-emerald-100/90">
+                              ประหยัดจากส่วนลด
+                            </p>
+                            <p className="mt-0.5 text-sm font-extrabold text-white tabular-nums">
+                              {totalSavings.toLocaleString()} บาท
+                            </p>
+                          </div>
                         </div>
                       </div>
-                      <div className="mt-2 pt-2 border-t border-gray-200/70 flex items-center justify-between text-[11px]">
-                        <span className="text-gray-500">
-                          ใบเสร็จ: {item.id} · {item.itemsCount}
-                        </span>
-                        <span className="inline-flex items-center gap-0.5 font-bold text-[#027A36]">
-                          <span>ดูบิล</span>
-                          <IconChevronRight className="w-3.5 h-3.5" />
-                        </span>
-                      </div>
-                    </button>
-                  ))}
-                </div>
-              )}
+                    </div>
+
+                    {/* Section Label */}
+                    <div className="flex items-center justify-between px-0.5">
+                      <span className="text-xs font-extrabold text-[#0C2918]">
+                        รายการบิลล่าสุด
+                      </span>
+                      <span className="text-[11px] text-gray-500">แตะเพื่อเปิดใบเสร็จ</span>
+                    </div>
+
+                    {/* Digital Bill Cards */}
+                    <div className="space-y-2.5">
+                      {PURCHASE_HISTORY_ITEMS.map((item) => (
+                        <button
+                          key={item.id}
+                          type="button"
+                          onClick={() => setSelectedReceipt(item)}
+                          className="group w-full text-left rounded-[20px] border border-[#04A148]/16 bg-white hover:border-[#04A148]/40 hover:bg-[#FAFDFA] active:scale-[0.99] p-3.5 tj-surface-shadow transition"
+                        >
+                          <div className="flex items-start gap-3">
+                            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E9F7EF] text-[#027A36] border border-[#04A148]/12">
+                              <IconReceipt className="w-5 h-5" />
+                            </div>
+
+                            <div className="min-w-0 flex-1">
+                              <div className="flex items-start justify-between gap-2">
+                                <div className="min-w-0">
+                                  <span className="block text-xs font-extrabold text-[#0C2918] truncate">
+                                    {item.branch}
+                                  </span>
+                                  <p className="text-[11px] text-gray-500 mt-0.5">{item.date}</p>
+                                </div>
+
+                                <div className="text-right shrink-0">
+                                  <span className="text-sm font-black text-[#0C2918] tabular-nums">
+                                    {item.amount}
+                                  </span>
+                                  <span className="mt-0.5 block text-[11px] font-extrabold text-[#027A36]">
+                                    {item.pointsEarned}
+                                  </span>
+                                </div>
+                              </div>
+
+                              {/* Item preview + payment chip */}
+                              <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                                <span className="rounded-lg bg-[#F2F7F4] px-2 py-0.5 text-[10px] font-bold text-[#1D3B29]">
+                                  {item.paymentMethod}
+                                </span>
+                                <span className="rounded-lg bg-[#F2F7F4] px-2 py-0.5 text-[10px] font-semibold text-gray-600">
+                                  {item.itemsCount}
+                                </span>
+                                {item.discount > 0 && (
+                                  <span className="rounded-lg bg-[#FFF1F2] px-2 py-0.5 text-[10px] font-bold text-[#C81622]">
+                                    ลด {item.discount}฿
+                                  </span>
+                                )}
+                              </div>
+                            </div>
+                          </div>
+
+                          {/* Perforated Receipt Footer Row */}
+                          <div className="mt-3 pt-2.5 border-t border-dashed border-[#04A148]/20 flex items-center justify-between text-[11px]">
+                            <span className="font-mono text-[10px] font-semibold text-gray-500">
+                              #{item.id}
+                            </span>
+                            <span className="inline-flex items-center gap-1 rounded-xl bg-[#E9F7EF] px-2.5 py-1 text-[11px] font-extrabold text-[#027A36] group-hover:bg-[#027A36] group-hover:text-white transition">
+                              <span>ดูใบเสร็จ</span>
+                              <IconChevronRight className="w-3.5 h-3.5" />
+                            </span>
+                          </div>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                );
+              })()}
 
               {/* Redeem Points (with promo-1 card bg & reward illustrations) */}
               {activeModal === 'redeem' && (

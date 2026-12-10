@@ -222,7 +222,7 @@ body {
 }
 
 .tj-mapbox-container .mapboxgl-ctrl-group {
-  border-radius: 16px;
+  border-radius: 12px;
   overflow: hidden;
   box-shadow: 0 4px 14px rgba(12, 41, 24, 0.14);
   border: 1px solid rgba(4, 161, 72, 0.14);

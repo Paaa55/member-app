@@ -3,7 +3,7 @@
 import { useEffect } from 'react';
 import { PurchaseHistoryItem } from '@/data/memberCatalog';
 import TuenjaiLogo from '@/components/ui/TuenjaiLogo';
-import { IconArrowLeft, IconClose, IconCoins, IconPhone } from '@/components/ui/Icons';
+import { IconCoins, IconPhone } from '@/components/ui/Icons';
 
 interface ReceiptDetailModalProps {
   receipt: PurchaseHistoryItem | null;
@@ -96,43 +96,8 @@ export default function ReceiptDetailModal({
       aria-label={`ใบเสร็จรับเงินเลขที่ ${receipt.id}`}
       className="fixed inset-0 z-50 h-dvh w-screen bg-[#E8F1EC] flex flex-col overscroll-none"
     >
-      {/* Fixed Top Navigation Bar */}
-      <header className="shrink-0 bg-white/95 backdrop-blur-md border-b border-[#04A148]/12 pt-[env(safe-area-inset-top)] shadow-[0_2px_10px_rgba(12,41,24,0.04)]">
-        <div className="max-w-md mx-auto px-4 py-3 flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2 min-w-0">
-            {onBack && (
-              <button
-                type="button"
-                onClick={onBack}
-                aria-label="กลับรายการประวัติการซื้อ"
-                className="shrink-0 rounded-full bg-[#EDF5F0] p-2 text-[#027A36] hover:bg-[#DCEEE3] active:scale-95 transition"
-              >
-                <IconArrowLeft className="w-4 h-4" />
-              </button>
-            )}
-            <div className="min-w-0">
-              <h2 className="text-sm font-extrabold text-[#0C2918] leading-tight truncate">
-                ใบเสร็จรับเงินอิเล็กทรอนิกส์
-              </h2>
-              <p className="text-[11px] font-mono font-semibold text-[#027A36] truncate">
-                {receipt.id}
-              </p>
-            </div>
-          </div>
-
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="ปิดรายละเอียดใบเสร็จ"
-            className="shrink-0 rounded-full bg-gray-100 p-2 text-gray-600 hover:bg-gray-200 hover:text-gray-900 active:scale-95 transition"
-          >
-            <IconClose className="w-5 h-5" />
-          </button>
-        </div>
-      </header>
-
       {/* Scrollable Fullscreen Paper Receipt Canvas */}
-      <div className="flex-1 overflow-y-auto overscroll-contain">
+      <div className="flex-1 overflow-y-auto overscroll-contain pt-[env(safe-area-inset-top)]">
         <div className="max-w-md mx-auto px-4 py-5">
           <article className="drop-shadow-[0_12px_28px_rgba(12,41,24,0.12)]">
             {/* Top Sawtooth Paper Edge */}

@@ -356,12 +356,12 @@ export default function BranchMap({
 
       {/* Top-Left Compact Map Legend */}
       <div className="pointer-events-none absolute top-3 left-3 z-10 flex flex-wrap items-center gap-1.5">
-        <div className="flex items-center gap-1.5 rounded-full bg-white/95 px-2.5 py-1 text-[10px] font-extrabold text-[#0C2918] shadow-sm border border-[#04A148]/18">
+        <div className="flex items-center gap-1.5 rounded-xl bg-white/95 px-2.5 py-1 text-[10px] font-extrabold text-[#0C2918] shadow-sm border border-[#04A148]/18">
           <span className="h-2.5 w-2.5 rounded-full bg-[#04A148] ring-2 ring-[#E9F7EF]" />
           <span>สาขา ({branches.length})</span>
         </div>
         {userLocation && (
-          <div className="flex items-center gap-1.5 rounded-full bg-white/95 px-2.5 py-1 text-[10px] font-extrabold text-[#1D4ED8] shadow-sm border border-blue-200">
+          <div className="flex items-center gap-1.5 rounded-xl bg-white/95 px-2.5 py-1 text-[10px] font-extrabold text-[#1D4ED8] shadow-sm border border-blue-200">
             <span className="h-2.5 w-2.5 rounded-full bg-[#2563EB] ring-2 ring-blue-100" />
             <span>ตำแหน่งคุณ</span>
           </div>
@@ -372,7 +372,7 @@ export default function BranchMap({
       <button
         type="button"
         onClick={onToggleExpand}
-        className="absolute bottom-8 left-3 z-10 rounded-full bg-white/95 px-3 py-1.5 text-[11px] font-bold text-[#0C2918] shadow-md border border-[#04A148]/18 hover:bg-[#F2FBF6] active:scale-95 transition"
+        className="absolute bottom-8 left-3 z-10 rounded-xl bg-white/95 px-3 py-1.5 text-[11px] font-bold text-[#0C2918] shadow-md border border-[#04A148]/18 hover:bg-[#F2FBF6] active:scale-95 transition"
       >
         {isExpanded ? 'ย่อแผนที่' : 'ขยายแผนที่'}
       </button>
@@ -384,7 +384,7 @@ export default function BranchMap({
           onClick={fitAllBranches}
           title="แสดงสาขาทั้งหมดบนแผนที่"
           aria-label="แสดงสาขาทั้งหมดบนแผนที่"
-          className="flex h-10 w-10 items-center justify-center rounded-2xl bg-white/95 text-[#0C2918] shadow-md border border-[#04A148]/20 hover:bg-[#F2FBF6] hover:text-[#027A36] active:scale-95 transition"
+          className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/95 text-[#0C2918] shadow-md border border-[#04A148]/20 hover:bg-[#F2FBF6] hover:text-[#027A36] active:scale-95 transition"
         >
           <IconMap className="h-4.5 w-4.5" />
         </button>
@@ -394,7 +394,7 @@ export default function BranchMap({
           onClick={handleRecenterToUser}
           title="กลับไปยังตำแหน่งปัจจุบัน"
           aria-label="กลับไปยังตำแหน่งปัจจุบัน"
-          className={`flex h-10 w-10 items-center justify-center rounded-2xl shadow-md border active:scale-95 transition ${
+          className={`flex h-10 w-10 items-center justify-center rounded-xl shadow-md border active:scale-95 transition ${
             userLocation
               ? 'bg-[#2563EB] text-white border-white/85 hover:bg-[#1D4ED8]'
               : 'bg-white/95 text-[#027A36] border-[#04A148]/25 hover:bg-[#E9F7EF]'

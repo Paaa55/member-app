@@ -5,7 +5,6 @@ import {
   IconClose,
   IconInfo,
   IconLocate,
-  IconPin,
   IconSearch,
 } from '@/components/ui/Icons';
 
@@ -48,78 +47,84 @@ export default function BranchSearchFilter({
       geoStatus === 'unsupported' ||
       geoStatus === 'error');
 
+  const isAllActive = sortMode === 'all' && !searchQuery;
+
   return (
     <section aria-label="ค้นหาและตัวกรองสาขา" className="space-y-2.5">
-      {/* Search Box (16px font size prevents iOS Safari / LINE WebView auto-zoom on focus) */}
-      <div className="relative">
-        <span className="pointer-events-none absolute inset-y-0 left-3.5 flex items-center text-[#027A36]">
-          <IconSearch className="h-4.5 w-4.5" />
-        </span>
-        <input
-          type="search"
-          value={searchQuery}
-          onChange={(e) => onSearchChange(e.target.value)}
-          placeholder="ค้นหาชื่อสาขา หรือที่อยู่..."
-          aria-label="ค้นหาชื่อสาขา"
-          className="w-full rounded-[20px] border border-[#04A148]/20 bg-white py-3 pl-10 pr-10 text-[16px] leading-snug font-medium text-[#0C2918] placeholder:text-sm placeholder:text-gray-400 tj-surface-shadow focus:border-[#04A148] transition"
-        />
-        {searchQuery && (
-          <button
-            type="button"
-            onClick={() => onSearchChange('')}
-            aria-label="ล้างคำค้นหา"
-            className="absolute inset-y-0 right-2.5 my-auto flex h-7 w-7 items-center justify-center rounded-full bg-gray-100 text-gray-500 hover:bg-gray-200 hover:text-gray-800 transition"
-          >
-            <IconClose className="h-3.5 w-3.5" />
-          </button>
-        )}
-      </div>
+      {/* Unified Search + Segmented Control Card (clean visual rhythm, zero competing pills) */}
+      <div className="rounded-[20px] border border-[#04A148]/14 bg-white p-2.5 tj-surface-shadow space-y-2">
+        {/* Search Input (16px prevents iOS / LINE auto-zoom on focus) */}
+        <div className="relative">
+          <span className="pointer-events-none absolute inset-y-0 left-3 flex items-center text-[#027A36]">
+            <IconSearch className="h-4 w-4" />
+          </span>
+          <input
+            type="search"
+            value={searchQuery}
+            onChange={(e) => onSearchChange(e.target.value)}
+            placeholder="ค้นหาชื่อสาขา หรือที่อยู่..."
+            aria-label="ค้นหาชื่อสาขา"
+            className="w-full rounded-xl bg-[#F4F8F5] py-2.5 pl-9 pr-9 text-[16px] leading-snug font-medium text-[#0C2918] placeholder:text-sm placeholder:text-gray-400 border border-transparent focus:border-[#04A148]/40 focus:bg-white transition"
+          />
+          {searchQuery && (
+            <button
+              type="button"
+              onClick={() => onSearchChange('')}
+              aria-label="ล้างคำค้นหา"
+              className="absolute inset-y-0 right-2 my-auto flex h-6 w-6 items-center justify-center rounded-lg bg-gray-200/80 text-gray-600 hover:bg-gray-300 transition"
+            >
+              <IconClose className="h-3.5 w-3.5" />
+            </button>
+          )}
+        </div>
 
-      {/* Filter Pills + Result Count */}
-      <div className="flex items-center justify-between gap-2">
-        <div className="flex items-center gap-1.5">
+        {/* Clean 2-Option Segmented Control */}
+        <div
+          role="tablist"
+          aria-label="การเรียงลำดับสาขา"
+          className="grid grid-cols-2 gap-1 rounded-xl bg-[#EDF5F0] p-1"
+        >
           <button
             type="button"
+            role="tab"
+            aria-selected={!isAllActive}
             onClick={() => {
               if (!hasUserLocation) {
                 onRequestLocation();
               }
               onChangeSortMode('distance');
             }}
-            className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold transition active:scale-95 ${
-              sortMode === 'distance'
-                ? 'bg-[#027A36] text-white shadow-[0_4px_12px_rgba(2,122,54,0.28)]'
-                : 'bg-white text-[#143723] border border-[#04A148]/20 hover:bg-[#E9F7EF]'
+            className={`flex items-center justify-center gap-1.5 rounded-[10px] py-2 text-xs font-bold transition active:scale-[0.98] ${
+              !isAllActive
+                ? 'bg-white text-[#027A36] shadow-[0_1px_4px_rgba(12,41,24,0.08)]'
+                : 'text-[#3C5A47] hover:text-[#0C2918]'
             }`}
           >
-            <IconLocate className="h-3.5 w-3.5" />
+            <IconLocate className="h-3.5 w-3.5 shrink-0" />
             <span>เรียงตามระยะทาง</span>
           </button>
 
           <button
             type="button"
+            role="tab"
+            aria-selected={isAllActive}
             onClick={onShowAllBranches}
-            className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold transition active:scale-95 ${
-              sortMode === 'all' && !searchQuery
-                ? 'bg-[#027A36] text-white shadow-[0_4px_12px_rgba(2,122,54,0.28)]'
-                : 'bg-white text-[#143723] border border-[#04A148]/20 hover:bg-[#E9F7EF]'
+            className={`flex items-center justify-center gap-1.5 rounded-[10px] py-2 text-xs font-bold transition active:scale-[0.98] ${
+              isAllActive
+                ? 'bg-white text-[#027A36] shadow-[0_1px_4px_rgba(12,41,24,0.08)]'
+                : 'text-[#3C5A47] hover:text-[#0C2918]'
             }`}
           >
-            <IconPin className="h-3.5 w-3.5" />
             <span>สาขาทั้งหมด ({totalCount})</span>
           </button>
         </div>
-
-        <span className="shrink-0 text-[11px] font-bold text-[#027A36]">
-          พบ {matchedCount} สาขา
-        </span>
       </div>
 
-      {/* Geolocation Requesting Pill */}
+      {/* Geolocation Requesting Notice */}
       {geoStatus === 'requesting' && !hasUserLocation && (
-        <div className="flex items-center gap-2 rounded-[20px] border border-[#04A148]/18 bg-[#E9F7EF]/85 px-3.5 py-2.5 text-xs font-semibold text-[#025625]">
+        <div className="flex items-center gap-2 rounded-[20px] border border-[#04A148]/16 bg-[#E9F7EF]/85 px-3.5 py-2.5 text-xs font-semibold text-[#025625]">
           <span className="h-2 w-2 shrink-0 rounded-full bg-[#04A148] animate-ping" />
-          <span>กำลังขออนุญาตและตรวจจับตำแหน่งปัจจุบันของคุณ...</span>
+          <span>กำลังค้นหาตำแหน่งปัจจุบันของคุณ...</span>
         </div>
       )}
 
@@ -148,7 +153,7 @@ export default function BranchSearchFilter({
                 <button
                   type="button"
                   onClick={onRequestLocation}
-                  className="mt-2.5 inline-flex items-center gap-1.5 rounded-2xl bg-amber-600 px-3.5 py-1.5 text-[11px] font-bold text-white hover:bg-amber-700 active:scale-95 transition"
+                  className="mt-2.5 inline-flex items-center gap-1.5 rounded-xl bg-amber-600 px-3 py-1.5 text-[11px] font-bold text-white hover:bg-amber-700 active:scale-95 transition"
                 >
                   <IconLocate className="h-3.5 w-3.5" />
                   <span>ลองระบุตำแหน่งอีกครั้ง</span>
@@ -159,19 +164,22 @@ export default function BranchSearchFilter({
         </div>
       )}
 
-      {/* Distance Calculation Status / Source Note */}
-      {hasUserLocation && (
-        <p className="flex items-center gap-1.5 px-1 text-[11px] font-medium text-gray-500">
-          <IconInfo className="h-3.5 w-3.5 shrink-0 text-[#04A148]" />
-          <span>
+      {/* Quiet Single-Line Results Header */}
+      <div className="flex items-center justify-between gap-2 px-1 pt-0.5">
+        <span className="text-xs font-extrabold text-[#0C2918]">
+          พบ {matchedCount} สาขา
+        </span>
+
+        {hasUserLocation && (
+          <span className="text-[11px] font-medium text-gray-500">
             {isCalculatingDriving
-              ? 'กำลังคำนวณระยะทางตามเส้นทางจริง...'
+              ? 'กำลังคำนวณระยะทางจริง...'
               : hasDrivingDistances
-                ? 'ระยะทางและเวลาคำนวณตามเส้นทางขับรถจริง (Mapbox)'
-                : 'ระยะทางที่แสดงเป็นระยะทางเส้นตรงโดยประมาณ (ไม่สามารถคำนวณเส้นทางถนนได้ชั่วคราว)'}
+                ? 'ระยะทางขับรถจริง'
+                : 'ระยะเส้นตรงโดยประมาณ'}
           </span>
-        </p>
-      )}
+        )}
+      </div>
     </section>
   );
 }
