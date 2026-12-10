@@ -1,7 +1,19 @@
 'use client';
 
-import { NOTIFICATION_ITEMS } from '@/data/memberCatalog';
-import { IconBell, IconCoins, IconTag, IconTicket } from '@/components/ui/Icons';
+import { useState } from 'react';
+import {
+  NOTIFICATION_ITEMS,
+  PURCHASE_HISTORY_ITEMS,
+  PurchaseHistoryItem,
+} from '@/data/memberCatalog';
+import {
+  IconBell,
+  IconChevronRight,
+  IconCoins,
+  IconTag,
+  IconTicket,
+} from '@/components/ui/Icons';
+import ReceiptDetailModal from '@/features/points/ReceiptDetailModal';
 
 interface NotificationsTabProps {
   readIds: string[];
@@ -14,6 +26,8 @@ export default function NotificationsTab({
   onMarkRead,
   onOpenCoupons,
 }: NotificationsTabProps) {
+  const [selectedReceipt, setSelectedReceipt] = useState<PurchaseHistoryItem | null>(null);
+
   return (
     <div className="space-y-3">
       <div className="px-0.5">
@@ -24,15 +38,23 @@ export default function NotificationsTab({
       <div className="space-y-2.5">
         {NOTIFICATION_ITEMS.map((item) => {
           const isUnread = item.unread && !readIds.includes(item.id);
+          const linkedReceipt = item.receiptId
+            ? PURCHASE_HISTORY_ITEMS.find((r) => r.id === item.receiptId) ?? null
+            : null;
+
           return (
             <button
               key={item.id}
               type="button"
               onClick={() => {
                 onMarkRead(item.id);
-                if (item.category === 'coupon') onOpenCoupons();
+                if (linkedReceipt) {
+                  setSelectedReceipt(linkedReceipt);
+                } else if (item.category === 'coupon') {
+                  onOpenCoupons();
+                }
               }}
-              className={`w-full text-left rounded-[20px] p-4 tj-surface-shadow border transition active:scale-[0.99] flex items-start gap-3 ${
+              className={`group w-full text-left rounded-[20px] p-4 tj-surface-shadow border transition active:scale-[0.99] flex items-start gap-3 ${
                 isUnread
                   ? 'bg-[#F3FBF6] border-[#04A148]/25'
                   : 'bg-white border-[#04A148]/10'
@@ -62,15 +84,37 @@ export default function NotificationsTab({
                   )}
                 </div>
                 <p className="text-[11px] text-gray-600 mt-1 leading-relaxed">{item.body}</p>
-                <p className="text-[10px] text-gray-400 font-semibold mt-1.5 flex items-center gap-1">
-                  <IconBell className="w-3 h-3" />
-                  <span>{item.time}</span>
-                </p>
+                <div className="mt-2 flex items-center justify-between gap-2">
+                  <p className="text-[10px] text-gray-400 font-semibold flex items-center gap-1">
+                    <IconBell className="w-3 h-3" />
+                    <span>{item.time}</span>
+                  </p>
+
+                  {linkedReceipt && (
+                    <span className="inline-flex items-center gap-0.5 rounded-lg bg-[#E9F7EF] px-2 py-0.5 text-[11px] font-extrabold text-[#027A36] group-hover:bg-[#027A36] group-hover:text-white transition">
+                      <span>ดูใบเสร็จ</span>
+                      <IconChevronRight className="w-3.5 h-3.5" />
+                    </span>
+                  )}
+
+                  {!linkedReceipt && item.category === 'coupon' && (
+                    <span className="inline-flex items-center gap-0.5 text-[11px] font-bold text-[#027A36]">
+                      <span>ดูคูปอง</span>
+                      <IconChevronRight className="w-3.5 h-3.5" />
+                    </span>
+                  )}
+                </div>
               </div>
             </button>
           );
         })}
       </div>
+
+      {/* Receipt Detail Modal opened directly from bill notifications */}
+      <ReceiptDetailModal
+        receipt={selectedReceipt}
+        onClose={() => setSelectedReceipt(null)}
+      />
     </div>
   );
 }

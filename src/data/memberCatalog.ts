@@ -87,6 +87,7 @@ export interface NotificationItem {
   time: string;
   category: 'promo' | 'points' | 'coupon';
   unread?: boolean;
+  receiptId?: string;
 }
 
 export const PROMO_ITEMS: PromoItem[] = [
@@ -398,11 +399,12 @@ export const NOTIFICATION_ITEMS: NotificationItem[] = [
   },
   {
     id: 'NTF-02',
-    title: 'ได้รับ +23 แต้ม จากการช้อปที่สาขาสำนักงานใหญ่',
-    body: 'เลขที่ใบเสร็จ INV-2026-0891 ยอดซื้อ 580.00 บาท',
+    title: 'ได้รับ +23 แต้ม จากการช้อปที่สาขาเวียงสระ (สำนักงานใหญ่)',
+    body: 'เลขที่ใบเสร็จ BL9991-261125-0891 ยอดซื้อ 580.00 บาท',
     time: 'เมื่อวานนี้',
     category: 'points',
     unread: true,
+    receiptId: 'BL9991-261125-0891',
   },
   {
     id: 'NTF-03',
