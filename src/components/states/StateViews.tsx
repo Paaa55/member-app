@@ -91,7 +91,7 @@ export function CheckingView() {
 
 export function LoginPromptView({ onLogin }: { onLogin: () => void }) {
   return (
-    <main className="w-full min-h-dvh tj-page-bg flex items-start sm:items-center justify-center px-4 pt-2 pb-4 sm:py-6">
+    <main className="w-full min-h-dvh tj-page-bg flex items-center justify-center px-4 pt-4 pb-10">
       <div className="w-full max-w-md">
         <section className="w-full overflow-hidden bg-white rounded-[24px] tj-surface-shadow border border-[#04A148]/14 text-center">
           {/* Lush Emerald Hero matching Home Card */}
@@ -187,7 +187,7 @@ export function RegistrationRequiredView({
   pictureUrl?: string;
 }) {
   return (
-    <main className="w-full min-h-dvh tj-page-bg flex items-start sm:items-center justify-center px-4 pt-2 pb-4 sm:py-6">
+    <main className="w-full min-h-dvh tj-page-bg flex items-center justify-center px-4 pt-4 pb-10">
       <div className="w-full max-w-md">
         <section className="w-full overflow-hidden bg-white rounded-[24px] tj-surface-shadow border border-[#04A148]/14 text-center">
           {/* Brand Emerald Header */}

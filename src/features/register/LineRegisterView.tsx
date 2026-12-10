@@ -378,7 +378,7 @@ export default function LineRegisterView({ previewStep }: LineRegisterViewProps 
   }
 
   return (
-    <main className="w-full min-h-dvh tj-page-bg px-4 pt-1.5 pb-3.5 flex flex-col">
+    <main className="w-full min-h-dvh tj-page-bg px-4 pt-3 pb-4 flex flex-col">
       <div className="w-full max-w-md mx-auto flex-1 flex flex-col">
         {/* Compact Top Back Row (keeps space tight below LINE's native navbar) */}
         <div className="flex items-center justify-between mb-2">
@@ -429,6 +429,7 @@ export default function LineRegisterView({ previewStep }: LineRegisterViewProps 
         )}
 
         {/* STEP 1: Registration Form */}
+        <div className="flex-1 flex flex-col justify-center pb-4">
         {step === 'form' && (
           <div className="space-y-3">
             <header>
@@ -705,8 +706,9 @@ export default function LineRegisterView({ previewStep }: LineRegisterViewProps 
             </button>
           </div>
         )}
+        </div>
 
-        <footer className="mt-3 pt-1 text-center">
+        <footer className="pt-1 text-center">
           <p className="text-[11px] text-[#027A36]/75 font-semibold">
             เตือนใจ Member · ครบดี ถูกดี คู่ชุมชน
           </p>

@@ -30,7 +30,7 @@ export default function WelcomePage() {
   }
 
   return (
-    <main className="w-full min-h-dvh tj-page-bg flex items-start sm:items-center justify-center px-4 pt-2 pb-4 sm:py-6">
+    <main className="w-full min-h-dvh tj-page-bg flex items-center justify-center px-4 pt-4 pb-10">
       <div className="w-full max-w-md">
         {/* Main Welcome Card */}
         <section className="w-full overflow-hidden rounded-[24px] bg-white tj-surface-shadow border border-[#04A148]/14">
