@@ -2,9 +2,9 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { Member } from '@/types/member';
 import {
-  BRANCH_ITEMS,
   MISSION_ITEMS,
   PURCHASE_HISTORY_ITEMS,
   PurchaseHistoryItem,
@@ -20,7 +20,6 @@ import {
   IconReceipt,
   IconGift,
   IconClose,
-  IconPin,
   IconChevronRight,
 } from '@/components/ui/Icons';
 
@@ -29,9 +28,10 @@ interface HomeSubMenuProps {
   onOpenAllPromos: () => void;
 }
 
-type SubModalType = 'missions' | 'branches' | 'history' | 'redeem' | null;
+type SubModalType = 'missions' | 'history' | 'redeem' | null;
 
 export default function HomeSubMenu({ member, onOpenAllPromos }: HomeSubMenuProps) {
+  const router = useRouter();
   const [activeModal, setActiveModal] = useState<SubModalType>(null);
   const [selectedReceipt, setSelectedReceipt] = useState<PurchaseHistoryItem | null>(null);
   const [redeemedId, setRedeemedId] = useState<string | null>(null);
@@ -73,7 +73,7 @@ export default function HomeSubMenu({ member, onOpenAllPromos }: HomeSubMenuProp
       icon: IconStore,
       tileStyle:
         'bg-gradient-to-br from-[#06B853] to-[#027A36] text-white shadow-[0_6px_14px_rgba(4,161,72,0.32)]',
-      onClick: () => setActiveModal('branches'),
+      onClick: () => router.push('/branches'),
     },
     {
       id: 'history',
@@ -139,22 +139,18 @@ export default function HomeSubMenu({ member, onOpenAllPromos }: HomeSubMenuProp
                   className={`flex h-9 w-9 items-center justify-center rounded-xl text-white ${
                     activeModal === 'missions'
                       ? 'bg-gradient-to-br from-[#FFB020] to-[#EA580C]'
-                      : activeModal === 'branches'
-                        ? 'bg-gradient-to-br from-[#06B853] to-[#027A36]'
-                        : activeModal === 'history'
-                          ? 'bg-gradient-to-br from-[#22A7F0] to-[#0284C7]'
-                          : 'bg-gradient-to-br from-[#A855F7] to-[#7E22CE]'
+                      : activeModal === 'history'
+                        ? 'bg-gradient-to-br from-[#22A7F0] to-[#0284C7]'
+                        : 'bg-gradient-to-br from-[#A855F7] to-[#7E22CE]'
                   }`}
                 >
                   {activeModal === 'missions' && <IconTarget className="w-5 h-5" />}
-                  {activeModal === 'branches' && <IconStore className="w-5 h-5" />}
                   {activeModal === 'history' && <IconReceipt className="w-5 h-5" />}
                   {activeModal === 'redeem' && <IconGift className="w-5 h-5" />}
                 </div>
                 <div>
                   <h3 className="font-extrabold text-[#0C2918] text-sm">
                     {activeModal === 'missions' && 'ภารกิจสะสม'}
-                    {activeModal === 'branches' && 'เตือนใจใกล้ฉัน'}
                     {activeModal === 'history' && 'ประวัติการซื้อ'}
                     {activeModal === 'redeem' && 'แลกแต้มสะสม'}
                   </h3>
@@ -180,34 +176,6 @@ export default function HomeSubMenu({ member, onOpenAllPromos }: HomeSubMenuProp
                 <div className="space-y-3">
                   {MISSION_ITEMS.map((mission) => (
                     <MissionCard key={mission.id} mission={mission} />
-                  ))}
-                </div>
-              )}
-
-              {/* Nearby Branches */}
-              {activeModal === 'branches' && (
-                <div className="space-y-2.5">
-                  {BRANCH_ITEMS.map((branch) => (
-                    <div
-                      key={branch.id}
-                      className="rounded-2xl border border-[#04A148]/15 bg-[#F8FCF9] p-3.5 flex items-start justify-between gap-3"
-                    >
-                      <div className="flex items-start gap-2.5 min-w-0">
-                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#E9F7EF] text-[#027A36] mt-0.5">
-                          <IconPin className="w-4 h-4" />
-                        </div>
-                        <div className="min-w-0">
-                          <h4 className="text-xs font-extrabold text-[#0C2918]">{branch.name}</h4>
-                          <p className="text-[11px] text-gray-600 mt-0.5">{branch.address}</p>
-                          <p className="text-[11px] text-[#027A36] font-semibold mt-1">
-                            เปิดบริการ {branch.hours}
-                          </p>
-                        </div>
-                      </div>
-                      <span className="shrink-0 rounded-full bg-white border border-[#04A148]/20 px-2.5 py-1 text-[10px] font-bold text-[#027A36]">
-                        {branch.distance}
-                      </span>
-                    </div>
                   ))}
                 </div>
               )}

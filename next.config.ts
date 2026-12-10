@@ -31,6 +31,8 @@ function buildContentSecurityPolicy(): string {
     "https://profile.line-scdn.net",
     "https://sprofile.line-scdn.net",
     "https://obs.line-scdn.net",
+    "https://*.tiles.mapbox.com",
+    "https://api.mapbox.com",
   ];
 
   const connectSrc = [
@@ -41,6 +43,9 @@ function buildContentSecurityPolicy(): string {
     "https://liff-subwindow.line.me",
     "https://liffsdk.line-scdn.net",
     "https://static.line-scdn.net",
+    "https://*.tiles.mapbox.com",
+    "https://api.mapbox.com",
+    "https://events.mapbox.com",
     ...(apiOrigin ? [apiOrigin] : []),
     ...(isDev ? ["ws:", "wss:", "http://localhost:*", "http://127.0.0.1:*"] : []),
   ];
@@ -59,6 +64,8 @@ function buildContentSecurityPolicy(): string {
     `img-src ${imgSrc.join(" ")}`,
     "font-src 'self'",
     `connect-src ${connectSrc.join(" ")}`,
+    "worker-src 'self' blob:",
+    "child-src 'self' blob:",
     `frame-src ${frameSrc.join(" ")}`,
     "object-src 'none'",
     "base-uri 'self'",
@@ -94,7 +101,7 @@ const securityHeaders = [
   },
   {
     key: "Permissions-Policy",
-    value: "camera=(), microphone=(), geolocation=()",
+    value: "camera=(), microphone=(), geolocation=(self)",
   },
   ...(!isDev
     ? [

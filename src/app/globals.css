@@ -194,3 +194,42 @@ body {
     animation: none;
   }
 }
+
+
+/* Nearby Branches Mapbox Markers & Controls */
+@keyframes tj-user-pulse {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+.tj-user-marker-pulse {
+  animation: tj-user-pulse 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.tj-mapbox-container .mapboxgl-ctrl-bottom-left,
+.tj-mapbox-container .mapboxgl-ctrl-bottom-right {
+  font-size: 10px;
+}
+
+.tj-mapbox-container .mapboxgl-ctrl-group {
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(12, 41, 24, 0.14);
+  border: 1px solid rgba(4, 161, 72, 0.14);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tj-user-marker-pulse {
+    animation: none;
+  }
+}

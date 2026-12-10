@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="640" height="320">
+  <defs>
+    <linearGradient id="b5" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#05A94C"/>
+      <stop offset="55%" stop-color="#037D38"/>
+      <stop offset="100%" stop-color="#014D22"/>
+    </linearGradient>
+    <radialGradient id="g5" cx="84%" cy="22%" r="55%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="320" fill="url(#b5)"/>
+  <rect width="640" height="320" fill="url(#g5)"/>
+  <circle cx="560" cy="64" r="106" fill="#ffffff" fill-opacity="0.08"/>
+  <circle cx="76" cy="292" r="88" fill="#013D1A" fill-opacity="0.24"/>
+  <g transform="translate(360, 74)">
+    <rect x="0" y="54" width="210" height="122" rx="14" fill="#FFFFFF" fill-opacity="0.95"/>
+    <path d="M-10 56 L12 16 H198 L220 56 Z" fill="#025625"/>
+    <rect x="20" y="18" width="170" height="22" rx="6" fill="#06C755"/>
+    <text x="105" y="34" text-anchor="middle" fill="#FFFFFF" font-family="'Noto Sans Thai',sans-serif" font-size="13" font-weight="800">TUENJAI DEMO 05</text>
+    <rect x="20" y="80" width="84" height="96" rx="8" fill="#D1F2DF" stroke="#04A148" stroke-width="2"/>
+    <line x1="62" y1="80" x2="62" y2="176" stroke="#04A148" stroke-width="2"/>
+    <rect x="116" y="80" width="74" height="62" rx="8" fill="#E9F7EF" stroke="#04A148" stroke-width="2"/>
+  </g>
+  <rect x="34" y="34" width="144" height="32" rx="16" fill="#FFF08A"/>
+  <text x="106" y="55" text-anchor="middle" fill="#025625" font-family="'Noto Sans Thai',sans-serif" font-size="13" font-weight="800">DEMO STORE 05</text>
+  <text x="34" y="124" fill="#FFFFFF" font-family="'Noto Sans Thai',sans-serif" font-size="30" font-weight="800">เตือนใจ Demo</text>
+  <text x="34" y="164" fill="#E6F9EE" font-family="'Noto Sans Thai',sans-serif" font-size="22" font-weight="700">โซนทดสอบตะวันตก</text>
+  <text x="34" y="210" fill="#D1F2DF" font-family="'Noto Sans Thai',sans-serif" font-size="14" font-weight="600">ภาพจำลองสำหรับทดสอบ UI สาขาใกล้ฉัน</text>
+</svg>
