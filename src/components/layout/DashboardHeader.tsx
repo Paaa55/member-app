@@ -58,9 +58,14 @@ export default function DashboardHeader({
               className="h-8 w-8 aspect-square shrink-0 rounded-[10px] shadow-[0_3px_10px_rgba(4,161,72,0.2)] ring-1 ring-[#04A148]/20"
             />
           </div>
-          <p className="text-xs font-extrabold text-[#027A36] tracking-tight truncate">
-            ครบดี ถูกดี คู่ชุมชน
-          </p>
+          <div className="min-w-0 leading-none">
+            <h1 className="text-[13px] font-extrabold text-[#0C2918] tracking-tight leading-tight truncate">
+              TJ Member
+            </h1>
+            <p className="text-[10px] font-semibold text-[#027A36] leading-tight truncate">
+              ครบดี ถูกดี คู่ชุมชน
+            </p>
+          </div>
         </div>
 
         {/* Right control: Compact Refresh Button */}
