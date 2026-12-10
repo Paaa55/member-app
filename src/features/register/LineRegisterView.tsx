@@ -379,7 +379,7 @@ export default function LineRegisterView({ previewStep }: LineRegisterViewProps 
   }
 
   return (
-    <main className="w-full min-h-dvh tj-page-bg px-4 pt-3 pb-4 flex flex-col">
+    <main className="w-full min-h-dvh tj-page-bg px-4 pt-1 pb-3 flex flex-col">
       <div className="w-full max-w-md mx-auto flex-1 flex flex-col">
         {/* Compact Top Back Row (keeps space tight below LINE's native navbar) */}
         <div className="flex items-center justify-between mb-2">
@@ -430,7 +430,7 @@ export default function LineRegisterView({ previewStep }: LineRegisterViewProps 
         )}
 
         {/* STEP 1: Registration Form */}
-        <div className="flex-1 flex flex-col justify-center pb-4">
+        <div className="flex-1 flex flex-col justify-start pb-2">
         {step === 'form' && (
           <div className="space-y-3">
             {/* Floating Emerald Header Card (Exact Home MembershipCard Style) */}

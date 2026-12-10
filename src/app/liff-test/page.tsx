@@ -162,6 +162,32 @@ export default function LiffTestPage() {
   const memberId = member?.id ?? null;
   const memberBirthDate = member?.birthDate ?? null;
 
+  // Sync LINE MINI App native top navbar title with the active screen via document.title
+  useEffect(() => {
+    let pageTitle = 'เตือนใจ Member';
+
+    if (memberId) {
+      if (showBranches) {
+        pageTitle = 'เตือนใจใกล้ฉัน';
+      } else {
+        const tabTitles: Record<MainTabId, string> = {
+          home: 'หน้าหลัก',
+          coupons: 'คูปอง',
+          points: 'คะแนนสะสม',
+          notifications: 'แจ้งเตือน',
+          profile: 'โปรไฟล์',
+        };
+        pageTitle = tabTitles[activeTab];
+      }
+    } else if (registrationRequired) {
+      pageTitle = 'สมัครสมาชิก';
+    } else if (!loading && !isLoggedIn) {
+      pageTitle = 'เข้าสู่ระบบ';
+    }
+
+    document.title = pageTitle;
+  }, [memberId, activeTab, showBranches, registrationRequired, loading, isLoggedIn]);
+
   // Detect Birthday / Preview query (?hbd=1 or ?previewHbd=1) and trigger celebration pop-up once per year
   useEffect(() => {
     if (!memberId) return;
