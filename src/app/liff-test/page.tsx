@@ -19,6 +19,7 @@ import {
   RegistrationRequiredView,
   ApiErrorView,
 } from '@/components/states/StateViews';
+import LiquidSplashReveal from '@/components/states/LiquidSplashReveal';
 import MembershipCard from '@/features/membership/MembershipCard';
 import ScannerModal from '@/features/membership/ScannerModal';
 import HomeSubMenu from '@/features/home/HomeSubMenu';
@@ -64,6 +65,8 @@ export default function LiffTestPage() {
   const [readNotifIds, setReadNotifIds] = useState<string[]>([]);
   const [isHbdModalOpen, setIsHbdModalOpen] = useState(false);
   const [isHbdPreview, setIsHbdPreview] = useState(false);
+  const [showLiquidReveal, setShowLiquidReveal] = useState(true);
+  const [liquidRevealKey, setLiquidRevealKey] = useState(0);
 
   // Authenticate and load member data
   const authenticate = useCallback(async (isManualRefresh = false) => {
@@ -298,6 +301,14 @@ export default function LiffTestPage() {
 
   return (
     <main className="min-h-screen tj-page-bg text-[#112418] pb-[calc(4.75rem+env(safe-area-inset-bottom))] selection:bg-[#04A148]/20">
+      {/* Green Liquid Absorb Transition from LoadingView into the Brand Icon */}
+      {showLiquidReveal && (
+        <LiquidSplashReveal
+          key={liquidRevealKey}
+          onComplete={() => setShowLiquidReveal(false)}
+        />
+      )}
+
       {/* Pinned Top Navbar */}
       <DashboardHeader
         isRefreshing={isRefreshing}
@@ -385,6 +396,13 @@ export default function LiffTestPage() {
             onRefresh={() => authenticate(true)}
             onUpdateMemberName={handleUpdateMemberName}
             isRefreshing={isRefreshing}
+            onReplaySplash={() => {
+              setShowBranches(false);
+              setActiveTab('home');
+              window.scrollTo({ top: 0 });
+              setLiquidRevealKey((k) => k + 1);
+              setShowLiquidReveal(true);
+            }}
           />
         )}
 

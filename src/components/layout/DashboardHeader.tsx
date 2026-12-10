@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import { IconRefresh } from '@/components/ui/Icons';
 import TuenjaiLogo from '@/components/ui/TuenjaiLogo';
 
@@ -12,16 +13,44 @@ export default function DashboardHeader({
   isRefreshing,
   onRefresh,
 }: DashboardHeaderProps) {
+  const [isAbsorbing, setIsAbsorbing] = useState(false);
+
+  useEffect(() => {
+    let timer = 0;
+    const handleAbsorb = () => {
+      setIsAbsorbing(true);
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => setIsAbsorbing(false), 650);
+    };
+
+    window.addEventListener('tj:brand-icon-absorb', handleAbsorb);
+    return () => {
+      window.removeEventListener('tj:brand-icon-absorb', handleAbsorb);
+      window.clearTimeout(timer);
+    };
+  }, []);
+
   return (
     <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-[#04A148]/10 pt-[env(safe-area-inset-top)] shadow-[0_2px_12px_rgba(12,41,24,0.04)]">
       <div className="max-w-md mx-auto px-4 py-2.5 flex items-center justify-between gap-2.5">
-        {/* Square Company Logo (width === height) & Brand Title */}
+        {/* Square Company Logo (Target for LiquidSplashReveal absorption) & Brand Title */}
         <div className="flex items-center gap-2.5 min-w-0">
-          <TuenjaiLogo
-            variant="icon"
-            priority
-            className="h-10 w-10 aspect-square shrink-0 rounded-xl shadow-[0_4px_12px_rgba(4,161,72,0.22)] ring-1 ring-[#04A148]/20"
-          />
+          <div
+            data-tj-brand-icon="true"
+            className={`relative shrink-0 ${isAbsorbing ? 'tj-icon-absorb' : ''}`}
+          >
+            {isAbsorbing && (
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -inset-1 rounded-2xl border-2 border-[#04A148]/60 tj-icon-splash-ring"
+              />
+            )}
+            <TuenjaiLogo
+              variant="icon"
+              priority
+              className="h-10 w-10 aspect-square shrink-0 rounded-xl shadow-[0_4px_12px_rgba(4,161,72,0.22)] ring-1 ring-[#04A148]/20"
+            />
+          </div>
           <div className="min-w-0">
             <h1 className="text-[15px] font-extrabold text-[#0C2918] tracking-tight leading-tight truncate">
               เตือนใจ Member

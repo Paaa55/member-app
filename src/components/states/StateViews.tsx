@@ -17,18 +17,29 @@ interface StateProps {
 }
 
 /**
- * Soft, calm single-stage animated loading screen.
- * Runs smoothly without layout jumps across LIFF init and member fetch.
+ * Full-screen brand green (#04A148 — exact app icon color) loading screen.
+ * Hands off seamlessly into LiquidSplashReveal when the Home screen is ready.
  */
 export function LoadingView({ statusText = 'กำลังเตรียมบัตรสมาชิกเตือนใจ' }: { statusText?: string }) {
   return (
-    <main className="min-h-dvh tj-page-bg text-[#112418] flex flex-col items-center justify-center p-6 overflow-hidden">
-      <div className="w-full max-w-xs flex flex-col items-center text-center">
-        {/* Soft Animated Brand Emblem Stage */}
+    <main className="relative w-full min-h-dvh bg-[#04A148] text-white flex flex-col items-center justify-center p-6 overflow-hidden">
+      {/* Subtle ambient water glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_42%,rgba(255,255,255,0.16)_0%,rgba(4,161,72,0)_64%)]"
+      />
+
+      <div className="relative z-10 w-full max-w-xs flex flex-col items-center text-center">
+        {/* Soft Water Ripple Brand Emblem Stage */}
         <div className="relative flex h-34 w-34 items-center justify-center">
           <span
             aria-hidden="true"
-            className="absolute h-24 w-24 rounded-full border border-[#04A148]/30 bg-[#04A148]/6 tj-anim-ripple"
+            className="absolute h-24 w-24 rounded-full border border-white/40 bg-white/10 tj-anim-ripple"
+          />
+          <span
+            aria-hidden="true"
+            className="absolute h-28 w-28 rounded-full border border-white/25 tj-anim-ripple"
+            style={{ animationDelay: '0.9s' }}
           />
 
           <svg
@@ -38,9 +49,9 @@ export function LoadingView({ statusText = 'กำลังเตรียมบ
           >
             <defs>
               <linearGradient id="tjLoadHaloSoft" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#04A148" stopOpacity="0.85" />
-                <stop offset="65%" stopColor="#34D399" stopOpacity="0.35" />
-                <stop offset="100%" stopColor="#34D399" stopOpacity="0" />
+                <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.95" />
+                <stop offset="65%" stopColor="#FFF08A" stopOpacity="0.45" />
+                <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
               </linearGradient>
             </defs>
             <circle
@@ -59,24 +70,24 @@ export function LoadingView({ statusText = 'กำลังเตรียมบ
             <TuenjaiLogo
               variant="icon"
               priority
-              className="h-20 w-20 aspect-square rounded-[22px] shadow-[0_10px_24px_rgba(4,161,72,0.24)] ring-4 ring-white"
+              className="h-20 w-20 aspect-square rounded-[22px] shadow-[0_12px_28px_rgba(1,59,25,0.28)] ring-4 ring-white/95"
             />
           </div>
         </div>
 
-        <h1 className="mt-2.5 text-base font-extrabold text-[#0C2918] tracking-tight">
+        <h1 className="mt-2.5 text-base font-extrabold text-white tracking-tight">
           เตือนใจ Member
         </h1>
-        <p className="text-[11px] font-medium text-[#027A36]/90 mt-0.5">
+        <p className="text-[11px] font-medium text-emerald-100/95 mt-0.5">
           ครบดี ถูกดี คู่ชุมชน
         </p>
 
-        <div className="mt-4 inline-flex items-center gap-2 rounded-full bg-white/85 px-4 py-1.5 border border-[#04A148]/12 tj-surface-shadow">
-          <span className="text-xs font-semibold text-[#1E402C]">{statusText}</span>
+        <div className="mt-4 inline-flex items-center gap-2 rounded-full bg-white/16 px-4 py-1.5 border border-white/25 backdrop-blur-md">
+          <span className="text-xs font-semibold text-white">{statusText}</span>
           <span className="inline-flex items-center gap-1" aria-hidden="true">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#04A148]/80 tj-anim-dot-1" />
-            <span className="h-1.5 w-1.5 rounded-full bg-[#04A148]/80 tj-anim-dot-2" />
-            <span className="h-1.5 w-1.5 rounded-full bg-[#04A148]/80 tj-anim-dot-3" />
+            <span className="h-1.5 w-1.5 rounded-full bg-white tj-anim-dot-1" />
+            <span className="h-1.5 w-1.5 rounded-full bg-white tj-anim-dot-2" />
+            <span className="h-1.5 w-1.5 rounded-full bg-white tj-anim-dot-3" />
           </span>
         </div>
       </div>

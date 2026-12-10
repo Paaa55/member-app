@@ -245,3 +245,46 @@ input[type="date"] {
   -webkit-appearance: none;
   appearance: none;
 }
+
+
+/* Brand Icon Liquid Absorb Pop & Splash Ring */
+@keyframes tj-icon-absorb-pop {
+  0% {
+    transform: scale(0.92);
+  }
+  45% {
+    transform: scale(1.14);
+  }
+  75% {
+    transform: scale(0.97);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes tj-icon-splash-ring {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+.tj-icon-absorb {
+  animation: tj-icon-absorb-pop 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.tj-icon-splash-ring {
+  animation: tj-icon-splash-ring 560ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tj-icon-absorb,
+  .tj-icon-splash-ring {
+    animation: none;
+  }
+}

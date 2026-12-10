@@ -33,6 +33,7 @@ interface ProfileTabProps {
   onRefresh: () => void;
   onUpdateMemberName: (newName: string) => Promise<void>;
   isRefreshing: boolean;
+  onReplaySplash?: () => void;
 }
 
 export default function ProfileTab({
@@ -43,6 +44,7 @@ export default function ProfileTab({
   onRefresh,
   onUpdateMemberName,
   isRefreshing,
+  onReplaySplash,
 }: ProfileTabProps) {
   const [showMemberInfo, setShowMemberInfo] = useState(false);
   const [isEditOpen, setIsEditOpen] = useState(false);
@@ -221,21 +223,41 @@ export default function ProfileTab({
           </div>
 
           {showUiPreviewEntry && (
-            <button
-              type="button"
-              onClick={() => setIsPreviewOpen(true)}
-              className="w-full rounded-[20px] border border-dashed border-[#04A148]/30 bg-white/80 hover:bg-[#F4FBF6] px-4 py-3 flex items-center justify-between text-left active:scale-[0.99] transition"
-            >
-              <div>
-                <p className="text-xs font-extrabold text-[#027A36]">
-                  พรีวิวหน้าสมัครสมาชิกเริ่มต้น (UI Preview)
-                </p>
-                <p className="text-[11px] text-gray-500 mt-0.5">
-                  ทดลองดูหน้าต้อนรับ / สมัคร LINE / สมัครเบอร์โทร โดยไม่กระทบข้อมูลสมาชิก
-                </p>
-              </div>
-              <IconChevronRight className="w-4 h-4 text-[#027A36] shrink-0" />
-            </button>
+            <div className="space-y-2">
+              <button
+                type="button"
+                onClick={() => setIsPreviewOpen(true)}
+                className="w-full rounded-[20px] border border-dashed border-[#04A148]/30 bg-white/80 hover:bg-[#F4FBF6] px-4 py-3 flex items-center justify-between text-left active:scale-[0.99] transition"
+              >
+                <div>
+                  <p className="text-xs font-extrabold text-[#027A36]">
+                    พรีวิวหน้าสมัครสมาชิกเริ่มต้น (UI Preview)
+                  </p>
+                  <p className="text-[11px] text-gray-500 mt-0.5">
+                    ทดลองดูหน้าต้อนรับ / สมัคร LINE / สมัครเบอร์โทร โดยไม่กระทบข้อมูลสมาชิก
+                  </p>
+                </div>
+                <IconChevronRight className="w-4 h-4 text-[#027A36] shrink-0" />
+              </button>
+
+              {onReplaySplash && (
+                <button
+                  type="button"
+                  onClick={onReplaySplash}
+                  className="w-full rounded-[20px] border border-dashed border-[#04A148]/30 bg-white/80 hover:bg-[#F4FBF6] px-4 py-3 flex items-center justify-between text-left active:scale-[0.99] transition"
+                >
+                  <div>
+                    <p className="text-xs font-extrabold text-[#027A36]">
+                      ทดสอบ Animation หน้าโหลด (น้ำสีเขียวหุบเข้าไอคอน)
+                    </p>
+                    <p className="text-[11px] text-gray-500 mt-0.5">
+                      เล่นซ้ำแอนิเมชันตอนโหลดเสร็จเข้าสู่หน้าหลัก
+                    </p>
+                  </div>
+                  <IconChevronRight className="w-4 h-4 text-[#027A36] shrink-0" />
+                </button>
+              )}
+            </div>
           )}
         </>
       )}
