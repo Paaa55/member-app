@@ -324,8 +324,8 @@ export default function BranchMap({
     <div
       className={`tj-mapbox-container relative w-full overflow-hidden rounded-[20px] border-2 border-[#04A148]/22 bg-[#E8F3EC] shadow-[0_10px_28px_-6px_rgba(2,86,37,0.18)] transition-[height] duration-300 ${
         isExpanded
-          ? 'h-[62dvh] min-h-[400px]'
-          : 'h-[45dvh] min-h-[320px] max-h-[420px]'
+          ? 'h-[68dvh] min-h-[440px]'
+          : 'h-[52dvh] min-h-[360px] max-h-[480px]'
       }`}
     >
       {/* Mapbox Canvas Container */}

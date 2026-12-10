@@ -167,7 +167,11 @@ export default function BranchSearchFilter({
       {/* Quiet Single-Line Results Header */}
       <div className="flex items-center justify-between gap-2 px-1 pt-0.5">
         <span className="text-xs font-extrabold text-[#0C2918]">
-          พบ {matchedCount} สาขา
+          {!isAllActive && !searchQuery
+            ? hasUserLocation
+              ? `${matchedCount} สาขาที่ใกล้ที่สุด`
+              : `แสดง ${matchedCount} สาขา`
+            : `พบ ${matchedCount} สาขา`}
         </span>
 
         {hasUserLocation && (

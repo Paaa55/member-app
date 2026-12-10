@@ -16,6 +16,9 @@ import BranchSearchFilter from './BranchSearchFilter';
 import BranchList from './BranchList';
 import BranchDetailSheet from './BranchDetailSheet';
 
+const NEARBY_LIMIT = 5;
+const MATRIX_CANDIDATE_LIMIT = 15;
+
 interface NearbyBranchesViewProps {
   /**
    * When true, renders directly inside the main LINE MINI App dashboard shell
@@ -75,11 +78,29 @@ export default function NearbyBranchesView({
     return () => controller.abort();
   }, [loadBranches]);
 
-  // Fetch real road driving distances via Mapbox Matrix API whenever location & branches are ready
+  // Pre-filter closest candidates with Haversine (up to 15), then fetch real driving distances via Mapbox Matrix API
   useEffect(() => {
     if (!location || rawBranches.length === 0) {
       return;
     }
+
+    const candidates = [...rawBranches]
+      .sort((a, b) => {
+        const distA = calculateHaversineDistanceMeters(
+          location.latitude,
+          location.longitude,
+          a.latitude,
+          a.longitude,
+        );
+        const distB = calculateHaversineDistanceMeters(
+          location.latitude,
+          location.longitude,
+          b.latitude,
+          b.longitude,
+        );
+        return distA - distB;
+      })
+      .slice(0, MATRIX_CANDIDATE_LIMIT);
 
     const controller = new AbortController();
     queueMicrotask(() => {
@@ -88,7 +109,7 @@ export default function NearbyBranchesView({
       }
     });
 
-    fetchDrivingDistances(location, rawBranches, controller.signal)
+    fetchDrivingDistances(location, candidates, controller.signal)
       .then((metrics) => {
         if (!controller.signal.aborted) {
           setDrivingMetrics(metrics);
@@ -165,13 +186,23 @@ export default function NearbyBranchesView({
       : [...branchesWithDistance];
 
     if (sortMode === 'distance' && location) {
-      filtered.sort(
-        (a, b) =>
+      filtered.sort((a, b) => {
+        if (a.distanceSource !== b.distanceSource) {
+          if (a.distanceSource === 'driving') return -1;
+          if (b.distanceSource === 'driving') return 1;
+        }
+        return (
           (a.distanceMeters ?? Number.POSITIVE_INFINITY) -
-          (b.distanceMeters ?? Number.POSITIVE_INFINITY),
-      );
+          (b.distanceMeters ?? Number.POSITIVE_INFINITY)
+        );
+      });
     } else {
       filtered.sort((a, b) => a.branchCode.localeCompare(b.branchCode, 'th'));
+    }
+
+    // In "Nearby" mode without a search filter, show only the top 5 nearest branches
+    if (sortMode === 'distance' && !keyword) {
+      return filtered.slice(0, NEARBY_LIMIT);
     }
 
     return filtered;
