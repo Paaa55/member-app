@@ -1,16 +1,18 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import {
   CATALOG_20_CATEGORIES,
   CATALOG_20_PRODUCTS,
   Catalog20CategoryId,
+  getCatalogDiscountPercent,
 } from '@/data/retail/products20Catalog';
 import { TUENJAI_COMPANY_INFO } from '@/data/retail/company';
 import { RETAIL_ROUTES } from '@/lib/routes';
 import {
+  IconChevronRight,
   IconClose,
   IconPin,
   IconSearch,
@@ -18,9 +20,36 @@ import {
   IconShoppingCart,
 } from '@/components/ui/Icons';
 
+type PriceBandId = 'all' | 'under50' | 'mid' | 'over100' | 'promo';
+type SortOption = 'featured' | 'price-asc' | 'price-desc';
+
+const VALID_CATEGORY_IDS = new Set<Catalog20CategoryId>(
+  CATALOG_20_CATEGORIES.map((c) => c.id),
+);
+
+const PRICE_BANDS: { id: PriceBandId; label: string }[] = [
+  { id: 'all', label: 'ทุกราคา' },
+  { id: 'under50', label: '฿20 – ฿50' },
+  { id: 'mid', label: '฿51 – ฿100' },
+  { id: 'over100', label: '฿100 ขึ้นไป' },
+  { id: 'promo', label: 'กำลังลดราคา' },
+];
+
 export default function ProductsCatalogView() {
   const [selectedCategory, setSelectedCategory] = useState<Catalog20CategoryId>('all');
+  const [priceBand, setPriceBand] = useState<PriceBandId>('all');
+  const [sortBy, setSortBy] = useState<SortOption>('featured');
   const [keyword, setKeyword] = useState('');
+
+  // Read optional ?category=... query param on client mount (keeps page static-friendly)
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    const cat = params.get('category') as Catalog20CategoryId | null;
+    if (cat && VALID_CATEGORY_IDS.has(cat)) {
+      queueMicrotask(() => setSelectedCategory(cat));
+    }
+  }, []);
 
   const categoryCounts = useMemo(() => {
     const counts: Record<Catalog20CategoryId, number> = {
@@ -40,9 +69,19 @@ export default function ProductsCatalogView() {
 
   const filteredProducts = useMemo(() => {
     const q = keyword.trim().toLowerCase();
-    return CATALOG_20_PRODUCTS.filter((item) => {
-      const matchCategory = selectedCategory === 'all' || item.categoryId === selectedCategory;
-      if (!matchCategory) return false;
+    const list = CATALOG_20_PRODUCTS.filter((item) => {
+      if (selectedCategory !== 'all' && item.categoryId !== selectedCategory) return false;
+
+      if (priceBand === 'under50' && item.price > 50) return false;
+      if (priceBand === 'mid' && (item.price <= 50 || item.price > 100)) return false;
+      if (priceBand === 'over100' && item.price <= 100) return false;
+      if (
+        priceBand === 'promo' &&
+        !(typeof item.originalPrice === 'number' && item.originalPrice > item.price)
+      ) {
+        return false;
+      }
+
       if (!q) return true;
       return (
         item.name.toLowerCase().includes(q) ||
@@ -50,25 +89,41 @@ export default function ProductsCatalogView() {
         item.sku.toLowerCase().includes(q)
       );
     });
-  }, [selectedCategory, keyword]);
+
+    if (sortBy === 'price-asc') {
+      return [...list].sort((a, b) => a.price - b.price);
+    }
+    if (sortBy === 'price-desc') {
+      return [...list].sort((a, b) => b.price - a.price);
+    }
+    return list;
+  }, [selectedCategory, priceBand, sortBy, keyword]);
 
   const activeCategoryObj =
     CATALOG_20_CATEGORIES.find((cat) => cat.id === selectedCategory) ?? CATALOG_20_CATEGORIES[0];
 
+  const resetAllFilters = () => {
+    setSelectedCategory('all');
+    setPriceBand('all');
+    setSortBy('featured');
+    setKeyword('');
+  };
+
   return (
-    <main className="flex-1 bg-[#F8FAF9] text-[#112418]">
-      {/* Storefront Header Banner: ร้านทุกอย่าง 20 */}
-      <section className="bg-white border-b border-[#E3ECE6]">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-5 sm:py-7">
-          <nav aria-label="Breadcrumb" className="text-xs font-semibold text-[#5A7264] mb-3">
+    <main className="flex-1 bg-[#F7FAF8] text-[#112418]">
+      {/* Storefront Header Banner: Mixed-Price Retail Catalog */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#06381D] via-[#045228] to-[#027A36] text-white">
+        <div className="absolute inset-0 tj-card-mesh opacity-20 pointer-events-none" aria-hidden="true" />
+        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+          <nav aria-label="Breadcrumb" className="text-xs font-semibold text-emerald-200/90 mb-3">
             <ol className="flex items-center gap-1.5">
               <li>
-                <Link href={RETAIL_ROUTES.HOME} className="hover:text-[#027A36] transition">
+                <Link href={RETAIL_ROUTES.HOME} className="hover:text-white transition">
                   หน้าแรก
                 </Link>
               </li>
               <li aria-hidden="true">/</li>
-              <li aria-current="page" className="text-[#027A36] font-bold">
+              <li aria-current="page" className="text-[#FFF08A] font-bold">
                 สินค้า
               </li>
             </ol>
@@ -77,18 +132,18 @@ export default function ProductsCatalogView() {
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="space-y-1.5">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center rounded-full bg-[#E61E2A] px-3 py-0.5 text-xs font-black text-[#FFF08A] tracking-wide shadow-xs">
-                  ทุกอย่าง 20 บาท
+                <span className="inline-flex items-center rounded-full bg-[#FFF08A] px-3 py-0.5 text-xs font-black text-[#062E18] shadow-xs">
+                  ราคาเริ่มต้น ฿20 – ฿199
                 </span>
-                <span className="inline-flex items-center rounded-full bg-[#FEF3C7] border border-[#FDE68A] px-2.5 py-0.5 text-[11px] font-extrabold text-[#92400E]">
+                <span className="inline-flex items-center rounded-full bg-white/15 border border-white/25 px-2.5 py-0.5 text-[11px] font-bold text-white">
                   DEMO CATALOG
                 </span>
               </div>
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0C2918] tracking-tight">
-                แคตตาล็อกสินค้าร้านทุกอย่าง 20
+              <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
+                แคตตาล็อกสินค้าเตือนใจ
               </h1>
-              <p className="text-xs sm:text-sm text-[#4A6254]">
-                รวมของใช้จำเป็นในชีวิตประจำวัน แบ่งตามหมวดหมู่ ราคาเดียว 20 บาททุกชิ้น (ข้อมูลตัวอย่าง · ระบบสั่งซื้อออนไลน์ยังไม่เปิดให้บริการ)
+              <p className="text-xs sm:text-sm text-emerald-100/90 max-w-2xl">
+                คัดสรรของใช้ในบ้าน เครื่องครัว จัดเก็บ เครื่องเขียน และอุปกรณ์ช่าง หลากหลายราคาคุ้มค่า — กดที่สินค้าเพื่อดูรายละเอียดครบถ้วน
               </p>
             </div>
 
@@ -99,18 +154,18 @@ export default function ProductsCatalogView() {
                 disabled
                 aria-disabled="true"
                 title="ระบบตะกร้าสินค้าออนไลน์ยังไม่เปิดให้บริการ"
-                className="inline-flex items-center gap-2 rounded-xl border border-[#D4DFD8] bg-[#EFF4F1] px-4 py-2.5 text-xs sm:text-sm font-bold text-[#7C8F84] cursor-not-allowed select-none opacity-80"
+                className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/12 px-4 py-2.5 text-xs sm:text-sm font-bold text-white/70 cursor-not-allowed select-none backdrop-blur-xs"
               >
                 <IconShoppingCart className="w-4 h-4 shrink-0" />
                 <span>ตะกร้าสินค้า</span>
-                <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[#D7E2DC] px-1.5 text-[11px] font-extrabold text-[#62756B]">
+                <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-white/20 px-1.5 text-[11px] font-extrabold text-white/80">
                   0
                 </span>
-                <span className="rounded bg-[#E2EAE5] px-1.5 py-0.5 text-[10px] font-bold text-[#6E8277]">
+                <span className="rounded bg-black/25 px-1.5 py-0.5 text-[10px] font-bold text-[#FFF08A]/90">
                   เร็ว ๆ นี้
                 </span>
               </button>
-              <span className="text-[11px] text-[#6D8176]">
+              <span className="text-[11px] text-emerald-200/80">
                 ปุ่มซื้อและตะกร้าปิดใช้งานชั่วคราว (Preview Only)
               </span>
             </div>
@@ -118,17 +173,17 @@ export default function ProductsCatalogView() {
         </div>
       </section>
 
-      {/* Sticky Category Filter & Quick Catalog Search */}
+      {/* Sticky Category + Price Band Filter Bar */}
       <section
         aria-label="หมวดหมู่สินค้าและตัวกรอง"
-        className="sticky top-[68px] lg:top-[72px] z-30 bg-white/95 backdrop-blur-xs border-b border-[#E5EEE8]"
+        className="sticky top-[68px] lg:top-[72px] z-30 bg-white/95 backdrop-blur-xs border-b border-[#E5EEE8] shadow-[0_2px_10px_rgba(12,41,24,0.03)]"
       >
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3 space-y-3">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3 space-y-2.5">
+          {/* Row 1: Category Tabs + Search */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-            {/* Horizontal Scrollable Category Pills */}
             <div
               role="tablist"
-              aria-label="หมวดหมู่สินค้าร้านทุกอย่าง 20"
+              aria-label="หมวดหมู่สินค้าเตือนใจ"
               className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 no-scrollbar"
             >
               {CATALOG_20_CATEGORIES.map((category) => {
@@ -159,7 +214,6 @@ export default function ProductsCatalogView() {
               })}
             </div>
 
-            {/* Quick Local Filter Input */}
             <div className="relative w-full sm:w-64 shrink-0">
               <span className="pointer-events-none absolute inset-y-0 left-3 flex items-center text-[#027A36]">
                 <IconSearch className="w-3.5 h-3.5" />
@@ -168,8 +222,8 @@ export default function ProductsCatalogView() {
                 type="search"
                 value={keyword}
                 onChange={(e) => setKeyword(e.target.value)}
-                placeholder="กรองชื่อสินค้าตัวอย่าง..."
-                aria-label="กรองสินค้าตัวอย่างในหน้านี้"
+                placeholder="ค้นหาชื่อสินค้า รหัส หรือหมวดหมู่..."
+                aria-label="ค้นหาสินค้าตัวอย่างในหน้านี้"
                 className="w-full h-9 rounded-full border border-[#D4E2DA] bg-[#F7FAF8] pl-8 pr-8 text-xs font-medium text-[#0C2918] placeholder:text-[#6E8477] focus:border-[#04A148] focus:bg-white focus:outline-none transition"
               />
               {keyword && (
@@ -184,11 +238,53 @@ export default function ProductsCatalogView() {
               )}
             </div>
           </div>
+
+          {/* Row 2: Price Range Chips + Sort */}
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#EFF5F1]">
+            <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+              <span className="text-[11px] font-bold text-[#5A7264] shrink-0 mr-1">ช่วงราคา:</span>
+              {PRICE_BANDS.map((band) => {
+                const active = priceBand === band.id;
+                return (
+                  <button
+                    key={band.id}
+                    type="button"
+                    onClick={() => setPriceBand(band.id)}
+                    className={`whitespace-nowrap rounded-lg px-2.5 py-1 text-[11px] font-bold transition shrink-0 ${
+                      active
+                        ? band.id === 'promo'
+                          ? 'bg-[#E61E2A] text-white'
+                          : 'bg-[#0C2918] text-white'
+                        : 'bg-[#F4F8F5] text-[#455E50] hover:bg-[#E7F3EC]'
+                    }`}
+                  >
+                    {band.label}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="flex items-center gap-1.5 text-[11px] shrink-0">
+              <label htmlFor="catalog-sort" className="font-bold text-[#5A7264]">
+                เรียงตาม:
+              </label>
+              <select
+                id="catalog-sort"
+                value={sortBy}
+                onChange={(e) => setSortBy(e.target.value as SortOption)}
+                className="rounded-lg border border-[#D4E2DA] bg-white px-2.5 py-1 text-[11px] font-bold text-[#0C2918] focus:border-[#04A148] focus:outline-none"
+              >
+                <option value="featured">แนะนำ</option>
+                <option value="price-asc">ราคาต่ำ → สูง</option>
+                <option value="price-desc">ราคาสูง → ต่ำ</option>
+              </select>
+            </div>
+          </div>
         </div>
       </section>
 
       {/* Catalog Grid */}
-      <section aria-label="รายการสินค้าทุกอย่าง 20 บาท" className="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+      <section aria-label="รายการสินค้าเตือนใจ" className="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
           <div className="flex items-center gap-2">
             <h2 className="text-base sm:text-lg font-extrabold text-[#0C2918]">
@@ -199,24 +295,21 @@ export default function ProductsCatalogView() {
             </span>
           </div>
           <p className="text-[11px] font-semibold text-[#60766A]">
-            ราคาเดียว ฿20 ทุกชิ้น (สินค้าตัวอย่าง DEMO)
+            กดที่สินค้าเพื่อดูรายละเอียด สเปก และแต้มสมาชิก TJ Member
           </p>
         </div>
 
         {filteredProducts.length === 0 ? (
           <div className="rounded-2xl border border-[#DFEAE3] bg-white px-6 py-12 text-center space-y-3">
             <p className="text-sm font-extrabold text-[#0C2918]">
-              ไม่พบสินค้าตัวอย่างที่ตรงกับ &ldquo;{keyword}&rdquo;
+              ไม่พบสินค้าที่ตรงกับเงื่อนไขที่เลือก
             </p>
             <p className="text-xs text-[#5A7063]">
-              ลองล้างคำกรองหรือเลือกหมวดหมู่อื่นเพื่อดูสินค้าทุกอย่าง 20 บาททั้งหมด
+              ลองล้างตัวกรองราคาหรือเลือกดูสินค้าทุกหมวดหมู่
             </p>
             <button
               type="button"
-              onClick={() => {
-                setKeyword('');
-                setSelectedCategory('all');
-              }}
+              onClick={resetAllFilters}
               className="inline-flex items-center justify-center rounded-full bg-[#027A36] px-4 py-2 text-xs font-bold text-white hover:bg-[#025625] transition"
             >
               แสดงสินค้าทั้งหมด
@@ -224,90 +317,122 @@ export default function ProductsCatalogView() {
           </div>
         ) : (
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-5">
-            {filteredProducts.map((product) => (
-              <article
-                key={product.id}
-                className="group flex flex-col rounded-2xl border border-[#E2ECE6] bg-white overflow-hidden shadow-[0_2px_10px_rgba(12,41,24,0.04)] hover:border-[#B6DAC5] transition"
-              >
-                {/* 1:1 Product Image */}
-                <div className="relative aspect-square bg-[#F6FAF7] overflow-hidden">
-                  <Image
-                    src={product.image}
-                    alt={product.imageAlt}
-                    fill
-                    unoptimized
-                    sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-                    className="object-contain p-2.5 transition-transform duration-300 group-hover:scale-[1.03]"
-                  />
+            {filteredProducts.map((product) => {
+              const discountPercent = getCatalogDiscountPercent(product);
+              const detailHref = `/products/${product.slug}`;
 
-                  {/* Top-Left DEMO Tag */}
-                  <span className="absolute top-2.5 left-2.5 rounded-md bg-white/95 border border-[#DCE6E0] px-1.5 py-0.5 text-[10px] font-extrabold text-[#4E6458] shadow-2xs">
-                    DEMO
-                  </span>
+              return (
+                <article
+                  key={product.id}
+                  className="group flex flex-col rounded-2xl border border-[#E2ECE6] bg-white overflow-hidden shadow-[0_2px_12px_rgba(12,41,24,0.04)] hover:border-[#04A148]/50 hover:shadow-[0_12px_26px_rgba(4,161,72,0.11)] transition"
+                >
+                  {/* Clickable 1:1 Product Image -> /products/[slug] */}
+                  <Link
+                    href={detailHref}
+                    className="relative block aspect-square bg-[#F6FAF7] overflow-hidden"
+                    aria-label={`ดูรายละเอียด ${product.name}`}
+                  >
+                    <Image
+                      src={product.image}
+                      alt={product.imageAlt}
+                      fill
+                      unoptimized
+                      sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                      className="object-contain p-3 transition-transform duration-300 group-hover:scale-[1.05]"
+                    />
 
-                  {/* Optional Promo Tag (Bottom-Left) */}
-                  {product.badge && (
-                    <span className="absolute bottom-2.5 left-2.5 rounded-full bg-[#027A36] px-2.5 py-0.5 text-[10px] font-extrabold text-white shadow-xs">
-                      {product.badge}
+                    {/* Top-Left DEMO Tag */}
+                    <span className="absolute top-2.5 left-2.5 rounded-md bg-white/95 border border-[#DCE6E0] px-1.5 py-0.5 text-[10px] font-extrabold text-[#4E6458] shadow-2xs">
+                      DEMO
                     </span>
-                  )}
-                </div>
 
-                {/* Product Body */}
-                <div className="flex flex-1 flex-col p-3 sm:p-3.5">
-                  <span className="text-[10px] font-bold text-[#027A36]">
-                    {product.categoryName}
-                  </span>
-
-                  <h3 className="mt-1 text-xs sm:text-sm font-bold text-[#0C2918] leading-snug line-clamp-2 min-h-[2.3rem] sm:min-h-[2.6rem]">
-                    {product.name}
-                  </h3>
-
-                  <p className="mt-1 text-[11px] text-[#6B8074]">
-                    {product.unitLabel} · <span className="font-mono text-[10px]">{product.sku}</span>
-                  </p>
-
-                  {/* Price Row */}
-                  <div className="mt-2.5 flex items-baseline justify-between gap-1 pt-2 border-t border-[#EFF5F1]">
-                    <div className="flex items-baseline gap-1">
-                      <span className="text-lg sm:text-xl font-black text-[#E61E2A] leading-none">
-                        ฿{product.price}
+                    {/* Top-Right Discount Badge */}
+                    {discountPercent !== null && (
+                      <span className="absolute top-2.5 right-2.5 rounded-md bg-[#E61E2A] px-2 py-0.5 text-[10px] font-black text-white shadow-xs tabular-nums">
+                        -{discountPercent}%
                       </span>
-                      <span className="text-[10px] font-semibold text-[#6E8277]">
-                        / {product.unitLabel}
+                    )}
+
+                    {/* Optional Promo Tag (Bottom-Left) */}
+                    {product.badge && (
+                      <span className="absolute bottom-2.5 left-2.5 rounded-full bg-[#027A36] px-2.5 py-0.5 text-[10px] font-extrabold text-white shadow-xs">
+                        {product.badge}
+                      </span>
+                    )}
+                  </Link>
+
+                  {/* Product Body */}
+                  <div className="flex flex-1 flex-col p-3 sm:p-3.5">
+                    <div className="flex items-center justify-between gap-1">
+                      <span className="text-[10px] font-bold text-[#027A36] truncate">
+                        {product.categoryName}
+                      </span>
+                      <span className="font-mono text-[10px] text-[#809488] shrink-0">
+                        {product.sku}
                       </span>
                     </div>
-                  </div>
 
-                  {/* Disabled E-Commerce Actions: Add to Cart + Buy Now */}
-                  <div className="mt-3 grid grid-cols-5 gap-1.5">
-                    <button
-                      type="button"
-                      disabled
-                      aria-disabled="true"
-                      aria-label={`เพิ่ม ${product.name} ลงตะกร้า (ยังไม่เปิดใช้งาน)`}
-                      title="ระบบตะกร้าสินค้ายังไม่เปิดให้บริการ"
-                      className="col-span-2 inline-flex items-center justify-center gap-1 rounded-xl border border-[#D4DFD8] bg-[#F2F6F4] py-2 px-2 text-[11px] font-bold text-[#8A9C92] cursor-not-allowed select-none"
-                    >
-                      <IconShoppingCart className="w-3.5 h-3.5 shrink-0" />
-                      <span className="hidden sm:inline">ตะกร้า</span>
-                    </button>
+                    <Link href={detailHref} className="mt-1 block">
+                      <h3 className="text-xs sm:text-sm font-bold text-[#0C2918] group-hover:text-[#027A36] leading-snug line-clamp-2 min-h-[2.3rem] sm:min-h-[2.6rem] transition">
+                        {product.name}
+                      </h3>
+                    </Link>
 
-                    <button
-                      type="button"
-                      disabled
-                      aria-disabled="true"
-                      aria-label={`ซื้อ ${product.name} (ยังไม่เปิดใช้งาน)`}
-                      title="ระบบสั่งซื้อออนไลน์ยังไม่เปิดให้บริการ"
-                      className="col-span-3 inline-flex items-center justify-center gap-1 rounded-xl bg-[#D7E2DC] py-2 px-2.5 text-[11px] sm:text-xs font-extrabold text-[#6E8177] cursor-not-allowed select-none"
-                    >
-                      <IconShoppingBag className="w-3.5 h-3.5 shrink-0" />
-                      <span>ซื้อเลย</span>
-                    </button>
+                    <p className="mt-1 text-[11px] text-[#6B8074]">{product.unitLabel}</p>
+
+                    {/* Mixed Price Row + Detail Link */}
+                    <div className="mt-2.5 flex items-baseline justify-between gap-1 pt-2 border-t border-[#EFF5F1]">
+                      <div className="flex items-baseline gap-1.5">
+                        <span className="text-lg sm:text-xl font-black text-[#E61E2A] tabular-nums leading-none">
+                          ฿{product.price.toLocaleString('th-TH')}
+                        </span>
+                        {typeof product.originalPrice === 'number' &&
+                          product.originalPrice > product.price && (
+                            <span className="text-[11px] text-[#8FA197] line-through tabular-nums">
+                              ฿{product.originalPrice.toLocaleString('th-TH')}
+                            </span>
+                          )}
+                      </div>
+
+                      <Link
+                        href={detailHref}
+                        className="inline-flex items-center gap-0.5 text-[11px] font-bold text-[#027A36] hover:underline shrink-0"
+                      >
+                        <span>รายละเอียด</span>
+                        <IconChevronRight className="w-3 h-3" />
+                      </Link>
+                    </div>
+
+                    {/* Disabled E-Commerce Actions: Add to Cart + Buy Now */}
+                    <div className="mt-3 grid grid-cols-5 gap-1.5">
+                      <button
+                        type="button"
+                        disabled
+                        aria-disabled="true"
+                        aria-label={`เพิ่ม ${product.name} ลงตะกร้า (ยังไม่เปิดใช้งาน)`}
+                        title="ระบบตะกร้าสินค้ายังไม่เปิดให้บริการ"
+                        className="col-span-2 inline-flex items-center justify-center gap-1 rounded-xl border border-[#D4DFD8] bg-[#F2F6F4] py-2 px-2 text-[11px] font-bold text-[#8A9C92] cursor-not-allowed select-none"
+                      >
+                        <IconShoppingCart className="w-3.5 h-3.5 shrink-0" />
+                        <span className="hidden sm:inline">ตะกร้า</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        disabled
+                        aria-disabled="true"
+                        aria-label={`ซื้อ ${product.name} (ยังไม่เปิดใช้งาน)`}
+                        title="ระบบสั่งซื้อออนไลน์ยังไม่เปิดให้บริการ"
+                        className="col-span-3 inline-flex items-center justify-center gap-1 rounded-xl bg-[#D7E2DC] py-2 px-2.5 text-[11px] sm:text-xs font-extrabold text-[#6E8177] cursor-not-allowed select-none"
+                      >
+                        <IconShoppingBag className="w-3.5 h-3.5 shrink-0" />
+                        <span>ซื้อเลย</span>
+                      </button>
+                    </div>
                   </div>
-                </div>
-              </article>
-            ))}
+                </article>
+              );
+            })}
           </div>
         )}
 

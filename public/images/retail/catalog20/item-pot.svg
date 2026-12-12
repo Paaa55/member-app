@@ -10,9 +10,4 @@
       <rect x="116" y="182" width="168" height="24" rx="10" fill="#FFFFFF" stroke="#04A148" stroke-width="6"/>
       <path d="M130 206 H270 L254 286 H146 Z" fill="#F8FAFC" stroke="#04A148" stroke-width="6" stroke-linejoin="round"/>
       <rect x="128" y="288" width="144" height="16" rx="8" fill="#DCFCE7" stroke="#04A148" stroke-width="5"/>
-    
-  <g transform="translate(292, 22)">
-    <rect width="84" height="36" rx="18" fill="#E61E2A"/>
-    <text x="42" y="24" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="900" fill="#FFF08A">20฿</text>
-  </g>
 </svg>

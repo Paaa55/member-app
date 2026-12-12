@@ -1,6 +1,5 @@
 import Image from 'next/image';
 import tuenjaiLogo from '@/public/images/brand/tuenjai-logo.png';
-import tuenjaiIcon from '@/public/images/brand/tuenjai-icon.png';
 
 type TuenjaiLogoVariant = 'hero' | 'card' | 'header' | 'badge' | 'icon';
 
@@ -63,28 +62,28 @@ export default function TuenjaiLogo({
   if (variant === 'icon') {
     return (
       <div
-        className={`inline-flex aspect-square items-center justify-center overflow-hidden rounded-xl bg-[#04A148] shadow-sm ring-1 ring-[#04A148]/20 ${className}`}
+        className={`inline-flex aspect-square items-center justify-center overflow-hidden rounded-xl bg-[#04A148] p-1 shadow-sm ring-1 ring-[#04A148]/25 ${className}`}
       >
         <Image
-          src={tuenjaiIcon}
+          src={tuenjaiLogo}
           alt="เตือนใจ"
           priority={priority}
-          className="h-full w-full object-cover select-none"
+          className="h-full w-full object-contain select-none"
         />
       </div>
     );
   }
 
-  // Default: 'header'
+  // Default: 'header' — exact 1:1 square brand emblem (width === height)
   return (
     <div
-      className={`inline-flex items-center rounded-xl bg-[#04A148] px-2 py-1 shadow-[0_4px_12px_rgba(4,161,72,0.22)] ring-1 ring-[#04A148]/20 ${className}`}
+      className={`inline-flex h-11 w-11 aspect-square shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[#04A148] p-1.5 shadow-[0_6px_16px_rgba(4,161,72,0.26)] ring-1 ring-[#04A148]/25 ${className}`}
     >
       <Image
         src={tuenjaiLogo}
         alt="เตือนใจ ครบดี ถูกดี คู่ชุมชน"
         priority={priority}
-        className="h-7 w-auto object-contain select-none"
+        className="h-full w-full object-contain select-none"
       />
     </div>
   );

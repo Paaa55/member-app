@@ -215,7 +215,7 @@ export default function RetailHeader() {
                   onClick={() => setSearchOpen(false)}
                   className="font-bold text-[#027A36] underline"
                 >
-                  สินค้าทุกอย่าง 20
+                  แคตตาล็อกสินค้าทั้งหมด
                 </Link>{' '}
                 หรือ{' '}
                 <Link

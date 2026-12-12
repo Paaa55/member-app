@@ -1,14 +1,17 @@
-/* eslint-disable @next/next/no-img-element */
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
-import { calculateDiscountPercent, Product } from '@/types/retail';
+import {
+  Catalog20Product,
+  getCatalogDiscountPercent,
+} from '@/data/retail/products20Catalog';
 import { RETAIL_ROUTES } from '@/lib/routes';
-import { IconArrowLeft, IconChevronRight } from '@/components/ui/Icons';
+import { IconArrowLeft, IconChevronRight, IconSparkle } from '@/components/ui/Icons';
 
 interface NewTryProductsSectionProps {
-  products: Product[];
+  products: Catalog20Product[];
 }
 
 export default function NewTryProductsSection({ products }: NewTryProductsSectionProps) {
@@ -24,85 +27,95 @@ export default function NewTryProductsSection({ products }: NewTryProductsSectio
     <section
       id="new-arrivals"
       aria-labelledby="new-arrivals-heading"
-      className="bg-white py-9 sm:py-12 scroll-mt-24"
+      className="bg-white py-10 sm:py-13 scroll-mt-24 tj-scroll-reveal"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        {/* Clean Section Heading */}
-        <div className="flex items-baseline justify-between gap-4 pb-3 mb-5 border-b border-[#E7EFEA]">
-          <div className="flex items-baseline gap-2.5">
+        {/* Elevated Retail Section Heading */}
+        <div className="flex flex-wrap items-end justify-between gap-4 pb-4 mb-6 border-b border-[#E5EFE9]">
+          <div className="space-y-1">
+            <span className="inline-flex items-center gap-1 rounded-full bg-[#E9F7EF] px-2.5 py-0.5 text-[10px] font-extrabold tracking-wide uppercase text-[#027A36]">
+              <IconSparkle className="w-3 h-3" />
+              <span>FEATURED CATALOG · DEMO</span>
+            </span>
             <h2
               id="new-arrivals-heading"
-              className="text-lg sm:text-xl font-extrabold text-[#027A36] tracking-tight"
+              className="text-xl sm:text-2xl font-extrabold text-[#0C2918] tracking-tight"
             >
-              มีอะไรใหม่ อยากให้ลอง
+              มีอะไรใหม่ อยากให้ลอง <span className="text-[#027A36]">หลากหลายราคา</span>
             </h2>
-            <span className="text-[11px] font-semibold text-[#687E71]">
-              (ตัวอย่างสินค้า DEMO)
-            </span>
           </div>
 
           <Link
-            href={RETAIL_ROUTES.PROMOTIONS}
-            className="inline-flex items-center gap-0.5 text-xs font-bold text-[#5A6E62] hover:text-[#027A36] transition shrink-0"
+            href={RETAIL_ROUTES.PRODUCTS}
+            className="inline-flex items-center gap-1 rounded-full border border-[#CBE4D5] bg-[#F5FBF7] hover:bg-[#027A36] hover:text-white hover:border-[#027A36] px-4 py-1.5 text-xs font-bold text-[#027A36] transition shrink-0"
           >
-            <span>ดูทั้งหมด</span>
+            <span>ดูสินค้าทั้งหมด ({products.length})</span>
             <IconChevronRight className="w-3.5 h-3.5" />
           </Link>
         </div>
 
-        {/* 4-Column Square Visual Product Showcase with Clean Prev/Next Carousel Controls */}
+        {/* 4-Column Clickable Mixed-Price Product Cards -> /products/[slug] */}
         <div className="relative">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
             {currentProducts.map((product) => {
-              const discount = calculateDiscountPercent(
-                product.originalPrice,
-                product.promoPrice,
-              );
-              const displayPrice = product.promoPrice ?? product.price;
+              const discount = getCatalogDiscountPercent(product);
               const hasPromo =
+                discount !== null &&
                 typeof product.originalPrice === 'number' &&
-                typeof product.promoPrice === 'number' &&
-                product.promoPrice < product.originalPrice;
+                product.originalPrice > product.price;
 
               return (
-                <article key={product.id} className="group flex flex-col">
-                  <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-[#F6F7F6] border border-[#EAEFEE]">
-                    <img
+                <Link
+                  key={product.id}
+                  href={`/products/${product.slug}`}
+                  className="group flex flex-col rounded-2xl border border-[#E4EEE8] bg-white overflow-hidden shadow-[0_3px_14px_rgba(12,41,24,0.04)] hover:border-[#04A148]/50 hover:-translate-y-1 hover:shadow-[0_14px_28px_rgba(4,161,72,0.12)] transition"
+                >
+                  <div className="relative aspect-square w-full overflow-hidden bg-[#F6FAF7]">
+                    <Image
                       src={product.image}
                       alt={product.imageAlt}
-                      width={400}
-                      height={400}
-                      loading="lazy"
-                      className="h-full w-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
+                      fill
+                      unoptimized
+                      sizes="(max-width: 1024px) 50vw, 25vw"
+                      className="object-contain p-3.5 group-hover:scale-[1.05] transition-transform duration-300"
                     />
+
                     {discount !== null ? (
-                      <span className="absolute top-2.5 left-2.5 rounded bg-[#E61E2A] px-2 py-0.5 text-[11px] font-black text-white tabular-nums">
+                      <span className="absolute top-2.5 left-2.5 rounded-md bg-[#E61E2A] px-2 py-0.5 text-[11px] font-black text-white shadow-xs tabular-nums">
                         -{discount}%
                       </span>
                     ) : (
-                      product.promoBadge && (
-                        <span className="absolute top-2.5 left-2.5 rounded bg-[#027A36] px-2 py-0.5 text-[10px] font-extrabold text-white">
-                          {product.promoBadge}
+                      product.badge && (
+                        <span className="absolute top-2.5 left-2.5 rounded-md bg-[#027A36] px-2 py-0.5 text-[10px] font-extrabold text-white shadow-xs">
+                          {product.badge}
                         </span>
                       )
                     )}
+
+                    <span className="absolute top-2.5 right-2.5 rounded bg-white/95 border border-[#DCE6E0] px-1.5 py-0.5 text-[9px] font-extrabold text-[#536B5E]">
+                      DEMO
+                    </span>
                   </div>
 
-                  <div className="pt-3 space-y-1">
-                    <h3 className="text-sm font-extrabold text-[#0C2918] leading-snug line-clamp-2">
-                      {product.name}
-                    </h3>
-                    <p className="text-xs text-[#617569]">
-                      {product.categoryName} · {product.unitLabel}
-                    </p>
-                    {typeof displayPrice === 'number' && (
-                      <div className="pt-0.5 flex items-baseline gap-2">
+                  <div className="p-3.5 flex-1 flex flex-col justify-between gap-2">
+                    <div className="space-y-1">
+                      <span className="text-[10px] font-bold text-[#027A36]">
+                        {product.categoryName}
+                      </span>
+                      <h3 className="text-xs sm:text-sm font-extrabold text-[#0C2918] group-hover:text-[#027A36] leading-snug line-clamp-2 transition">
+                        {product.name}
+                      </h3>
+                      <p className="text-[11px] text-[#647B6E]">{product.unitLabel}</p>
+                    </div>
+
+                    <div className="pt-2 border-t border-[#EFF5F1] flex items-baseline justify-between gap-1">
+                      <div className="flex items-baseline gap-1.5">
                         <span
-                          className={`text-base font-black tabular-nums ${
+                          className={`text-base sm:text-lg font-black tabular-nums ${
                             hasPromo ? 'text-[#E61E2A]' : 'text-[#027A36]'
                           }`}
                         >
-                          ฿{displayPrice.toLocaleString('th-TH')}
+                          ฿{product.price.toLocaleString('th-TH')}
                         </span>
                         {hasPromo && typeof product.originalPrice === 'number' && (
                           <span className="text-xs text-gray-400 line-through tabular-nums">
@@ -110,9 +123,13 @@ export default function NewTryProductsSection({ products }: NewTryProductsSectio
                           </span>
                         )}
                       </div>
-                    )}
+                      <span className="inline-flex items-center gap-0.5 text-[11px] font-bold text-[#027A36] group-hover:translate-x-0.5 transition">
+                        <span>ดูสินค้า</span>
+                        <IconChevronRight className="w-3 h-3" />
+                      </span>
+                    </div>
                   </div>
-                </article>
+                </Link>
               );
             })}
           </div>
@@ -123,7 +140,7 @@ export default function NewTryProductsSection({ products }: NewTryProductsSectio
                 type="button"
                 onClick={handlePrev}
                 aria-label="สินค้าชุดก่อนหน้า"
-                className="hidden md:flex absolute -left-4 top-[36%] -translate-y-1/2 h-9 w-9 items-center justify-center rounded-full bg-white border border-[#D7E4DC] text-[#0C2918] shadow-md hover:border-[#04A148] hover:text-[#027A36] transition"
+                className="hidden md:flex absolute -left-4 top-[42%] -translate-y-1/2 h-10 w-10 items-center justify-center rounded-full bg-white border border-[#D7E4DC] text-[#0C2918] shadow-md hover:border-[#04A148] hover:text-[#027A36] transition"
               >
                 <IconArrowLeft className="w-4 h-4" />
               </button>
@@ -131,13 +148,12 @@ export default function NewTryProductsSection({ products }: NewTryProductsSectio
                 type="button"
                 onClick={handleNext}
                 aria-label="สินค้าชุดถัดไป"
-                className="hidden md:flex absolute -right-4 top-[36%] -translate-y-1/2 h-9 w-9 items-center justify-center rounded-full bg-white border border-[#D7E4DC] text-[#0C2918] shadow-md hover:border-[#04A148] hover:text-[#027A36] transition"
+                className="hidden md:flex absolute -right-4 top-[42%] -translate-y-1/2 h-10 w-10 items-center justify-center rounded-full bg-white border border-[#D7E4DC] text-[#0C2918] shadow-md hover:border-[#04A148] hover:text-[#027A36] transition"
               >
                 <IconChevronRight className="w-4 h-4" />
               </button>
 
-              {/* Mobile / Tablet Compact Page Dots */}
-              <div className="mt-5 flex items-center justify-center gap-2">
+              <div className="mt-6 flex items-center justify-center gap-2">
                 {Array.from({ length: totalPages }, (_, idx) => (
                   <button
                     key={idx}
@@ -146,7 +162,7 @@ export default function NewTryProductsSection({ products }: NewTryProductsSectio
                     onClick={() => setPage(idx)}
                     className={`h-2 rounded-full transition-all ${
                       idx === page
-                        ? 'w-6 bg-[#04A148]'
+                        ? 'w-7 bg-[#04A148]'
                         : 'w-2 bg-[#CFDCD4] hover:bg-[#82C39C]'
                     }`}
                   />

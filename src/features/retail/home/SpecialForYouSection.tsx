@@ -15,22 +15,27 @@ export default function SpecialForYouSection({ data }: SpecialForYouSectionProps
   return (
     <section
       aria-labelledby="special-for-you-heading"
-      className="bg-white py-9 sm:py-12"
+      className="bg-gradient-to-b from-[#F4FAF6] via-[#F9FCF9] to-white py-10 sm:py-13 tj-scroll-reveal"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        {/* Clean Section Heading Row */}
-        <div className="flex items-baseline justify-between gap-4 pb-3 mb-5 border-b border-[#E7EFEA]">
-          <h2
-            id="special-for-you-heading"
-            className="text-lg sm:text-xl font-extrabold text-[#027A36] tracking-tight"
-          >
-            พิเศษสำหรับคุณ
-          </h2>
+        {/* Elevated Section Heading Row */}
+        <div className="flex flex-wrap items-end justify-between gap-4 pb-4 mb-6 border-b border-[#E1EDE6]">
+          <div className="space-y-1">
+            <span className="inline-flex items-center rounded-full bg-[#FFE4E6] px-2.5 py-0.5 text-[10px] font-extrabold tracking-wide uppercase text-[#C81622]">
+              SPECIAL FOR YOU
+            </span>
+            <h2
+              id="special-for-you-heading"
+              className="text-xl sm:text-2xl font-extrabold text-[#0C2918] tracking-tight"
+            >
+              พิเศษสำหรับคุณ <span className="text-[#027A36]">คุ้มทุกวัน</span>
+            </h2>
+          </div>
           <Link
             href={RETAIL_ROUTES.PROMOTIONS}
-            className="inline-flex items-center gap-0.5 text-xs font-bold text-[#5A6E62] hover:text-[#027A36] transition shrink-0"
+            className="inline-flex items-center gap-1 rounded-full border border-[#CBE4D5] bg-white hover:bg-[#027A36] hover:text-white hover:border-[#027A36] px-4 py-1.5 text-xs font-bold text-[#027A36] transition shrink-0"
           >
-            <span>ดูทั้งหมด</span>
+            <span>ดูโปรโมชั่นทั้งหมด</span>
             <IconChevronRight className="w-3.5 h-3.5" />
           </Link>
         </div>

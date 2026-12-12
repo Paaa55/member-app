@@ -11,19 +11,24 @@ export default function DailyAndHotDealsSection() {
     <section
       id="hot-promotions"
       aria-label="โปรดีๆ มีให้ทุกวัน และ ลดอย่างแรง"
-      className="bg-white py-9 sm:py-12 scroll-mt-24"
+      className="bg-[#FAFDFB] py-10 sm:py-13 border-y border-[#E6EFE9] scroll-mt-24 tj-scroll-reveal"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-          {/* Left Column: โปรดีๆ มีให้ทุกวัน */}
-          <div>
-            <div className="flex items-baseline justify-between gap-4 pb-3 mb-4 border-b border-[#E7EFEA]">
-              <h2 className="text-lg sm:text-xl font-extrabold text-[#027A36] tracking-tight">
-                โปรดีๆ มีให้ทุกวัน
-              </h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-7">
+          {/* Left Panel: โปรดีๆ มีให้ทุกวัน */}
+          <div className="rounded-3xl border border-[#DCECE2] bg-white p-5 sm:p-6 shadow-[0_6px_24px_rgba(4,161,72,0.06)]">
+            <div className="flex items-center justify-between gap-4 pb-3.5 mb-4 border-b border-[#EAF3EE]">
+              <div className="space-y-0.5">
+                <span className="inline-block rounded-full bg-[#E9F7EF] px-2.5 py-0.5 text-[10px] font-extrabold text-[#027A36]">
+                  DAILY DEALS
+                </span>
+                <h2 className="text-lg sm:text-xl font-extrabold text-[#027A36] tracking-tight">
+                  โปรดีๆ มีให้ทุกวัน
+                </h2>
+              </div>
               <Link
                 href={RETAIL_ROUTES.PROMOTIONS}
-                className="inline-flex items-center gap-0.5 text-xs font-bold text-[#5A6E62] hover:text-[#027A36] transition shrink-0"
+                className="inline-flex items-center gap-0.5 rounded-full bg-[#F3FAF5] hover:bg-[#027A36] hover:text-white px-3 py-1 text-xs font-bold text-[#027A36] transition shrink-0"
               >
                 <span>ดูทั้งหมด</span>
                 <IconChevronRight className="w-3.5 h-3.5" />
@@ -31,14 +36,14 @@ export default function DailyAndHotDealsSection() {
             </div>
 
             <Link href={daily.href} className="group block space-y-3">
-              <div className="overflow-hidden rounded-xl border border-[#EAEFEE] shadow-[0_4px_16px_rgba(12,41,24,0.06)]">
+              <div className="overflow-hidden rounded-2xl border border-[#EAEFEE] shadow-[0_4px_16px_rgba(12,41,24,0.06)]">
                 <img
                   src={daily.image}
                   alt={daily.imageAlt}
                   width={640}
                   height={300}
                   loading="lazy"
-                  className="block w-full aspect-[640/300] object-cover group-hover:scale-[1.02] transition-transform duration-300"
+                  className="block w-full aspect-[640/300] object-cover group-hover:scale-[1.03] transition-transform duration-300"
                 />
               </div>
               <div className="space-y-0.5">
@@ -50,15 +55,20 @@ export default function DailyAndHotDealsSection() {
             </Link>
           </div>
 
-          {/* Right Column: ลดอย่างแรง */}
-          <div>
-            <div className="flex items-baseline justify-between gap-4 pb-3 mb-4 border-b border-[#E7EFEA]">
-              <h2 className="text-lg sm:text-xl font-extrabold text-[#E61E2A] tracking-tight">
-                ลดอย่างแรง
-              </h2>
+          {/* Right Panel: ลดอย่างแรง */}
+          <div className="rounded-3xl border border-[#F5D8DC] bg-gradient-to-b from-[#FFF8F8] to-white p-5 sm:p-6 shadow-[0_6px_24px_rgba(230,30,42,0.07)]">
+            <div className="flex items-center justify-between gap-4 pb-3.5 mb-4 border-b border-[#F7E2E4]">
+              <div className="space-y-0.5">
+                <span className="inline-block rounded-full bg-[#FFE4E6] px-2.5 py-0.5 text-[10px] font-extrabold text-[#C81622]">
+                  FLASH SAVINGS
+                </span>
+                <h2 className="text-lg sm:text-xl font-extrabold text-[#E61E2A] tracking-tight">
+                  ลดอย่างแรง
+                </h2>
+              </div>
               <Link
                 href={RETAIL_ROUTES.PROMOTIONS}
-                className="inline-flex items-center gap-0.5 text-xs font-bold text-[#5A6E62] hover:text-[#E61E2A] transition shrink-0"
+                className="inline-flex items-center gap-0.5 rounded-full bg-[#FFF1F2] hover:bg-[#E61E2A] hover:text-white px-3 py-1 text-xs font-bold text-[#E61E2A] transition shrink-0"
               >
                 <span>ดูทั้งหมด</span>
                 <IconChevronRight className="w-3.5 h-3.5" />
@@ -66,14 +76,14 @@ export default function DailyAndHotDealsSection() {
             </div>
 
             <Link href={hotDrop.href} className="group block space-y-3">
-              <div className="overflow-hidden rounded-xl border border-[#F3DCDE] shadow-[0_4px_16px_rgba(230,30,42,0.08)]">
+              <div className="overflow-hidden rounded-2xl border border-[#F3DCDE] shadow-[0_4px_16px_rgba(230,30,42,0.08)]">
                 <img
                   src={hotDrop.image}
                   alt={hotDrop.imageAlt}
                   width={640}
                   height={300}
                   loading="lazy"
-                  className="block w-full aspect-[640/300] object-cover group-hover:scale-[1.02] transition-transform duration-300"
+                  className="block w-full aspect-[640/300] object-cover group-hover:scale-[1.03] transition-transform duration-300"
                 />
               </div>
               <div className="space-y-0.5">
