@@ -266,6 +266,18 @@ export default function BranchMap({
   }, [isExpanded]);
 
   useEffect(() => {
+    const container = mapContainerRef.current;
+    const map = mapRef.current;
+    if (!container || !map || typeof ResizeObserver === 'undefined') return;
+
+    const observer = new ResizeObserver(() => {
+      map.resize();
+    });
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, [mapReady]);
+
+  useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
 
@@ -387,7 +399,11 @@ export default function BranchMap({
 
   if (!mapboxToken) {
     return (
-      <div className="relative flex h-[300px] w-full flex-col items-center justify-center rounded-[20px] border border-amber-200 bg-amber-50/90 px-5 text-center">
+      <div
+        className={`relative flex w-full flex-col items-center justify-center rounded-[20px] border border-amber-200 bg-amber-50/90 px-5 text-center ${
+          heightClassName ?? 'h-[300px]'
+        }`}
+      >
         <div className="mb-2.5 flex h-11 w-11 items-center justify-center rounded-2xl bg-amber-100 text-amber-700">
           <IconAlertTriangle className="h-5 w-5" />
         </div>

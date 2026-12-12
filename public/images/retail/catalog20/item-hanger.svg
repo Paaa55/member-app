@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <rect width="400" height="400" rx="28" fill="#EFF6FF"/>
+  <circle cx="200" cy="204" r="134" fill="#BFDBFE" opacity="0.38"/>
+  <ellipse cx="200" cy="326" rx="108" ry="16" fill="#0C2918" opacity="0.08"/>
+  
+      <path d="M200 102c0-18 24-22 24-4 0 12-16 14-24 22v12" fill="none" stroke="#334155" stroke-width="8" stroke-linecap="round"/>
+      <path d="M200 132 L78 214 C68 220 72 236 86 236 H314 C328 236 332 220 322 214 Z" fill="none" stroke="#3B82F6" stroke-width="12" stroke-linejoin="round"/>
+      <path d="M200 156 L92 232 C82 238 86 254 100 254 H300 C314 254 318 238 308 232 Z" fill="none" stroke="#10B981" stroke-width="10" stroke-linejoin="round" opacity="0.85"/>
+      <path d="M200 180 L106 250 C96 256 100 272 114 272 H286 C300 272 304 256 294 250 Z" fill="none" stroke="#F59E0B" stroke-width="9" stroke-linejoin="round" opacity="0.8"/>
+      <rect x="148" y="286" width="104" height="28" rx="14" fill="#1D4ED8"/>
+      <text x="200" y="305" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="800" fill="#FFFFFF">PACK x5</text>
+    
+  <g transform="translate(292, 22)">
+    <rect width="84" height="36" rx="18" fill="#E61E2A"/>
+    <text x="42" y="24" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="900" fill="#FFF08A">20฿</text>
+  </g>
+</svg>

@@ -337,47 +337,48 @@ export default function NearbyBranchesView({
 
   if (layout === 'retail') {
     return (
-      <main className="flex-1 bg-white text-[#112418] selection:bg-[#04A148]/20">
-        {/* Retail Branch Locator Header */}
-        <section className="bg-[#F3F9F5] border-b border-[#E1ECE5] py-8 sm:py-12">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-3">
-            <nav aria-label="Breadcrumb" className="text-xs font-semibold text-[#4A6254]">
-              <ol className="flex items-center gap-2">
-                <li>
-                  <Link href={RETAIL_ROUTES.HOME} className="hover:text-[#027A36] transition">
-                    หน้าแรก
-                  </Link>
-                </li>
-                <li aria-hidden="true">/</li>
-                <li aria-current="page" className="text-[#027A36] font-extrabold">
-                  ค้นหาสาขา
-                </li>
-              </ol>
-            </nav>
+      <main className="flex-1 bg-[#F7FAF8] text-[#112418] selection:bg-[#04A148]/20">
+        {/* Compact Single-Row Retail Branch Header Bar */}
+        <section className="bg-white border-b border-[#E1ECE5]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 min-w-0">
+              <nav aria-label="Breadcrumb" className="text-xs font-semibold text-[#5A7264]">
+                <ol className="flex items-center gap-1.5">
+                  <li>
+                    <Link href={RETAIL_ROUTES.HOME} className="hover:text-[#027A36] transition">
+                      หน้าแรก
+                    </Link>
+                  </li>
+                  <li aria-hidden="true">/</li>
+                  <li aria-current="page" className="text-[#027A36] font-bold">
+                    สาขาใกล้ฉัน
+                  </li>
+                </ol>
+              </nav>
+              <span className="hidden sm:inline text-[#D0DFD6]" aria-hidden="true">
+                |
+              </span>
+              <h1 className="text-base sm:text-lg font-extrabold text-[#0C2918] tracking-tight truncate">
+                ค้นหาสาขาเตือนใจใกล้ฉัน
+              </h1>
+            </div>
 
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-              <div className="max-w-2xl">
-                <h1 className="text-2xl sm:text-4xl font-extrabold text-[#0C2918] tracking-tight">
-                  ค้นหาสาขาเตือนใจใกล้ฉัน
-                </h1>
-                <p className="mt-1.5 text-sm sm:text-base text-[#4A6254] leading-relaxed">
-                  ให้บริการ {rawBranches.length || TUENJAI_COMPANY_INFO.branchCount} สาขา ใน{' '}
-                  {TUENJAI_COMPANY_INFO.provinces.length} จังหวัดภาคใต้ พร้อมแผนที่
-                  เวลาเปิด-ปิด และเส้นทางนำทาง
-                </p>
-              </div>
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-[#E9F7EF] px-3 py-1 text-[11px] font-extrabold text-[#027A36]">
+              <span>{rawBranches.length || TUENJAI_COMPANY_INFO.branchCount} สาขา</span>
+              <span aria-hidden="true">·</span>
+              <span>{TUENJAI_COMPANY_INFO.provinces.length} จังหวัดภาคใต้</span>
             </div>
           </div>
         </section>
 
-        {/* Responsive Split Layout: Map Right (Sticky Desktop) + Search & Branch List Left */}
+        {/* Compact Single-Screen Split Layout on Desktop (fits within 1 viewport) */}
         <section
           aria-label="แผนที่และรายการสาขาเตือนใจ"
-          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10"
+          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 lg:py-3.5 lg:h-[calc(100dvh-7.75rem)] lg:min-h-[520px] lg:max-h-[820px]"
         >
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-            {/* Interactive Mapbox Canvas (Top on Mobile, Right Sticky on Desktop) */}
-            <div className="lg:col-span-7 xl:col-span-8 lg:order-2 lg:sticky lg:top-28">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5 lg:gap-5 lg:h-full">
+            {/* Interactive Mapbox Canvas (Top compact on Mobile, Right full-height on Desktop) */}
+            <div className="lg:col-span-7 xl:col-span-8 lg:order-2 lg:h-full lg:min-h-0">
               <BranchMap
                 branches={displayedBranches}
                 userLocation={location}
@@ -391,31 +392,33 @@ export default function NearbyBranchesView({
                 onToggleExpand={() => setIsMapExpanded((prev) => !prev)}
                 heightClassName={
                   isMapExpanded
-                    ? 'h-[68dvh] min-h-[440px] lg:h-[78dvh] lg:min-h-[620px]'
-                    : 'h-[48dvh] min-h-[340px] max-h-[460px] lg:h-[calc(100dvh-13rem)] lg:min-h-[540px] lg:max-h-[720px]'
+                    ? 'h-[58dvh] min-h-[360px] lg:h-full lg:min-h-0 lg:max-h-none'
+                    : 'h-[36dvh] min-h-[250px] max-h-[340px] lg:h-full lg:min-h-0 lg:max-h-none'
                 }
               />
             </div>
 
-            {/* Search, Filter & Scrollable Branch List (Below Map on Mobile, Left on Desktop) */}
-            <div className="lg:col-span-5 xl:col-span-4 lg:order-1 space-y-3.5">
-              <BranchSearchFilter
-                searchQuery={searchQuery}
-                onSearchChange={setSearchQuery}
-                sortMode={sortMode}
-                onChangeSortMode={setSortMode}
-                totalCount={rawBranches.length}
-                matchedCount={displayedBranches.length}
-                hasUserLocation={Boolean(location)}
-                hasDrivingDistances={hasDrivingDistances}
-                isCalculatingDriving={isCalculatingDriving}
-                geoStatus={geoStatus}
-                geoErrorMessage={geoErrorMessage}
-                onRequestLocation={requestLocation}
-                onShowAllBranches={handleShowAllBranches}
-              />
+            {/* Search, Filter & Internally Scrollable Branch List (Left column on Desktop) */}
+            <div className="lg:col-span-5 xl:col-span-4 lg:order-1 flex flex-col gap-2.5 lg:h-full lg:min-h-0">
+              <div className="shrink-0">
+                <BranchSearchFilter
+                  searchQuery={searchQuery}
+                  onSearchChange={setSearchQuery}
+                  sortMode={sortMode}
+                  onChangeSortMode={setSortMode}
+                  totalCount={rawBranches.length}
+                  matchedCount={displayedBranches.length}
+                  hasUserLocation={Boolean(location)}
+                  hasDrivingDistances={hasDrivingDistances}
+                  isCalculatingDriving={isCalculatingDriving}
+                  geoStatus={geoStatus}
+                  geoErrorMessage={geoErrorMessage}
+                  onRequestLocation={requestLocation}
+                  onShowAllBranches={handleShowAllBranches}
+                />
+              </div>
 
-              <div className="lg:max-h-[calc(100dvh-21rem)] lg:overflow-y-auto lg:pr-1">
+              <div className="lg:flex-1 lg:min-h-0 lg:overflow-y-auto lg:pr-1">
                 <BranchList
                   branches={displayedBranches}
                   selectedBranchId={selectedBranchId}

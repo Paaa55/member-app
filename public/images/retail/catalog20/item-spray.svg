@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <rect width="400" height="400" rx="28" fill="#ECFEFF"/>
+  <circle cx="200" cy="204" r="134" fill="#BAE6FD" opacity="0.38"/>
+  <ellipse cx="200" cy="326" rx="108" ry="16" fill="#0C2918" opacity="0.08"/>
+  
+      <path d="M168 112 H246 L256 134 H214 V156 H186 V134 H168 Z" fill="#04A148" stroke="#065F46" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M214 134 L236 164" stroke="#065F46" stroke-width="8" stroke-linecap="round"/>
+      <path d="M148 182 C148 164 166 154 200 154 C234 154 252 164 252 182 L262 288 C263 298 254 306 244 306 H156 C146 306 137 298 138 288 Z" fill="#38BDF8" stroke="#0369A1" stroke-width="6"/>
+      <rect x="158" y="210" width="84" height="58" rx="12" fill="#FFFFFF" opacity="0.9"/>
+      <text x="200" y="246" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="800" fill="#0369A1">500ml</text>
+      <g stroke="#0284C7" stroke-width="4" stroke-linecap="round">
+        <line x1="274" y1="116" x2="294" y2="108"/>
+        <line x1="276" y1="126" x2="298" y2="126"/>
+        <line x1="274" y1="136" x2="294" y2="144"/>
+      </g>
+    
+  <g transform="translate(292, 22)">
+    <rect width="84" height="36" rx="18" fill="#E61E2A"/>
+    <text x="42" y="24" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="900" fill="#FFF08A">20฿</text>
+  </g>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <rect width="400" height="400" rx="28" fill="#F8FAFC"/>
+  <circle cx="200" cy="204" r="134" fill="#BAE6FD" opacity="0.38"/>
+  <ellipse cx="200" cy="326" rx="108" ry="16" fill="#0C2918" opacity="0.08"/>
+  
+      <rect x="74" y="126" width="252" height="154" rx="20" fill="#FFFFFF" stroke="#0284C7" stroke-width="6"/>
+      <rect x="90" y="142" width="68" height="122" rx="12" fill="#E0F2FE"/>
+      <rect x="166" y="142" width="68" height="122" rx="12" fill="#DCFCE7"/>
+      <rect x="242" y="142" width="68" height="122" rx="12" fill="#FEF3C7"/>
+      <line x1="162" y1="126" x2="162" y2="280" stroke="#0284C7" stroke-width="5"/>
+      <line x1="238" y1="126" x2="238" y2="280" stroke="#0284C7" stroke-width="5"/>
+      <circle cx="124" cy="204" r="14" fill="#0284C7" opacity="0.45"/>
+      <circle cx="200" cy="204" r="14" fill="#04A148" opacity="0.45"/>
+      <circle cx="276" cy="204" r="14" fill="#D97706" opacity="0.45"/>
+    
+  <g transform="translate(292, 22)">
+    <rect width="84" height="36" rx="18" fill="#E61E2A"/>
+    <text x="42" y="24" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="900" fill="#FFF08A">20฿</text>
+  </g>
+</svg>

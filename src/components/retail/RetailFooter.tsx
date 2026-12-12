@@ -71,10 +71,10 @@ export default function RetailFooter() {
               </li>
               <li>
                 <Link
-                  href={RETAIL_ROUTES.FEATURED_PRODUCTS}
+                  href={RETAIL_ROUTES.PRODUCTS}
                   className="text-emerald-100/85 hover:text-white transition"
                 >
-                  สินค้าแนะนำและมาใหม่
+                  สินค้า (ร้านทุกอย่าง 20)
                 </Link>
               </li>
             </ul>

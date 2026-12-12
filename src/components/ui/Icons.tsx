@@ -325,3 +325,22 @@ export function IconMap({ className = "w-4 h-4" }: { className?: string }) {
     </svg>
   );
 }
+
+export function IconShoppingBag({ className = "w-5 h-5" }: { className?: string }) {
+  return (
+    <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.9}>
+      <path strokeLinecap="round" strokeLinejoin="round" d="M6 8h12l1 12a1 1 0 01-1 1H6a1 1 0 01-1-1L6 8z" />
+      <path strokeLinecap="round" strokeLinejoin="round" d="M9 8V6a3 3 0 116 0v2" />
+    </svg>
+  );
+}
+
+export function IconShoppingCart({ className = "w-5 h-5" }: { className?: string }) {
+  return (
+    <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.9}>
+      <path strokeLinecap="round" strokeLinejoin="round" d="M3 4h2l2.4 11.2a1 1 0 00.98.8H18.5a1 1 0 00.97-.76L21 8H6.2" />
+      <circle cx="9.5" cy="19.5" r="1.5" fill="currentColor" stroke="none" />
+      <circle cx="17.5" cy="19.5" r="1.5" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}

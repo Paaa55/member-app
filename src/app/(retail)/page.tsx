@@ -7,19 +7,16 @@ import NewTryProductsSection from '@/features/retail/home/NewTryProductsSection'
 import DailyAndHotDealsSection from '@/features/retail/home/DailyAndHotDealsSection';
 import TjMemberShowcaseSection from '@/features/retail/home/TjMemberShowcaseSection';
 import ActivityBannerSection from '@/features/retail/home/ActivityBannerSection';
-import HighlightsSection from '@/features/retail/home/HighlightsSection';
-import BranchDiscoverySection from '@/features/retail/home/BranchDiscoverySection';
 import {
   ACTIVITY_BANNER_SLIDES,
   HOME_FULL_HERO_SLIDES,
-  HOME_HIGHLIGHTS,
   SPECIAL_FOR_YOU_DATA,
   TJ_MEMBER_BENTO,
 } from '@/data/retail/homeShowcase';
 import { DEMO_PRODUCTS } from '@/data/retail/products';
 import { TUENJAI_COMPANY_INFO } from '@/data/retail/company';
 import { MINIAPP_ROUTES, RETAIL_ROUTES } from '@/lib/routes';
-import { IconCrown, IconPhone, IconPin, IconTag } from '@/components/ui/Icons';
+import { IconCrown, IconPhone, IconPin, IconShoppingBag, IconTag } from '@/components/ui/Icons';
 
 export const metadata: Metadata = {
   title: 'เตือนใจพาณิชย์ · พิเศษสำหรับคุณ โปรดีๆ มีให้ทุกวัน & TJ Member',
@@ -56,19 +53,13 @@ export default function RetailHomePage() {
       {/* 6. กิจกรรม (Full-Width Community Activity Banner) */}
       <ActivityBannerSection slides={ACTIVITY_BANNER_SLIDES} />
 
-      {/* 7. ไฮไลต์ (3-Column News & Service Highlights) */}
-      <HighlightsSection items={HOME_HIGHLIGHTS} />
-
-      {/* 8. ค้นหาสาขาเตือนใจใกล้ฉัน (Links to Live Mapbox Branch Locator) */}
-      <BranchDiscoverySection />
-
-      {/* 9. Clean Brand Services Strip + Transparent DEMO Notice above Footer */}
+      {/* 7. Clean Brand Services Strip + Transparent DEMO Notice above Footer */}
       <section
         aria-label="บริการของเตือนใจพาณิชย์"
         className="bg-[#FAFDFB] border-t border-[#E6EFE9] py-6"
       >
         <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-4">
-          <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-6 text-xs font-extrabold text-[#1D3527]">
+          <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-5 text-xs font-extrabold text-[#1D3527]">
             <a
               href={MINIAPP_ROUTES.ENTRY}
               className="inline-flex items-center gap-1.5 rounded-full bg-[#E9F7EF] px-4 py-2 text-[#027A36] hover:bg-[#D8F2E2] transition"
@@ -76,6 +67,13 @@ export default function RetailHomePage() {
               <IconCrown className="w-4 h-4" />
               <span>TJ Member</span>
             </a>
+            <Link
+              href={RETAIL_ROUTES.PRODUCTS}
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#FEFCE8] border border-[#FDE047] px-4 py-2 text-[#854D0E] hover:bg-[#FEF9C3] transition"
+            >
+              <IconShoppingBag className="w-4 h-4 text-[#CA8A04]" />
+              <span>สินค้าทุกอย่าง 20</span>
+            </Link>
             <Link
               href={RETAIL_ROUTES.PROMOTIONS}
               className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF1F2] px-4 py-2 text-[#C81622] hover:bg-[#FFE2E5] transition"

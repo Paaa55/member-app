@@ -9,12 +9,11 @@ import {
   IconChevronRight,
   IconClose,
   IconCrown,
-  IconGift,
   IconHome,
   IconPhone,
   IconPin,
   IconSearch,
-  IconSparkle,
+  IconShoppingBag,
   IconTag,
 } from '@/components/ui/Icons';
 import { MINIAPP_ROUTES, RETAIL_ROUTES } from '@/lib/routes';
@@ -23,15 +22,12 @@ import { TUENJAI_COMPANY_INFO } from '@/data/retail/company';
 interface HeaderMenuItem {
   label: string;
   href: string;
-  icon: 'promo' | 'new' | 'member' | 'activity' | 'news' | 'branches';
-  isMiniApp?: boolean;
+  icon: 'promo' | 'products' | 'news' | 'branches';
 }
 
 const HEADER_NAV_ITEMS: HeaderMenuItem[] = [
   { label: 'โปรโมชั่น', href: RETAIL_ROUTES.PROMOTIONS, icon: 'promo' },
-  { label: 'สินค้าแนะนำ', href: '/#new-arrivals', icon: 'new' },
-  { label: 'TJ Member', href: MINIAPP_ROUTES.ENTRY, icon: 'member', isMiniApp: true },
-  { label: 'กิจกรรม', href: '/#activities', icon: 'activity' },
+  { label: 'สินค้า', href: RETAIL_ROUTES.PRODUCTS, icon: 'products' },
   { label: 'ข่าวสาร', href: RETAIL_ROUTES.NEWS, icon: 'news' },
   { label: 'สาขาใกล้ฉัน', href: RETAIL_ROUTES.BRANCHES, icon: 'branches' },
 ];
@@ -40,12 +36,8 @@ function MenuIcon({ icon, className = 'w-4 h-4' }: { icon: HeaderMenuItem['icon'
   switch (icon) {
     case 'promo':
       return <IconTag className={className} />;
-    case 'new':
-      return <IconSparkle className={className} />;
-    case 'member':
-      return <IconCrown className={className} />;
-    case 'activity':
-      return <IconGift className={className} />;
+    case 'products':
+      return <IconShoppingBag className={className} />;
     case 'news':
       return <IconBell className={className} />;
     case 'branches':
@@ -61,7 +53,6 @@ export default function RetailHeader() {
   const [searchOpen, setSearchOpen] = useState(false);
 
   const isActive = (item: HeaderMenuItem) => {
-    if (item.isMiniApp || item.href.includes('#')) return false;
     return pathname === item.href || pathname.startsWith(`${item.href}/`);
   };
 
@@ -130,30 +121,23 @@ export default function RetailHeader() {
 
                 return (
                   <li key={item.href}>
-                    {item.isMiniApp ? (
-                      <a href={item.href} className={classes}>
-                        <MenuIcon icon={item.icon} className="w-4 h-4 text-[#027A36]" />
-                        <span>{item.label}</span>
-                      </a>
-                    ) : (
-                      <Link
-                        href={item.href}
-                        aria-current={active ? 'page' : undefined}
-                        className={classes}
-                      >
-                        <MenuIcon
-                          icon={item.icon}
-                          className={`w-4 h-4 ${
-                            item.icon === 'promo'
-                              ? 'text-[#E61E2A]'
-                              : active
-                                ? 'text-[#027A36]'
-                                : 'text-[#556B5E]'
-                          }`}
-                        />
-                        <span>{item.label}</span>
-                      </Link>
-                    )}
+                    <Link
+                      href={item.href}
+                      aria-current={active ? 'page' : undefined}
+                      className={classes}
+                    >
+                      <MenuIcon
+                        icon={item.icon}
+                        className={`w-4 h-4 ${
+                          item.icon === 'promo'
+                            ? 'text-[#E61E2A]'
+                            : active
+                              ? 'text-[#027A36]'
+                              : 'text-[#556B5E]'
+                        }`}
+                      />
+                      <span>{item.label}</span>
+                    </Link>
                   </li>
                 );
               })}
@@ -227,19 +211,19 @@ export default function RetailHeader() {
               <span className="hidden md:inline text-xs text-[#4A6254]">
                 เลือกชม{' '}
                 <Link
+                  href={RETAIL_ROUTES.PRODUCTS}
+                  onClick={() => setSearchOpen(false)}
+                  className="font-bold text-[#027A36] underline"
+                >
+                  สินค้าทุกอย่าง 20
+                </Link>{' '}
+                หรือ{' '}
+                <Link
                   href={RETAIL_ROUTES.PROMOTIONS}
                   onClick={() => setSearchOpen(false)}
                   className="font-bold text-[#027A36] underline"
                 >
                   โปรโมชั่นทั้งหมด
-                </Link>{' '}
-                หรือ{' '}
-                <Link
-                  href={RETAIL_ROUTES.BRANCHES}
-                  onClick={() => setSearchOpen(false)}
-                  className="font-bold text-[#027A36] underline"
-                >
-                  ค้นหาสาขาใกล้ฉัน
                 </Link>
               </span>
             </div>
@@ -320,33 +304,23 @@ export default function RetailHeader() {
 
               return (
                 <li key={item.href}>
-                  {item.isMiniApp ? (
-                    <a href={item.href} className={rowClass}>
-                      <span className="flex items-center gap-2.5">
-                        <MenuIcon icon={item.icon} className="w-4 h-4 text-[#027A36]" />
-                        <span>{item.label}</span>
-                      </span>
-                      <IconChevronRight className="w-4 h-4 opacity-60" />
-                    </a>
-                  ) : (
-                    <Link
-                      href={item.href}
-                      onClick={closeDrawer}
-                      aria-current={active ? 'page' : undefined}
-                      className={rowClass}
-                    >
-                      <span className="flex items-center gap-2.5">
-                        <MenuIcon
-                          icon={item.icon}
-                          className={`w-4 h-4 ${
-                            item.icon === 'promo' ? 'text-[#E61E2A]' : 'text-[#027A36]'
-                          }`}
-                        />
-                        <span>{item.label}</span>
-                      </span>
-                      <IconChevronRight className="w-4 h-4 opacity-60" />
-                    </Link>
-                  )}
+                  <Link
+                    href={item.href}
+                    onClick={closeDrawer}
+                    aria-current={active ? 'page' : undefined}
+                    className={rowClass}
+                  >
+                    <span className="flex items-center gap-2.5">
+                      <MenuIcon
+                        icon={item.icon}
+                        className={`w-4 h-4 ${
+                          item.icon === 'promo' ? 'text-[#E61E2A]' : 'text-[#027A36]'
+                        }`}
+                      />
+                      <span>{item.label}</span>
+                    </span>
+                    <IconChevronRight className="w-4 h-4 opacity-60" />
+                  </Link>
                 </li>
               );
             })}
