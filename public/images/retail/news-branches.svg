@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" width="640" height="380" role="img" aria-label="บริการค้นหาสาขาเตือนใจใกล้ฉัน 36 สาขา">
+  <rect width="640" height="380" rx="20" fill="#F0F8F3"/>
+  <g stroke="#04A148" stroke-opacity="0.14" stroke-width="2">
+    <path d="M0 95 H640 M0 190 H640 M0 285 H640 M160 0 V380 M320 0 V380 M480 0 V380"/>
+  </g>
+  <path d="M80 310 Q220 200 340 210 T560 90" fill="none" stroke="#04A148" stroke-width="6" stroke-dasharray="10 8" stroke-linecap="round"/>
+  <circle cx="180" cy="240" r="18" fill="#04A148" stroke="#FFFFFF" stroke-width="4"/>
+  <circle cx="340" cy="210" r="24" fill="#025625" stroke="#FFF08A" stroke-width="5"/>
+  <circle cx="495" cy="128" r="18" fill="#04A148" stroke="#FFFFFF" stroke-width="4"/>
+  <rect x="44" y="42" width="166" height="32" rx="16" fill="#027A36"/>
+  <text x="127" y="63" text-anchor="middle" fill="#FFFFFF" font-family="'Noto Sans Thai',sans-serif" font-size="13" font-weight="800">บริการสาขาใกล้ฉัน</text>
+  <rect x="44" y="274" width="320" height="68" rx="16" fill="#FFFFFF" stroke="#CBE8D6" stroke-width="2"/>
+  <text x="68" y="304" fill="#0C2918" font-family="'Noto Sans Thai',sans-serif" font-size="20" font-weight="900">36 สาขา · 9 จังหวัดภาคใต้</text>
+  <text x="68" y="328" fill="#027A36" font-family="'Noto Sans Thai',sans-serif" font-size="13" font-weight="700">พร้อมแผนที่และเส้นทางนำทางแบบเรียลไทม์</text>
+</svg>

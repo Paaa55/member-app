@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" width="640" height="380" role="img" aria-label="กิจกรรมเตือนใจคู่ชุมชน">
+  <rect width="640" height="380" rx="20" fill="#FFF7ED"/>
+  <circle cx="560" cy="70" r="130" fill="#04A148" fill-opacity="0.1"/>
+  <circle cx="90" cy="330" r="110" fill="#E61E2A" fill-opacity="0.1"/>
+  <rect x="44" y="42" width="142" height="32" rx="16" fill="#E61E2A"/>
+  <text x="115" y="63" text-anchor="middle" fill="#FFFFFF" font-family="'Noto Sans Thai',sans-serif" font-size="13" font-weight="800">กิจกรรมหน้าร้าน</text>
+  <text x="44" y="160" fill="#0C2918" font-family="'Noto Sans Thai',sans-serif" font-size="36" font-weight="900">เตือนใจคู่ชุมชน</text>
+  <text x="44" y="208" fill="#027A36" font-family="'Noto Sans Thai',sans-serif" font-size="26" font-weight="800">คาราวานสินค้าประหยัด</text>
+  <text x="44" y="254" fill="#4B6355" font-family="'Noto Sans Thai',sans-serif" font-size="16" font-weight="600">ช่วยลดค่าครองชีพและส่งมอบความคุ้มค่าให้ทุกครอบครัว</text>
+</svg>

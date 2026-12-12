@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540" width="800" height="540" role="img" aria-label="เตือนใจพาณิชย์ ครบดี ถูกดี คู่ชุมชน">
+  <defs>
+    <linearGradient id="hcBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#05A84B"/>
+      <stop offset="100%" stop-color="#026B2F"/>
+    </linearGradient>
+    <linearGradient id="hcCard" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F2FAF5"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="540" rx="32" fill="url(#hcBg)"/>
+  <circle cx="720" cy="80" r="170" fill="#FFFFFF" fill-opacity="0.08"/>
+  <circle cx="90" cy="480" r="150" fill="#013D1A" fill-opacity="0.22"/>
+  <circle cx="670" cy="450" r="110" fill="#E61E2A" fill-opacity="0.16"/>
+
+  <!-- Subtle architectural grid lines -->
+  <g stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1">
+    <line x1="0" y1="135" x2="800" y2="135"/>
+    <line x1="0" y1="270" x2="800" y2="270"/>
+    <line x1="0" y1="405" x2="800" y2="405"/>
+    <line x1="200" y1="0" x2="200" y2="540"/>
+    <line x1="400" y1="0" x2="400" y2="540"/>
+    <line x1="600" y1="0" x2="600" y2="540"/>
+  </g>
+
+  <!-- Stylized Retail Storefront & Shopping Basket Illustration (Vector Editorial, NOT a branch photo) -->
+  <g transform="translate(120, 88)">
+    <!-- Soft shadow base -->
+    <ellipse cx="280" cy="368" rx="230" ry="20" fill="#013316" fill-opacity="0.3"/>
+
+    <!-- Storefront building silhouette -->
+    <rect x="70" y="96" width="420" height="260" rx="22" fill="url(#hcCard)"/>
+    <!-- Roof awning -->
+    <path d="M52 108 L86 42 H474 L508 108 Z" fill="#025625"/>
+    <!-- Awning stripes -->
+    <path d="M86 42 H150 L132 108 H52 Z" fill="#04A148"/>
+    <path d="M214 42 H278 L272 108 H200 Z" fill="#04A148"/>
+    <path d="M342 42 H406 L414 108 H344 Z" fill="#04A148"/>
+    <!-- Brand Fascia -->
+    <rect x="148" y="16" width="264" height="44" rx="14" fill="#FFFFFF" stroke="#04A148" stroke-width="3"/>
+    <circle cx="178" cy="38" r="10" fill="#E61E2A"/>
+    <text x="294" y="45" text-anchor="middle" fill="#025625" font-family="'Noto Sans Thai',sans-serif" font-size="21" font-weight="800">เตือนใจพาณิชย์</text>
+
+    <!-- Store windows & shelves -->
+    <rect x="104" y="138" width="170" height="148" rx="14" fill="#E9F7EF" stroke="#B7E4C7" stroke-width="2"/>
+    <line x1="118" y1="186" x2="260" y2="186" stroke="#04A148" stroke-opacity="0.3" stroke-width="3" stroke-linecap="round"/>
+    <line x1="118" y1="234" x2="260" y2="234" stroke="#04A148" stroke-opacity="0.3" stroke-width="3" stroke-linecap="round"/>
+    <!-- Shelf goods blocks -->
+    <rect x="124" y="156" width="28" height="26" rx="6" fill="#04A148"/>
+    <rect x="160" y="162" width="24" height="20" rx="5" fill="#F59E0B"/>
+    <rect x="192" y="154" width="26" height="28" rx="6" fill="#027A36"/>
+    <rect x="226" y="160" width="24" height="22" rx="5" fill="#E61E2A"/>
+
+    <rect x="126" y="204" width="32" height="26" rx="6" fill="#34D399"/>
+    <rect x="166" y="206" width="28" height="24" rx="6" fill="#04A148"/>
+    <rect x="202" y="200" width="44" height="30" rx="6" fill="#025625"/>
+
+    <!-- Entrance sliding doors -->
+    <rect x="302" y="138" width="154" height="218" rx="14" fill="#D5F3E1" stroke="#04A148" stroke-width="2.5"/>
+    <line x1="379" y1="138" x2="379" y2="356" stroke="#04A148" stroke-width="2.5"/>
+    <rect x="358" y="230" width="8" height="36" rx="4" fill="#025625"/>
+    <rect x="392" y="230" width="8" height="36" rx="4" fill="#025625"/>
+    <!-- Welcome badge -->
+    <rect x="322" y="160" width="114" height="30" rx="15" fill="#025625"/>
+    <text x="379" y="180" text-anchor="middle" fill="#FFF08A" font-family="'Noto Sans Thai',sans-serif" font-size="13" font-weight="800">เปิดบริการทุกวัน</text>
+
+    <!-- Floating value badges -->
+    <g transform="translate(8, 224)">
+      <rect x="0" y="0" width="156" height="62" rx="16" fill="#FFFFFF" stroke="#04A148" stroke-width="2"/>
+      <circle cx="28" cy="31" r="14" fill="#E9F7EF"/>
+      <text x="28" y="36" text-anchor="middle" fill="#027A36" font-family="'Noto Sans Thai',sans-serif" font-size="14" font-weight="900">✓</text>
+      <text x="52" y="28" fill="#0C2918" font-family="'Noto Sans Thai',sans-serif" font-size="13" font-weight="800">ครบดี ถูกดี</text>
+      <text x="52" y="46" fill="#027A36" font-family="'Noto Sans Thai',sans-serif" font-size="11" font-weight="700">คู่ชุมชนภาคใต้</text>
+    </g>
+
+    <g transform="translate(414, 246)">
+      <rect x="0" y="0" width="154" height="62" rx="16" fill="#0C2918"/>
+      <text x="77" y="28" text-anchor="middle" fill="#FFF08A" font-family="'Noto Sans Thai',sans-serif" font-size="16" font-weight="900">36 สาขา</text>
+      <text x="77" y="47" text-anchor="middle" fill="#D1F2DF" font-family="'Noto Sans Thai',sans-serif" font-size="11" font-weight="600">9 จังหวัดภาคใต้</text>
+    </g>
+  </g>
+</svg>

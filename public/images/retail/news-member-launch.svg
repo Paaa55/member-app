@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" width="640" height="380" role="img" aria-label="เปิดตัว TJ Member โฉมใหม่">
+  <rect width="640" height="380" rx="20" fill="#EBF7F0"/>
+  <circle cx="560" cy="60" r="120" fill="#04A148" fill-opacity="0.12"/>
+  <circle cx="90" cy="340" r="100" fill="#027A36" fill-opacity="0.1"/>
+  <rect x="44" y="42" width="160" height="32" rx="16" fill="#027A36"/>
+  <text x="124" y="63" text-anchor="middle" fill="#FFFFFF" font-family="'Noto Sans Thai',sans-serif" font-size="13" font-weight="800">ข่าวประชาสัมพันธ์</text>
+  <rect x="44" y="96" width="552" height="236" rx="22" fill="#FFFFFF" stroke="#CBE8D6" stroke-width="2"/>
+  <rect x="70" y="122" width="210" height="184" rx="18" fill="#04A148"/>
+  <text x="175" y="198" text-anchor="middle" fill="#FFFFFF" font-family="'Noto Sans Thai',sans-serif" font-size="26" font-weight="900">TJ Member</text>
+  <text x="175" y="232" text-anchor="middle" fill="#FFF08A" font-family="'Noto Sans Thai',sans-serif" font-size="16" font-weight="800">Digital Card</text>
+  <text x="310" y="176" fill="#0C2918" font-family="'Noto Sans Thai',sans-serif" font-size="26" font-weight="900">เชื่อมต่อสะดวก</text>
+  <text x="310" y="214" fill="#027A36" font-family="'Noto Sans Thai',sans-serif" font-size="24" font-weight="800">ทั้ง LINE และเว็บ</text>
+  <text x="310" y="256" fill="#4B6355" font-family="'Noto Sans Thai',sans-serif" font-size="15" font-weight="600">สะสมแต้ม · คูปอง · ใบเสร็จดิจิทัล</text>
+</svg>

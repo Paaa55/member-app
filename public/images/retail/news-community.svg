@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" width="640" height="380" role="img" aria-label="โครงการชวนพกถุงผ้า รักษ์ชุมชน">
+  <rect width="640" height="380" rx="20" fill="#E8F6EE"/>
+  <circle cx="540" cy="290" r="135" fill="#04A148" fill-opacity="0.14"/>
+  <circle cx="110" cy="80" r="90" fill="#FFFFFF" fill-opacity="0.6"/>
+  <rect x="44" y="42" width="124" height="32" rx="16" fill="#027A36"/>
+  <text x="106" y="63" text-anchor="middle" fill="#FFFFFF" font-family="'Noto Sans Thai',sans-serif" font-size="13" font-weight="800">เพื่อชุมชน</text>
+  <text x="44" y="160" fill="#0C2918" font-family="'Noto Sans Thai',sans-serif" font-size="36" font-weight="900">พกถุงผ้า รักษ์ชุมชน</text>
+  <text x="44" y="208" fill="#027A36" font-family="'Noto Sans Thai',sans-serif" font-size="24" font-weight="800">ลดพลาสติก เติบโตอย่างยั่งยืน</text>
+  <text x="44" y="254" fill="#4B6355" font-family="'Noto Sans Thai',sans-serif" font-size="16" font-weight="600">ร่วมรักษ์สิ่งแวดล้อมและสนับสนุนชุมชนภาคใต้ไปกับเตือนใจ</text>
+</svg>

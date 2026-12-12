@@ -6,7 +6,10 @@
 
 export const RETAIL_ROUTES = {
   HOME: '/',
+  PROMOTIONS: '/promotions',
+  NEWS: '/news',
   BRANCHES: '/branches',
+  ABOUT: '/#about',
 } as const;
 
 export const MINIAPP_ROUTES = {

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" width="640" height="340" role="img" aria-label="ชุดของขวัญและกระเช้าเทศกาลส่งท้ายปี">
+  <defs>
+    <linearGradient id="pfBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B4F2A"/>
+      <stop offset="100%" stop-color="#027A36"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="340" rx="24" fill="url(#pfBg)"/>
+  <circle cx="550" cy="80" r="120" fill="#FFF08A" fill-opacity="0.14"/>
+  <circle cx="540" cy="270" r="95" fill="#E61E2A" fill-opacity="0.22"/>
+  <rect x="36" y="34" width="142" height="34" rx="17" fill="#E61E2A"/>
+  <text x="107" y="56" text-anchor="middle" fill="#FFFFFF" font-family="'Noto Sans Thai',sans-serif" font-size="15" font-weight="800">เทศกาลส่งท้ายปี</text>
+  <text x="36" y="132" fill="#FFFFFF" font-family="'Noto Sans Thai',sans-serif" font-size="38" font-weight="900">ชุดของขวัญ &amp; กระเช้า</text>
+  <text x="36" y="180" fill="#FFF08A" font-family="'Noto Sans Thai',sans-serif" font-size="32" font-weight="900">คัดสรรคุณภาพ ราคาจับต้องได้</text>
+  <text x="36" y="226" fill="#E6F9EE" font-family="'Noto Sans Thai',sans-serif" font-size="17" font-weight="600">พร้อมบริการจัดชุดสำหรับครอบครัวและคู่ค้าในชุมชน</text>
+  <rect x="36" y="260" width="234" height="42" rx="21" fill="#FFFFFF"/>
+  <text x="153" y="286" text-anchor="middle" fill="#025625" font-family="'Noto Sans Thai',sans-serif" font-size="15" font-weight="800">สอบถามได้ที่ทุกสาขา</text>
+</svg>

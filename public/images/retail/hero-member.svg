@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540" width="800" height="540" role="img" aria-label="TJ Member สะสมแต้มและสิทธิพิเศษสมาชิก">
+  <defs>
+    <linearGradient id="hmBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#025625"/>
+      <stop offset="100%" stop-color="#04A148"/>
+    </linearGradient>
+    <linearGradient id="hmGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF08A"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="540" rx="32" fill="url(#hmBg)"/>
+  <circle cx="690" cy="110" r="160" fill="#FFFFFF" fill-opacity="0.09"/>
+  <circle cx="110" cy="460" r="140" fill="#013D1A" fill-opacity="0.32"/>
+
+  <!-- Digital Card Showcase Illustration -->
+  <g transform="translate(150, 96)">
+    <!-- Back card -->
+    <rect x="44" y="0" width="412" height="250" rx="26" fill="#FFFFFF" fill-opacity="0.16" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="2"/>
+    <!-- Front member card -->
+    <rect x="20" y="28" width="460" height="286" rx="28" fill="#FFFFFF" stroke="#D1F2DF" stroke-width="2"/>
+    <!-- Card header green band -->
+    <rect x="38" y="46" width="424" height="128" rx="20" fill="#04A148"/>
+    <circle cx="420" cy="76" r="54" fill="#FFFFFF" fill-opacity="0.12"/>
+    <circle cx="88" cy="96" r="24" fill="#FFFFFF"/>
+    <text x="88" y="103" text-anchor="middle" fill="#027A36" font-family="'Noto Sans Thai',sans-serif" font-size="18" font-weight="900">TJ</text>
+    <text x="128" y="92" fill="#FFFFFF" font-family="'Noto Sans Thai',sans-serif" font-size="22" font-weight="800">TJ Member</text>
+    <text x="128" y="116" fill="#D1F2DF" font-family="'Noto Sans Thai',sans-serif" font-size="13" font-weight="600">บัตรสมาชิกดิจิทัล เตือนใจพาณิชย์</text>
+    <rect x="316" y="72" width="126" height="32" rx="16" fill="#013B19"/>
+    <text x="379" y="93" text-anchor="middle" fill="#FFF08A" font-family="'Noto Sans Thai',sans-serif" font-size="13" font-weight="800">25฿ = 1 แต้ม</text>
+
+    <!-- Barcode plate -->
+    <rect x="38" y="192" width="424" height="102" rx="18" fill="#F4FBF6" stroke="#D1F2DF" stroke-width="1.5"/>
+    <g transform="translate(78, 210)" fill="#0C2918">
+      <rect x="0" y="0" width="6" height="44" rx="1"/>
+      <rect x="12" y="0" width="3" height="44" rx="1"/>
+      <rect x="20" y="0" width="9" height="44" rx="1"/>
+      <rect x="36" y="0" width="4" height="44" rx="1"/>
+      <rect x="46" y="0" width="7" height="44" rx="1"/>
+      <rect x="60" y="0" width="3" height="44" rx="1"/>
+      <rect x="68" y="0" width="10" height="44" rx="1"/>
+      <rect x="86" y="0" width="4" height="44" rx="1"/>
+      <rect x="96" y="0" width="6" height="44" rx="1"/>
+      <rect x="108" y="0" width="3" height="44" rx="1"/>
+      <rect x="118" y="0" width="9" height="44" rx="1"/>
+      <rect x="134" y="0" width="4" height="44" rx="1"/>
+      <rect x="144" y="0" width="7" height="44" rx="1"/>
+      <rect x="158" y="0" width="3" height="44" rx="1"/>
+      <rect x="168" y="0" width="10" height="44" rx="1"/>
+      <rect x="186" y="0" width="5" height="44" rx="1"/>
+      <rect x="198" y="0" width="8" height="44" rx="1"/>
+      <rect x="214" y="0" width="3" height="44" rx="1"/>
+      <rect x="224" y="0" width="9" height="44" rx="1"/>
+      <rect x="240" y="0" width="4" height="44" rx="1"/>
+      <rect x="250" y="0" width="7" height="44" rx="1"/>
+      <rect x="264" y="0" width="4" height="44" rx="1"/>
+      <rect x="274" y="0" width="9" height="44" rx="1"/>
+      <rect x="290" y="0" width="3" height="44" rx="1"/>
+      <rect x="300" y="0" width="8" height="44" rx="1"/>
+      <rect x="316" y="0" width="5" height="44" rx="1"/>
+      <rect x="328" y="0" width="9" height="44" rx="1"/>
+    </g>
+    <text x="250" y="276" text-anchor="middle" fill="#027A36" font-family="'Noto Sans Thai',sans-serif" font-size="13" font-weight="700">สแกนสะสมแต้มและใช้คูปองได้ทุกสาขา</text>
+
+    <!-- Floating coin & coupon chips -->
+    <g transform="translate(-44, 244)">
+      <rect x="0" y="0" width="144" height="58" rx="16" fill="url(#hmGold)"/>
+      <text x="72" y="26" text-anchor="middle" fill="#7C2D12" font-family="'Noto Sans Thai',sans-serif" font-size="14" font-weight="900">แต้มสะสม x2</text>
+      <text x="72" y="44" text-anchor="middle" fill="#7C2D12" font-family="'Noto Sans Thai',sans-serif" font-size="11" font-weight="700">ทุกวันศุกร์</text>
+    </g>
+    <g transform="translate(396, 286)">
+      <rect x="0" y="0" width="148" height="58" rx="16" fill="#E61E2A"/>
+      <text x="74" y="26" text-anchor="middle" fill="#FFFFFF" font-family="'Noto Sans Thai',sans-serif" font-size="14" font-weight="900">คูปองส่วนลด</text>
+      <text x="74" y="44" text-anchor="middle" fill="#FFE4E6" font-family="'Noto Sans Thai',sans-serif" font-size="11" font-weight="700">พร้อมสิทธิ์เดือนเกิด</text>
+    </g>
+  </g>
+</svg>

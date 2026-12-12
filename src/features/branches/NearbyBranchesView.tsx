@@ -1,9 +1,12 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import Link from 'next/link';
 
 import { useGeolocation } from '@/hooks/useGeolocation';
 import { calculateHaversineDistanceMeters } from '@/lib/geo';
+import { RETAIL_ROUTES } from '@/lib/routes';
+import { TUENJAI_COMPANY_INFO } from '@/data/retail/company';
 import { fetchBranches } from '@/services/branchesApi';
 import {
   DrivingDistanceMetric,
@@ -29,10 +32,17 @@ interface NearbyBranchesViewProps {
    * (without duplicating outer <main> wrapper).
    */
   embedded?: boolean;
+  /**
+   * Layout mode:
+   * - `miniapp` (default): compact mobile-first layout used inside LINE MINI App
+   * - `retail`: responsive desktop/tablet split layout for the public Retail Website `/branches`
+   */
+  layout?: 'miniapp' | 'retail';
 }
 
 export default function NearbyBranchesView({
   embedded = false,
+  layout = 'miniapp',
 }: NearbyBranchesViewProps) {
   const {
     location,
@@ -323,6 +333,111 @@ export default function NearbyBranchesView({
 
   if (embedded) {
     return content;
+  }
+
+  if (layout === 'retail') {
+    return (
+      <main className="flex-1 bg-white text-[#112418] selection:bg-[#04A148]/20">
+        {/* Retail Branch Locator Header */}
+        <section className="bg-[#F3F9F5] border-b border-[#E1ECE5] py-8 sm:py-12">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-3">
+            <nav aria-label="Breadcrumb" className="text-xs font-semibold text-[#4A6254]">
+              <ol className="flex items-center gap-2">
+                <li>
+                  <Link href={RETAIL_ROUTES.HOME} className="hover:text-[#027A36] transition">
+                    หน้าแรก
+                  </Link>
+                </li>
+                <li aria-hidden="true">/</li>
+                <li aria-current="page" className="text-[#027A36] font-extrabold">
+                  ค้นหาสาขา
+                </li>
+              </ol>
+            </nav>
+
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+              <div className="max-w-2xl">
+                <h1 className="text-2xl sm:text-4xl font-extrabold text-[#0C2918] tracking-tight">
+                  ค้นหาสาขาเตือนใจใกล้ฉัน
+                </h1>
+                <p className="mt-1.5 text-sm sm:text-base text-[#4A6254] leading-relaxed">
+                  ให้บริการ {rawBranches.length || TUENJAI_COMPANY_INFO.branchCount} สาขา ใน{' '}
+                  {TUENJAI_COMPANY_INFO.provinces.length} จังหวัดภาคใต้ พร้อมแผนที่
+                  เวลาเปิด-ปิด และเส้นทางนำทาง
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Responsive Split Layout: Map Right (Sticky Desktop) + Search & Branch List Left */}
+        <section
+          aria-label="แผนที่และรายการสาขาเตือนใจ"
+          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10"
+        >
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+            {/* Interactive Mapbox Canvas (Top on Mobile, Right Sticky on Desktop) */}
+            <div className="lg:col-span-7 xl:col-span-8 lg:order-2 lg:sticky lg:top-28">
+              <BranchMap
+                branches={displayedBranches}
+                userLocation={location}
+                geoStatus={geoStatus}
+                selectedBranchId={selectedBranchId}
+                focusNonce={focusNonce}
+                routeGeometry={routeGeometry}
+                onSelectBranch={handleSelectBranchFromMap}
+                onRequestLocation={requestLocation}
+                isExpanded={isMapExpanded}
+                onToggleExpand={() => setIsMapExpanded((prev) => !prev)}
+                heightClassName={
+                  isMapExpanded
+                    ? 'h-[68dvh] min-h-[440px] lg:h-[78dvh] lg:min-h-[620px]'
+                    : 'h-[48dvh] min-h-[340px] max-h-[460px] lg:h-[calc(100dvh-13rem)] lg:min-h-[540px] lg:max-h-[720px]'
+                }
+              />
+            </div>
+
+            {/* Search, Filter & Scrollable Branch List (Below Map on Mobile, Left on Desktop) */}
+            <div className="lg:col-span-5 xl:col-span-4 lg:order-1 space-y-3.5">
+              <BranchSearchFilter
+                searchQuery={searchQuery}
+                onSearchChange={setSearchQuery}
+                sortMode={sortMode}
+                onChangeSortMode={setSortMode}
+                totalCount={rawBranches.length}
+                matchedCount={displayedBranches.length}
+                hasUserLocation={Boolean(location)}
+                hasDrivingDistances={hasDrivingDistances}
+                isCalculatingDriving={isCalculatingDriving}
+                geoStatus={geoStatus}
+                geoErrorMessage={geoErrorMessage}
+                onRequestLocation={requestLocation}
+                onShowAllBranches={handleShowAllBranches}
+              />
+
+              <div className="lg:max-h-[calc(100dvh-21rem)] lg:overflow-y-auto lg:pr-1">
+                <BranchList
+                  branches={displayedBranches}
+                  selectedBranchId={selectedBranchId}
+                  isLoading={isLoadingBranches}
+                  searchQuery={searchQuery}
+                  onFocusBranch={handleFocusBranchFromList}
+                  onOpenBranchDetail={handleOpenBranchDetailFromList}
+                  onClearSearch={() => setSearchQuery('')}
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Shared Branch Detail Sheet */}
+          <BranchDetailSheet
+            branch={isDetailOpen ? selectedBranch : null}
+            userLocation={location}
+            onClose={() => setIsDetailOpen(false)}
+          />
+        </section>
+      </main>
+    );
   }
 
   return (
