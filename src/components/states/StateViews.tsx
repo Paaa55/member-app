@@ -2,6 +2,7 @@
 'use client';
 
 import Link from 'next/link';
+import { MINIAPP_ROUTES } from '@/lib/routes';
 import { IconAlertTriangle, IconCheck, IconCrown } from '@/components/ui/Icons';
 import TuenjaiLogo from '@/components/ui/TuenjaiLogo';
 import TuenjaiCardBackground from '@/components/ui/TuenjaiCardBackground';
@@ -249,7 +250,7 @@ export function LoginPromptView({ onLogin }: { onLogin: () => void }) {
           </button>
 
           <Link
-            href="/welcome"
+            href={MINIAPP_ROUTES.WELCOME}
             className="flex items-center justify-center w-full text-center rounded-2xl bg-white border border-[#04A148]/22 text-[#027A36] hover:bg-[#F4FBF6] active:scale-[0.98] font-bold py-3 text-sm tj-surface-shadow transition"
           >
             กลับหน้าต้อนรับ / สมัครด้วยวิธีอื่น
@@ -378,7 +379,7 @@ export function RegistrationRequiredView({
         {/* Zone 3: Bottom Thumb-Zone Actions */}
         <footer className="space-y-2.5">
           <Link
-            href="/register/line"
+            href={MINIAPP_ROUTES.REGISTER_LINE}
             className="flex items-center justify-center gap-2 w-full rounded-2xl bg-[#06C755] hover:bg-[#05B34C] active:scale-[0.98] text-white font-bold py-3.5 text-sm shadow-[0_8px_20px_rgba(6,199,85,0.28)] transition"
           >
             <svg className="w-5 h-5 fill-white shrink-0" viewBox="0 0 24 24" aria-hidden="true">
@@ -388,7 +389,7 @@ export function RegistrationRequiredView({
           </Link>
 
           <Link
-            href="/welcome"
+            href={MINIAPP_ROUTES.WELCOME}
             className="flex items-center justify-center w-full text-center rounded-2xl bg-white border border-[#04A148]/22 text-[#027A36] hover:bg-[#F4FBF6] active:scale-[0.98] font-bold py-3 text-sm tj-surface-shadow transition"
           >
             เลือกวิธีสมัครอื่น

@@ -1,5 +1,5 @@
 import PhoneRegisterView from '@/features/register/PhoneRegisterView';
 
-export default function PhoneRegisterPage() {
+export default function MiniAppPhoneRegisterPage() {
   return <PhoneRegisterView />;
 }

@@ -3,6 +3,7 @@
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { useLiff } from '@/providers/LiffProvider';
+import { MINIAPP_ROUTES } from '@/lib/routes';
 import TuenjaiLogo from '@/components/ui/TuenjaiLogo';
 import TuenjaiCardBackground from '@/components/ui/TuenjaiCardBackground';
 import { IconCheck, IconCrown, IconPhone } from '@/components/ui/Icons';
@@ -50,7 +51,7 @@ function PreviewBarcodeGraphic() {
   );
 }
 
-export default function WelcomePage() {
+export default function WelcomeView() {
   const router = useRouter();
 
   const {
@@ -69,7 +70,7 @@ export default function WelcomePage() {
       return;
     }
 
-    router.push('/register/line');
+    router.push(MINIAPP_ROUTES.REGISTER_LINE);
   }
 
   return (
@@ -210,7 +211,7 @@ export default function WelcomePage() {
 
           {/* Secondary CTA: Phone Register */}
           <Link
-            href="/register/phone"
+            href={MINIAPP_ROUTES.REGISTER_PHONE}
             className="flex items-center justify-center gap-2 w-full text-center rounded-2xl bg-white border border-[#04A148]/22 text-[#027A36] hover:bg-[#F4FBF6] active:scale-[0.98] font-bold py-3 text-sm tj-surface-shadow transition"
           >
             <IconPhone className="w-4 h-4" />

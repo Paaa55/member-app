@@ -4,6 +4,7 @@ import { useState, useEffect, type FormEvent } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useLiff } from '@/providers/LiffProvider';
+import { MINIAPP_ROUTES } from '@/lib/routes';
 import TuenjaiCardBackground from '@/components/ui/TuenjaiCardBackground';
 import { normalizePhoneNumber, formatDisplayPhone } from '@/lib/formatters';
 import {
@@ -266,7 +267,7 @@ export default function PhoneRegisterView({ previewStep }: PhoneRegisterViewProp
         {/* Compact Top Back Row (keeps space tight below LINE's native navbar) */}
         <div className="flex items-center justify-between mb-2">
           <Link
-            href="/welcome"
+            href={MINIAPP_ROUTES.WELCOME}
             className="inline-flex items-center gap-1.5 text-xs font-bold text-[#027A36] hover:text-[#025625] py-1 px-2 -ml-2 rounded-xl hover:bg-[#E9F7EF] transition"
           >
             <IconArrowLeft className="w-4 h-4" />
@@ -625,7 +626,7 @@ export default function PhoneRegisterView({ previewStep }: PhoneRegisterViewProp
               <div>
                 {isLoggedIn ? (
                   <button
-                    onClick={() => router.replace('/liff-test')}
+                    onClick={() => router.replace(MINIAPP_ROUTES.MEMBER)}
                     type="button"
                     className="w-full bg-[#027A36] hover:bg-[#025625] text-white font-bold py-3.5 px-6 rounded-2xl shadow-[0_6px_16px_rgba(2,122,54,0.24)] transition active:scale-[0.98] text-sm"
                   >
@@ -633,7 +634,7 @@ export default function PhoneRegisterView({ previewStep }: PhoneRegisterViewProp
                   </button>
                 ) : (
                   <Link
-                    href="/welcome"
+                    href={MINIAPP_ROUTES.WELCOME}
                     className="block w-full text-center bg-[#027A36] hover:bg-[#025625] text-white font-bold py-3.5 px-6 rounded-2xl shadow-[0_6px_16px_rgba(2,122,54,0.24)] transition active:scale-[0.98] text-sm"
                   >
                     กลับหน้าหลัก

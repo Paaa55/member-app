@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import WelcomePage from '@/app/welcome/page';
+import WelcomeView from '@/features/register/WelcomeView';
+import { MINIAPP_ROUTES } from '@/lib/routes';
 import {
   LoginPromptView,
   RegistrationRequiredView,
@@ -56,7 +57,7 @@ export default function OnboardingPreviewHub({
       onClose();
       return;
     }
-    router.push('/liff-test');
+    router.push(MINIAPP_ROUTES.MEMBER);
   };
 
   useEffect(() => {
@@ -65,7 +66,7 @@ export default function OnboardingPreviewHub({
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         if (onClose) onClose();
-        else router.push('/liff-test');
+        else router.push(MINIAPP_ROUTES.MEMBER);
       }
     };
     window.addEventListener('keydown', handleKeyDown);
@@ -84,7 +85,7 @@ export default function OnboardingPreviewHub({
     >
       {/* Active Onboarding Screen (100% Real UI Components, no extra bottom padding forcing scroll) */}
       <div className="w-full min-h-dvh">
-        {activeScreen === 'welcome' && <WelcomePage />}
+        {activeScreen === 'welcome' && <WelcomeView />}
 
         {activeScreen === 'login' && (
           <LoginPromptView onLogin={() => setActiveScreen('unregistered')} />

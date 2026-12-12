@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Noto_Sans_Thai } from "next/font/google";
 import "./globals.css";
-import { LiffProvider } from "@/providers/LiffProvider";
 
 const notoSansThai = Noto_Sans_Thai({
   variable: "--font-noto-thai",
@@ -44,9 +43,7 @@ export default function RootLayout({
       className={`${notoSansThai.variable} ${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <LiffProvider>
-          {children}
-        </LiffProvider>
+        {children}
       </body>
     </html>
   );

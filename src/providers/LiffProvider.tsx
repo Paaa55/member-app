@@ -10,6 +10,11 @@ import {
   type ReactNode,
 } from 'react';
 import liff from '@line/liff';
+import {
+  isMiniAppAutoLoginPath,
+  LIFF_OAUTH_QUERY_KEYS,
+  MINIAPP_ROUTES,
+} from '@/lib/routes';
 
 interface LiffUser {
   userId: string;
@@ -38,22 +43,7 @@ interface LiffContextType {
 const LiffContext = createContext<LiffContextType | null>(null);
 
 const AUTO_LOGIN_GUARD_KEY = 'tj_liff_auto_login_tried';
-const RETURN_PATH_KEY = 'tj_liff_return_path';
-
-// Routes where External Browser auto-login MUST NOT hijack the page (e.g. phone registration)
-const MANUAL_LOGIN_PATHS = ['/welcome', '/register/phone', '/register/line', '/branches', '/preview'];
-
-const OAUTH_QUERY_KEYS = [
-  'code',
-  'state',
-  'liffClientId',
-  'liffRedirectUri',
-  'liff.state',
-  'error',
-  'error_description',
-  'liffOAuth2Error',
-  'friendship_status_changed',
-];
+export const LIFF_RETURN_PATH_KEY = 'tj_liff_return_path';
 
 function buildCleanRedirectUri(customUri?: string): string {
   if (typeof window === 'undefined') return '';
@@ -62,11 +52,16 @@ function buildCleanRedirectUri(customUri?: string): string {
   }
 
   const url = new URL(window.location.href);
-  for (const key of OAUTH_QUERY_KEYS) {
+  for (const key of LIFF_OAUTH_QUERY_KEYS) {
     url.searchParams.delete(key);
   }
   url.hash = '';
   return url.toString();
+}
+
+function shouldSaveReturnPath(pathname: string): boolean {
+  const normalized = pathname !== '/' ? pathname.replace(/\/+$/, '') : '/';
+  return normalized !== '/' && normalized !== MINIAPP_ROUTES.ENTRY;
 }
 
 function shouldEnableAutoLoginOnExternalBrowser(): boolean {
@@ -74,8 +69,9 @@ function shouldEnableAutoLoginOnExternalBrowser(): boolean {
 
   const { pathname, search } = window.location;
 
-  // Never hijack welcome or registration routes so phone-only registration stays intact
-  if (MANUAL_LOGIN_PATHS.some((route) => pathname.startsWith(route))) {
+  // Explicit whitelist: ONLY dedicated MINI App entry/dashboard routes may trigger auto-login.
+  // Public Retail Website routes and onboarding/phone-registration routes never auto-redirect.
+  if (!isMiniAppAutoLoginPath(pathname)) {
     return false;
   }
 
@@ -137,10 +133,10 @@ function initializeLiff(): Promise<void> {
     if (withLoginOnExternalBrowser) {
       try {
         sessionStorage.setItem(AUTO_LOGIN_GUARD_KEY, '1');
-        // Remember current route if not root so `/` callback can restore it
-        if (window.location.pathname !== '/') {
+        // Remember current route if not entry route so `/miniapp` callback can restore it
+        if (shouldSaveReturnPath(window.location.pathname)) {
           sessionStorage.setItem(
-            RETURN_PATH_KEY,
+            LIFF_RETURN_PATH_KEY,
             `${window.location.pathname}${window.location.search}`,
           );
         }
@@ -309,9 +305,9 @@ export function LiffProvider({ children }: { children: ReactNode }) {
       const redirectUri = buildCleanRedirectUri(customRedirectUri);
 
       try {
-        if (window.location.pathname !== '/') {
+        if (shouldSaveReturnPath(window.location.pathname)) {
           sessionStorage.setItem(
-            RETURN_PATH_KEY,
+            LIFF_RETURN_PATH_KEY,
             `${window.location.pathname}${window.location.search}`,
           );
         }

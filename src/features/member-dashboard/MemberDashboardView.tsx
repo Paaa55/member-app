@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import { useLiff } from '@/providers/LiffProvider';
-import { Member, LineLoginResponse } from '@/types/member';
+import { Member } from '@/types/member';
 import {
   BIRTHDAY_COUPON,
   COUPON_ITEMS,
@@ -11,6 +11,12 @@ import {
   PromoItem,
 } from '@/data/memberCatalog';
 import { getBirthdayStatus } from '@/lib/formatters';
+import { ApiError } from '@/services/apiClient';
+import {
+  authenticateWithLine,
+  fetchCurrentMember,
+  updateCurrentMemberName,
+} from '@/services/authApi';
 import DashboardHeader from '@/components/layout/DashboardHeader';
 import BottomNav, { MainTabId } from '@/components/layout/BottomNav';
 import {
@@ -34,7 +40,7 @@ import BirthdayBanner from '@/features/birthday/BirthdayBanner';
 import HappyBirthdayModal from '@/features/birthday/HappyBirthdayModal';
 import NearbyBranchesView from '@/features/branches/NearbyBranchesView';
 
-export default function LiffTestPage() {
+export default function MemberDashboardView() {
   const {
     loading,
     error,
@@ -84,28 +90,7 @@ export default function LiffTestPage() {
     setRegistrationRequired(false);
 
     try {
-      const baseUrl = process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/$/, '');
-
-      if (!baseUrl) {
-        throw new Error('Missing NEXT_PUBLIC_API_BASE_URL');
-      }
-
-      const loginResponse = await fetch(`${baseUrl}/api/auth/line`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ idToken }),
-      });
-
-      const loginData = (await loginResponse.json()) as LineLoginResponse;
-
-      if (!loginResponse.ok) {
-        if (loginResponse.status === 401 && !isInClient) {
-          setRequiresRelogin(true);
-        }
-        throw new Error(loginData.message || 'LINE authentication failed');
-      }
+      const loginData = await authenticateWithLine(idToken);
 
       if (!loginData.isRegistered) {
         if (loginData.registrationToken) {
@@ -121,21 +106,12 @@ export default function LiffTestPage() {
 
       setAccessToken(loginData.accessToken);
 
-      const profileResponse = await fetch(`${baseUrl}/api/auth/me`, {
-        method: 'GET',
-        headers: {
-          Authorization: `Bearer ${loginData.accessToken}`,
-        },
-      });
-
-      const profileData = await profileResponse.json();
-
-      if (!profileResponse.ok) {
-        throw new Error(profileData.message || 'Cannot load member profile');
-      }
-
-      setMember(profileData as Member);
+      const profileData = await fetchCurrentMember(loginData.accessToken);
+      setMember(profileData);
     } catch (err) {
+      if (err instanceof ApiError && err.status === 401 && !isInClient) {
+        setRequiresRelogin(true);
+      }
       setApiError(
         err instanceof Error ? err.message : 'Something went wrong'
       );
@@ -225,32 +201,19 @@ export default function LiffTestPage() {
         throw new Error('กรุณาระบุชื่อ - นามสกุล');
       }
 
-      const baseUrl = process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/$/, '');
-      if (baseUrl && accessToken) {
+      if (accessToken) {
         try {
-          const res = await fetch(`${baseUrl}/api/auth/me`, {
-            method: 'PATCH',
-            headers: {
-              'Content-Type': 'application/json',
-              Authorization: `Bearer ${accessToken}`,
-            },
-            body: JSON.stringify({ name: trimmed }),
-          });
-
-          if (res.ok) {
-            const updated = await res.json();
-            setMember((prev) =>
-              prev ? { ...prev, ...(updated as Partial<Member>), name: trimmed } : prev
-            );
-            return;
-          }
-
-          if (res.status !== 404 && res.status !== 405) {
-            const errData = await res.json().catch(() => ({}));
-            throw new Error(errData.message || 'ไม่สามารถบันทึกชื่อสมาชิกได้');
-          }
+          const updated = await updateCurrentMemberName(accessToken, trimmed);
+          setMember((prev) =>
+            prev ? { ...prev, ...updated, name: trimmed } : prev
+          );
+          return;
         } catch (err) {
-          if (err instanceof Error && !err.message.includes('fetch')) {
+          if (err instanceof ApiError) {
+            if (err.status !== 0 && err.status !== 404 && err.status !== 405) {
+              throw new Error(err.message || 'ไม่สามารถบันทึกชื่อสมาชิกได้');
+            }
+          } else if (err instanceof Error && !err.message.includes('fetch')) {
             throw err;
           }
         }

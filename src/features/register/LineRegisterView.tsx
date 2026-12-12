@@ -5,6 +5,7 @@ import { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useLiff } from '@/providers/LiffProvider';
+import { MINIAPP_ROUTES } from '@/lib/routes';
 import TuenjaiLogo from '@/components/ui/TuenjaiLogo';
 import TuenjaiCardBackground from '@/components/ui/TuenjaiCardBackground';
 import { normalizePhoneNumber, formatDisplayPhone } from '@/lib/formatters';
@@ -123,7 +124,7 @@ export default function LineRegisterView({ previewStep }: LineRegisterViewProps 
       if (res.ok) {
         if (data.isRegistered && data.accessToken) {
           setAccessToken(data.accessToken);
-          router.replace('/liff-test');
+          router.replace(MINIAPP_ROUTES.MEMBER);
           return;
         }
         if (data.registrationToken) {
@@ -248,7 +249,7 @@ export default function LineRegisterView({ previewStep }: LineRegisterViewProps 
           setRegistrationToken(tokenData.registrationToken);
         } else if (tokenData.isRegistered && tokenData.accessToken) {
           setAccessToken(tokenData.accessToken);
-          router.replace('/liff-test');
+          router.replace(MINIAPP_ROUTES.MEMBER);
           return;
         }
       } catch {
@@ -304,7 +305,7 @@ export default function LineRegisterView({ previewStep }: LineRegisterViewProps 
         if (registerRes.status === 409) {
           if (registerData.message?.includes('LINE account already registered')) {
             // Already registered - route back to dashboard
-            router.replace('/liff-test');
+            router.replace(MINIAPP_ROUTES.MEMBER);
             return;
           }
           throw new Error('เบอร์โทรศัพท์นี้ถูกใช้งานหรือเชื่อมต่อกับบัญชีอื่นแล้ว');
@@ -322,7 +323,7 @@ export default function LineRegisterView({ previewStep }: LineRegisterViewProps 
 
       // Auto redirect to membership dashboard after 2 seconds
       setTimeout(() => {
-        router.replace('/liff-test');
+        router.replace(MINIAPP_ROUTES.MEMBER);
       }, 2000);
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : 'เกิดข้อผิดพลาดในการลงทะเบียน';
@@ -368,7 +369,7 @@ export default function LineRegisterView({ previewStep }: LineRegisterViewProps 
             เข้าสู่ระบบด้วย LINE
           </button>
           <Link
-            href="/welcome"
+            href={MINIAPP_ROUTES.WELCOME}
             className="inline-block mt-4 text-xs font-semibold text-[#027A36] hover:text-[#025625]"
           >
             กลับหน้าหลัก
@@ -384,7 +385,7 @@ export default function LineRegisterView({ previewStep }: LineRegisterViewProps 
         {/* Compact Top Back Row (keeps space tight below LINE's native navbar) */}
         <div className="flex items-center justify-between mb-2">
           <Link
-            href="/welcome"
+            href={MINIAPP_ROUTES.WELCOME}
             className="inline-flex items-center gap-1.5 text-xs font-bold text-[#027A36] hover:text-[#025625] py-1 px-2 -ml-2 rounded-xl hover:bg-[#E9F7EF] transition"
           >
             <IconArrowLeft className="w-4 h-4" />
@@ -699,7 +700,7 @@ export default function LineRegisterView({ previewStep }: LineRegisterViewProps 
               </p>
 
               <button
-                onClick={() => router.replace('/liff-test')}
+                onClick={() => router.replace(MINIAPP_ROUTES.MEMBER)}
                 type="button"
                 className="w-full bg-[#027A36] hover:bg-[#025625] text-white font-bold py-3.5 px-6 rounded-2xl shadow-[0_6px_16px_rgba(2,122,54,0.24)] transition active:scale-[0.98] text-sm"
               >
