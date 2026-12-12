@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" width="640" height="300" role="img" aria-label="ลดอย่างแรง">
+  <defs>
+    <linearGradient id="hotBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E61E2A"/>
+      <stop offset="100%" stop-color="#991B1B"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="300" rx="16" fill="url(#hotBg)"/>
+  <circle cx="560" cy="250" r="120" fill="#FFF08A" fill-opacity="0.18"/>
+  <rect x="30" y="28" width="152" height="34" rx="6" fill="#FFF08A"/>
+  <text x="106" y="51" text-anchor="middle" fill="#991B1B" font-family="'Noto Sans Thai',sans-serif" font-size="16" font-weight="900">ลดอย่างแรง!</text>
+  <text x="30" y="120" fill="#FFFFFF" font-family="'Noto Sans Thai',sans-serif" font-size="40" font-weight="900">ข้าวหอมมะลิ 5 กก.</text>
+  <text x="30" y="164" fill="#FFE4E6" font-family="'Noto Sans Thai',sans-serif" font-size="20" font-weight="700">ดีลสุดแรงประจำสัปดาห์ (DEMO)</text>
+  <rect x="30" y="196" width="232" height="72" rx="12" fill="#FFFFFF"/>
+  <text x="50" y="224" fill="#64748B" font-family="'Noto Sans Thai',sans-serif" font-size="14" font-weight="700">ราคาปกติ <tspan text-decoration="line-through">245฿</tspan></text>
+  <text x="50" y="256" fill="#E61E2A" font-family="'Noto Sans Thai',sans-serif" font-size="30" font-weight="900">เหลือ 189฿</text>
+
+  <!-- Right Price Tag Card -->
+  <g transform="translate(426, 44)">
+    <rect x="0" y="0" width="180" height="212" rx="18" fill="#FFF08A"/>
+    <rect x="16" y="16" width="148" height="44" rx="10" fill="#E61E2A"/>
+    <text x="90" y="45" text-anchor="middle" fill="#FFFFFF" font-family="'Noto Sans Thai',sans-serif" font-size="22" font-weight="900">ประหยัด 23%</text>
+    <text x="90" y="114" text-anchor="middle" fill="#7F1D1D" font-family="'Noto Sans Thai',sans-serif" font-size="16" font-weight="800">ราคาพิเศษสมาชิก</text>
+    <text x="90" y="164" text-anchor="middle" fill="#063B1F" font-family="'Noto Sans Thai',sans-serif" font-size="44" font-weight="900">189฿</text>
+    <text x="90" y="194" text-anchor="middle" fill="#027A36" font-family="'Noto Sans Thai',sans-serif" font-size="13" font-weight="800">รับ +7 แต้ม</text>
+  </g>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 360" width="1440" height="360" role="img" aria-label="กิจกรรมเตือนใจ พกถุงผ้ารักษ์ชุมชนภาคใต้">
+  <defs>
+    <linearGradient id="actBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#052E18"/>
+      <stop offset="50%" stop-color="#0B4F29"/>
+      <stop offset="100%" stop-color="#046C31"/>
+    </linearGradient>
+  </defs>
+  <rect width="1440" height="360" fill="url(#actBg)"/>
+  <!-- Lush stylized botanical foliage pattern (representing green community care) -->
+  <g fill="#22C55E" fill-opacity="0.14">
+    <circle cx="90" cy="60" r="110"/>
+    <circle cx="230" cy="300" r="130"/>
+    <circle cx="1320" cy="90" r="145"/>
+    <circle cx="1180" cy="310" r="120"/>
+    <circle cx="720" cy="40" r="90"/>
+  </g>
+  <g fill="#86EFAC" fill-opacity="0.1">
+    <circle cx="150" cy="180" r="70"/>
+    <circle cx="1260" cy="200" r="85"/>
+  </g>
+
+  <!-- Left Eco Bag / Community Card Visual -->
+  <g transform="translate(245, 58)">
+    <rect x="0" y="0" width="210" height="244" rx="26" fill="#FFFFFF" stroke="#86EFAC" stroke-width="5"/>
+    <path d="M68 74 Q105 24 142 74" fill="none" stroke="#027A36" stroke-width="8" stroke-linecap="round"/>
+    <rect x="46" y="72" width="118" height="114" rx="14" fill="#E9F7EF" stroke="#04A148" stroke-width="3"/>
+    <circle cx="105" cy="126" r="28" fill="#04A148"/>
+    <text x="105" y="135" text-anchor="middle" fill="#FFFFFF" font-family="'Noto Sans Thai',sans-serif" font-size="22" font-weight="900">♥</text>
+    <text x="105" y="218" text-anchor="middle" fill="#025625" font-family="'Noto Sans Thai',sans-serif" font-size="16" font-weight="900">รักษ์ชุมชนภาคใต้</text>
+  </g>
+
+  <!-- Center/Right Activity Headline & Coverage Badge -->
+  <g transform="translate(520, 66)">
+    <rect x="0" y="0" width="224" height="34" rx="17" fill="#FFF08A"/>
+    <text x="112" y="23" text-anchor="middle" fill="#052E18" font-family="'Noto Sans Thai',sans-serif" font-size="14" font-weight="900">กิจกรรมเพื่อชุมชน · เตือนใจ</text>
+
+    <text x="0" y="96" fill="#FFFFFF" font-family="'Noto Sans Thai',sans-serif" font-size="40" font-weight="900">ชวนพกถุงผ้า ลดใช้พลาสติก</text>
+    <text x="0" y="148" fill="#86EFAC" font-family="'Noto Sans Thai',sans-serif" font-size="36" font-weight="900">เคียงข้างทุกครอบครัวทั่วภาคใต้</text>
+
+    <text x="0" y="190" fill="#E6F9EE" font-family="'Noto Sans Thai',sans-serif" font-size="19" font-weight="600">ร่วมกิจกรรมลดถุงพลาสติกและคาราวานสินค้าประหยัดได้ที่สาขาใกล้บ้านคุณ</text>
+
+    <rect x="0" y="214" width="380" height="52" rx="12" fill="#FFFFFF"/>
+    <text x="190" y="248" text-anchor="middle" fill="#063B1F" font-family="'Noto Sans Thai',sans-serif" font-size="24" font-weight="900">36 สาขา · 9 จังหวัดภาคใต้</text>
+  </g>
+</svg>

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 420" width="1440" height="420" role="img" aria-label="เตือนใจเติมสุขทุกวัน ครบดี ถูกดี คู่ชุมชน">
+  <defs>
+    <linearGradient id="fb1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#026E30"/>
+      <stop offset="48%" stop-color="#04A148"/>
+      <stop offset="100%" stop-color="#037C37"/>
+    </linearGradient>
+    <radialGradient id="fbGlow" cx="50%" cy="46%" r="48%">
+      <stop offset="0%" stop-color="#FFF08A" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#FFF08A" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1440" height="420" fill="url(#fb1)"/>
+  <rect width="1440" height="420" fill="url(#fbGlow)"/>
+
+  <!-- Festive retail confetti & circles -->
+  <circle cx="130" cy="80" r="140" fill="#FFFFFF" fill-opacity="0.07"/>
+  <circle cx="1310" cy="340" r="170" fill="#01401B" fill-opacity="0.32"/>
+  <circle cx="1220" cy="70" r="95" fill="#E61E2A" fill-opacity="0.22"/>
+  <circle cx="240" cy="360" r="80" fill="#FFF08A" fill-opacity="0.14"/>
+
+  <!-- Left decorative retail basket & goods -->
+  <g transform="translate(115, 76)">
+    <rect x="0" y="96" width="150" height="190" rx="18" fill="#FFFFFF" fill-opacity="0.96"/>
+    <rect x="16" y="118" width="118" height="58" rx="10" fill="#04A148"/>
+    <text x="75" y="144" text-anchor="middle" fill="#FFFFFF" font-family="'Noto Sans Thai',sans-serif" font-size="16" font-weight="900">ข้าวหอมมะลิ</text>
+    <text x="75" y="164" text-anchor="middle" fill="#FFF08A" font-family="'Noto Sans Thai',sans-serif" font-size="12" font-weight="800">5 กก.</text>
+    <circle cx="75" cy="218" r="30" fill="#FFF1F2"/>
+    <text x="75" y="226" text-anchor="middle" fill="#E61E2A" font-family="'Noto Sans Thai',sans-serif" font-size="18" font-weight="900">189฿</text>
+
+    <rect x="128" y="138" width="118" height="150" rx="16" fill="#EFF6FF" stroke="#FFFFFF" stroke-width="5"/>
+    <rect x="142" y="156" width="90" height="48" rx="8" fill="#0284C7"/>
+    <text x="187" y="185" text-anchor="middle" fill="#FFFFFF" font-family="'Noto Sans Thai',sans-serif" font-size="13" font-weight="900">ของใช้ในบ้าน</text>
+    <text x="187" y="236" text-anchor="middle" fill="#0C2918" font-family="'Noto Sans Thai',sans-serif" font-size="22" font-weight="900">159฿</text>
+    <rect x="155" y="252" width="64" height="22" rx="11" fill="#E61E2A"/>
+    <text x="187" y="267" text-anchor="middle" fill="#FFFFFF" font-family="'Noto Sans Thai',sans-serif" font-size="11" font-weight="900">-26%</text>
+  </g>
+
+  <!-- Center Bold Thai Campaign Typography -->
+  <g transform="translate(720, 0)" text-anchor="middle">
+    <rect x="-150" y="42" width="300" height="38" rx="19" fill="#E61E2A"/>
+    <text x="0" y="67" fill="#FFFFFF" font-family="'Noto Sans Thai',sans-serif" font-size="17" font-weight="900">เทศกาลความคุ้มค่า · DEMO</text>
+
+    <text x="0" y="164" fill="#FFFFFF" font-family="'Noto Sans Thai',sans-serif" font-size="68" font-weight="900">เตือนใจเติมสุข</text>
+    <text x="0" y="238" fill="#FFF08A" font-family="'Noto Sans Thai',sans-serif" font-size="64" font-weight="900">ครบดี ถูกดี ทุกวัน!</text>
+
+    <text x="0" y="290" fill="#E6F9EE" font-family="'Noto Sans Thai',sans-serif" font-size="22" font-weight="700">ช้อปโปรแรง ลดสูงสุด 40% พร้อมสะสมแต้ม TJ Member ทุกสาขาภาคใต้</text>
+
+    <rect x="-142" y="320" width="284" height="52" rx="26" fill="#FFFFFF"/>
+    <text x="0" y="353" fill="#025625" font-family="'Noto Sans Thai',sans-serif" font-size="20" font-weight="900">ดูโปรโมชั่นพิเศษทั้งหมด →</text>
+  </g>
+
+  <!-- Right Promo Starburst & Member Perks -->
+  <g transform="translate(1070, 74)">
+    <rect x="0" y="20" width="248" height="248" rx="28" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="2.5"/>
+    <circle cx="124" cy="112" r="76" fill="#E61E2A" stroke="#FFF08A" stroke-width="4"/>
+    <text x="124" y="96" text-anchor="middle" fill="#FFE4E6" font-family="'Noto Sans Thai',sans-serif" font-size="18" font-weight="800">ลดแรงสูงสุด</text>
+    <text x="124" y="144" text-anchor="middle" fill="#FFF08A" font-family="'Noto Sans Thai',sans-serif" font-size="52" font-weight="900">40%</text>
+    <rect x="26" y="208" width="196" height="40" rx="20" fill="#063B1F"/>
+    <text x="124" y="234" text-anchor="middle" fill="#FFF08A" font-family="'Noto Sans Thai',sans-serif" font-size="16" font-weight="900">36 สาขา ทั่วภาคใต้</text>
+  </g>
+</svg>

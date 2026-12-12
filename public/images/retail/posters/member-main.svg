@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 540" width="540" height="540" role="img" aria-label="สมาชิก TJ Member สะสมแต้มแลกส่วนลด">
+  <defs>
+    <linearGradient id="memMain" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#04A148"/>
+      <stop offset="100%" stop-color="#052E18"/>
+    </linearGradient>
+  </defs>
+  <rect width="540" height="540" rx="20" fill="url(#memMain)"/>
+  <circle cx="465" cy="80" r="140" fill="#FFF08A" fill-opacity="0.14"/>
+  <circle cx="65" cy="480" r="120" fill="#FFFFFF" fill-opacity="0.06"/>
+
+  <rect x="34" y="34" width="214" height="40" rx="20" fill="#FFF08A"/>
+  <text x="141" y="60" text-anchor="middle" fill="#052E18" font-family="'Noto Sans Thai',sans-serif" font-size="17" font-weight="900">TJ MEMBER CARD</text>
+
+  <text x="34" y="146" fill="#FFFFFF" font-family="'Noto Sans Thai',sans-serif" font-size="48" font-weight="900">สะสมแต้มทุกวัน</text>
+  <text x="34" y="204" fill="#FFF08A" font-family="'Noto Sans Thai',sans-serif" font-size="44" font-weight="900">ใช้แทนส่วนลดได้เลย</text>
+
+  <!-- Big Equation Callout -->
+  <rect x="34" y="246" width="472" height="146" rx="20" fill="#FFFFFF"/>
+  <text x="270" y="294" text-anchor="middle" fill="#027A36" font-family="'Noto Sans Thai',sans-serif" font-size="20" font-weight="800">ทุกยอดการใช้จ่ายที่เตือนใจพาณิชย์</text>
+  <text x="270" y="356" text-anchor="middle" fill="#063B1F" font-family="'Noto Sans Thai',sans-serif" font-size="52" font-weight="900">25฿ <tspan fill="#E61E2A">=</tspan> 1 แต้ม</text>
+
+  <text x="270" y="438" text-anchor="middle" fill="#D1F2DF" font-family="'Noto Sans Thai',sans-serif" font-size="18" font-weight="700">สแกนบาร์โค้ดผ่าน LINE MINI App ได้ครบทุก 36 สาขา</text>
+
+  <rect x="110" y="464" width="320" height="48" rx="24" fill="#FFF08A"/>
+  <text x="270" y="495" text-anchor="middle" fill="#052E18" font-family="'Noto Sans Thai',sans-serif" font-size="19" font-weight="900">เข้าใช้งาน TJ Member →</text>
+</svg>
