@@ -340,7 +340,7 @@ export default function NearbyBranchesView({
       <main className="flex-1 bg-[#F7FAF8] text-[#112418] selection:bg-[#04A148]/20">
         {/* Compact Single-Row Retail Branch Header Bar */}
         <section className="bg-white border-b border-[#E1ECE5]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 min-w-0">
               <nav aria-label="Breadcrumb" className="text-xs font-semibold text-[#5A7264]">
                 <ol className="flex items-center gap-1.5">
@@ -374,7 +374,7 @@ export default function NearbyBranchesView({
         {/* Compact Single-Screen Split Layout on Desktop (fits within 1 viewport) */}
         <section
           aria-label="แผนที่และรายการสาขาเตือนใจ"
-          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 lg:py-3.5 lg:h-[calc(100dvh-7.75rem)] lg:min-h-[520px] lg:max-h-[820px]"
+          className="max-w-6xl mx-auto px-4 sm:px-6 py-3 lg:py-3.5 lg:h-[calc(100dvh-7.75rem)] lg:min-h-[520px] lg:max-h-[820px]"
         >
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5 lg:gap-5 lg:h-full">
             {/* Interactive Mapbox Canvas (Top compact on Mobile, Right full-height on Desktop) */}

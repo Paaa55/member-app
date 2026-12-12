@@ -195,6 +195,22 @@ export const ACTIVITY_BANNER_SLIDES: ActivityBannerSlide[] = [
     href: RETAIL_ROUTES.NEWS,
     isDemo: true,
   },
+  {
+    id: 'act-member-day',
+    title: 'กิจกรรมวันสมาชิก TJ Member Day · แต้มคูณ 2 ทุกวันศุกร์',
+    image: '/images/retail/posters/activity-member-day.svg',
+    imageAlt: 'กิจกรรมวันสมาชิก TJ Member Day ช้อปวันศุกร์รับแต้มสะสม x2',
+    href: MINIAPP_ROUTES.ENTRY,
+    isDemo: true,
+  },
+  {
+    id: 'act-community-fair',
+    title: 'คาราวานสินค้าประหยัด คู่ชุมชน 36 สาขา',
+    image: '/images/retail/posters/activity-community-fair.svg',
+    imageAlt: 'มหกรรมคาราวานสินค้าประหยัด เตือนใจคู่ชุมชน 36 สาขา',
+    href: RETAIL_ROUTES.PROMOTIONS,
+    isDemo: true,
+  },
 ];
 
 export const HOME_HIGHLIGHTS: HighlightItem[] = [

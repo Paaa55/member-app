@@ -13,10 +13,11 @@ interface FullBleedHeroProps {
 
 export default function FullBleedHero({ slides }: FullBleedHeroProps) {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
+  const [isHoverPaused, setIsHoverPaused] = useState(false);
+  const [isUserPaused, setIsUserPaused] = useState(false);
 
   const total = slides.length;
-  const activeSlide = slides[activeIndex] ?? slides[0];
+  const isPaused = isHoverPaused || isUserPaused;
 
   useEffect(() => {
     if (total <= 1 || isPaused) return;
@@ -29,33 +30,21 @@ export default function FullBleedHero({ slides }: FullBleedHeroProps) {
 
     const timer = window.setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % total);
-    }, 6000);
+    }, 5500);
 
     return () => window.clearInterval(timer);
   }, [total, isPaused]);
 
-  if (!activeSlide) return null;
-
-  const isMiniApp = activeSlide.href === MINIAPP_ROUTES.ENTRY;
-
-  const bannerContent = (
-    <img
-      src={activeSlide.image}
-      alt={activeSlide.imageAlt}
-      width={1440}
-      height={420}
-      className="block w-full aspect-[1440/420] max-h-[440px] object-cover"
-    />
-  );
+  if (total === 0) return null;
 
   return (
     <section
       aria-roledescription="carousel"
       aria-label="แบนเนอร์แคมเปญหลัก เตือนใจพาณิชย์"
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
-      onFocus={() => setIsPaused(true)}
-      onBlur={() => setIsPaused(false)}
+      onMouseEnter={() => setIsHoverPaused(true)}
+      onMouseLeave={() => setIsHoverPaused(false)}
+      onFocus={() => setIsHoverPaused(true)}
+      onBlur={() => setIsHoverPaused(false)}
       className="relative w-full bg-white overflow-hidden"
     >
       <h1 className="sr-only">
@@ -63,16 +52,59 @@ export default function FullBleedHero({ slides }: FullBleedHeroProps) {
       </h1>
 
       <div className="w-full bg-[#04A148]">
-        <div className="max-w-[1600px] mx-auto relative">
-          {isMiniApp ? (
-            <a href={activeSlide.href} aria-label={activeSlide.title} className="block">
-              {bannerContent}
-            </a>
-          ) : (
-            <Link href={activeSlide.href} aria-label={activeSlide.title} className="block">
-              {bannerContent}
-            </Link>
-          )}
+        <div className="max-w-[1600px] mx-auto relative overflow-hidden">
+          {/* Smooth GPU-Composited Horizontal Sliding Track */}
+          <div
+            className="flex transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none will-change-transform"
+            style={{ transform: `translate3d(-${activeIndex * 100}%, 0, 0)` }}
+          >
+            {slides.map((slide, idx) => {
+              const isMiniApp = slide.href === MINIAPP_ROUTES.ENTRY;
+              const isCurrent = idx === activeIndex;
+              const bannerImg = (
+                <img
+                  src={slide.image}
+                  alt={slide.imageAlt}
+                  width={1440}
+                  height={420}
+                  className={`block w-full aspect-[1440/420] max-h-[440px] object-cover transition-transform duration-700 ease-out motion-reduce:transition-none ${
+                    isCurrent ? 'scale-100' : 'scale-[1.03]'
+                  }`}
+                />
+              );
+
+              return (
+                <div
+                  key={slide.id}
+                  role="group"
+                  aria-roledescription="slide"
+                  aria-label={`${idx + 1} จาก ${total}: ${slide.title}`}
+                  aria-hidden={!isCurrent}
+                  className="w-full shrink-0"
+                >
+                  {isMiniApp ? (
+                    <a
+                      href={slide.href}
+                      aria-label={slide.title}
+                      tabIndex={isCurrent ? 0 : -1}
+                      className="block"
+                    >
+                      {bannerImg}
+                    </a>
+                  ) : (
+                    <Link
+                      href={slide.href}
+                      aria-label={slide.title}
+                      tabIndex={isCurrent ? 0 : -1}
+                      className="block"
+                    >
+                      {bannerImg}
+                    </Link>
+                  )}
+                </div>
+              );
+            })}
+          </div>
 
           {total > 1 && (
             <>
@@ -80,7 +112,7 @@ export default function FullBleedHero({ slides }: FullBleedHeroProps) {
                 type="button"
                 onClick={() => setActiveIndex((prev) => (prev - 1 + total) % total)}
                 aria-label="แบนเนอร์ก่อนหน้า"
-                className="hidden sm:flex absolute left-4 top-1/2 -translate-y-1/2 h-10 w-10 items-center justify-center rounded-full bg-black/30 hover:bg-black/50 text-white backdrop-blur-xs transition"
+                className="hidden sm:flex absolute left-4 top-1/2 -translate-y-1/2 h-10 w-10 items-center justify-center rounded-full bg-black/35 hover:bg-black/60 active:scale-95 text-white backdrop-blur-xs shadow-md transition"
               >
                 <IconArrowLeft className="w-5 h-5" />
               </button>
@@ -88,7 +120,7 @@ export default function FullBleedHero({ slides }: FullBleedHeroProps) {
                 type="button"
                 onClick={() => setActiveIndex((prev) => (prev + 1) % total)}
                 aria-label="แบนเนอร์ถัดไป"
-                className="hidden sm:flex absolute right-4 top-1/2 -translate-y-1/2 h-10 w-10 items-center justify-center rounded-full bg-black/30 hover:bg-black/50 text-white backdrop-blur-xs transition"
+                className="hidden sm:flex absolute right-4 top-1/2 -translate-y-1/2 h-10 w-10 items-center justify-center rounded-full bg-black/35 hover:bg-black/60 active:scale-95 text-white backdrop-blur-xs shadow-md transition"
               >
                 <IconChevronRight className="w-5 h-5" />
               </button>
@@ -98,29 +130,36 @@ export default function FullBleedHero({ slides }: FullBleedHeroProps) {
       </div>
 
       {total > 1 && (
-        <div
-          role="tablist"
-          aria-label="เลือกสไลด์แบนเนอร์"
-          className="flex items-center justify-center gap-2 py-2.5 bg-white sm:bg-black/30 sm:px-3 sm:py-1.5 sm:rounded-full sm:backdrop-blur-xs sm:absolute sm:bottom-3 sm:left-1/2 sm:-translate-x-1/2"
-        >
-          {slides.map((slide, idx) => {
-            const isActive = idx === activeIndex;
-            return (
-              <button
-                key={slide.id}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                aria-label={`สไลด์ที่ ${idx + 1}: ${slide.title}`}
-                onClick={() => setActiveIndex(idx)}
-                className={`h-2 rounded-full transition-all ${
-                  isActive
-                    ? 'w-6 bg-[#04A148] sm:bg-[#FFF08A]'
-                    : 'w-2 bg-[#CBD8D0] sm:bg-white/55 hover:bg-[#82C39C] sm:hover:bg-white/85'
-                }`}
-              />
-            );
-          })}
+        <div className="flex items-center justify-center gap-2 py-2.5 bg-white sm:bg-black/35 sm:px-3.5 sm:py-1.5 sm:rounded-full sm:backdrop-blur-xs sm:absolute sm:bottom-3 sm:left-1/2 sm:-translate-x-1/2">
+          <div role="tablist" aria-label="เลือกสไลด์แบนเนอร์" className="flex items-center gap-2">
+            {slides.map((slide, idx) => {
+              const isActive = idx === activeIndex;
+              return (
+                <button
+                  key={slide.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  aria-label={`สไลด์ที่ ${idx + 1}: ${slide.title}`}
+                  onClick={() => setActiveIndex(idx)}
+                  className={`h-2 rounded-full transition-all duration-300 ${
+                    isActive
+                      ? 'w-7 bg-[#04A148] sm:bg-[#FFF08A]'
+                      : 'w-2 bg-[#CBD8D0] sm:bg-white/55 hover:bg-[#82C39C] sm:hover:bg-white/85'
+                  }`}
+                />
+              );
+            })}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setIsUserPaused((prev) => !prev)}
+            aria-label={isUserPaused ? 'เล่นสไลด์อัตโนมัติ' : 'หยุดสไลด์อัตโนมัติ'}
+            className="ml-1 rounded-full bg-[#EFF5F1] sm:bg-white/15 px-2 py-0.5 text-[10px] font-bold text-[#2D4738] sm:text-white hover:bg-[#E1EFE6] sm:hover:bg-white/25 transition"
+          >
+            {isUserPaused ? 'เล่น' : 'หยุด'}
+          </button>
         </div>
       )}
     </section>

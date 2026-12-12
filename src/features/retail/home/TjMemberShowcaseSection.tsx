@@ -2,6 +2,7 @@
 import { MemberBentoData } from '@/data/retail/homeShowcase';
 import { MINIAPP_ROUTES } from '@/lib/routes';
 import { IconChevronRight, IconCrown } from '@/components/ui/Icons';
+import LineAddFriendQrCard from '@/components/retail/LineAddFriendQrCard';
 
 interface TjMemberShowcaseSectionProps {
   data: MemberBentoData;
@@ -114,6 +115,9 @@ export default function TjMemberShowcaseSection({ data }: TjMemberShowcaseSectio
             </a>
           </div>
         </div>
+
+        {/* Scannable Mock LINE Add Friend QR Strip */}
+        <LineAddFriendQrCard variant="showcase" />
       </div>
     </section>
   );

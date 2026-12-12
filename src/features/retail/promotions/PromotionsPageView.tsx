@@ -55,7 +55,7 @@ export default function PromotionsPageView({
     <main className="flex-1 bg-white">
       {/* Commercial Promotions Header Banner */}
       <section className="bg-[#FFF7F7] border-b border-[#F2D9DC] py-8 sm:py-11">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-4">
           <nav aria-label="Breadcrumb" className="text-xs font-semibold text-[#5C6B62]">
             <ol className="flex items-center gap-2">
               <li>
@@ -128,7 +128,7 @@ export default function PromotionsPageView({
         </div>
       </section>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-12">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-12">
         {/* Featured Campaign Spotlight */}
         {activeCategory === 'all' && featuredPromo && (
           <section aria-labelledby="featured-promo-heading">

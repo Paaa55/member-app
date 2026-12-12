@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 360" width="1440" height="360">
+  <defs>
+    <linearGradient id="bgFair" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0C4A6E"/>
+      <stop offset="50%" stop-color="#065F46"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+  </defs>
+  <rect width="1440" height="360" fill="url(#bgFair)"/>
+  <circle cx="1290" cy="300" r="240" fill="#34D399" opacity="0.16"/>
+  <circle cx="140" cy="40" r="190" fill="#FDE047" opacity="0.12"/>
+
+  <!-- Left Content -->
+  <g transform="translate(110, 62)">
+    <rect width="290" height="38" rx="19" fill="#E61E2A"/>
+    <text x="145" y="25" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="900" fill="#FFF08A">COMMUNITY CARAVAN FAIR</text>
+
+    <text x="0" y="102" font-family="sans-serif" font-size="46" font-weight="900" fill="#FFFFFF">คาราวานสินค้าประหยัด คู่ชุมชน</text>
+    <text x="0" y="156" font-family="sans-serif" font-size="28" font-weight="800" fill="#FFF08A">ยกขบวนสินค้าอุปโภคบริโภคราคาคุ้ม ลดค่าครองชีพทุกเดือน</text>
+    <text x="0" y="202" font-family="sans-serif" font-size="20" font-weight="600" fill="#E0F2FE">จัดกิจกรรมหมุนเวียนหน้าร้านทั้ง 36 สาขา พร้อมโปรโมชั่นนาทีทอง (กิจกรรมตัวอย่าง DEMO)</text>
+  </g>
+
+  <!-- Right Graphic Cards -->
+  <g transform="translate(1030, 64)">
+    <rect x="0" y="0" width="290" height="232" rx="28" fill="#FFFFFF" opacity="0.12" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="2"/>
+    <rect x="28" y="30" width="234" height="58" rx="16" fill="#04A148"/>
+    <text x="145" y="67" text-anchor="middle" font-family="sans-serif" font-size="24" font-weight="900" fill="#FFFFFF">ครบดี · ถูกดี</text>
+    <rect x="28" y="106" width="110" height="96" rx="16" fill="#FFF08A"/>
+    <text x="83" y="154" text-anchor="middle" font-family="sans-serif" font-size="34" font-weight="900" fill="#062E18">36</text>
+    <text x="83" y="182" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="800" fill="#062E18">สาขาที่ร่วมรายการ</text>
+    <rect x="152" y="106" width="110" height="96" rx="16" fill="#E61E2A"/>
+    <text x="207" y="154" text-anchor="middle" font-family="sans-serif" font-size="32" font-weight="900" fill="#FFF08A">ลดแรง</text>
+    <text x="207" y="182" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="800" fill="#FFFFFF">ทุกสุดสัปดาห์</text>
+  </g>
+</svg>

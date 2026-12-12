@@ -8,7 +8,6 @@ import NewTryProductsSection from '@/features/retail/home/NewTryProductsSection'
 import DailyAndHotDealsSection from '@/features/retail/home/DailyAndHotDealsSection';
 import TjMemberShowcaseSection from '@/features/retail/home/TjMemberShowcaseSection';
 import ActivityBannerSection from '@/features/retail/home/ActivityBannerSection';
-import BrandValueStrip from '@/features/retail/home/BrandValueStrip';
 import {
   ACTIVITY_BANNER_SLIDES,
   HOME_FULL_HERO_SLIDES,
@@ -26,16 +25,16 @@ export const metadata: Metadata = {
 /**
  * Flagship Modern Thai Retail Homepage (`/`).
  *
- * Rich alternating section cadence with live promo ticker, quick category dock,
- * clickable mixed-price catalog showcase, deep-emerald TJ Member VIP showcase,
- * and community trust strip — isolated from LiffProvider.
+ * Rich alternating section cadence with animated hero & activity carousels,
+ * live promo ticker, quick category dock, clickable mixed-price catalog showcase,
+ * and deep-emerald TJ Member VIP showcase — isolated from LiffProvider.
  */
 export default function RetailHomePage() {
   return (
     <main id="top" className="flex-1 bg-white">
       <LegacyLiffBridge />
 
-      {/* 1. Full-Bleed Main Campaign Hero */}
+      {/* 1. Animated Full-Bleed Main Campaign Hero */}
       <FullBleedHero slides={HOME_FULL_HERO_SLIDES} />
 
       {/* 2. Live Retail Promo Ticker (with accessible Pause/Play control) */}
@@ -56,11 +55,8 @@ export default function RetailHomePage() {
       {/* 7. สมาชิก TJ Member (Deep Emerald VIP Showcase -> /miniapp) */}
       <TjMemberShowcaseSection data={TJ_MEMBER_BENTO} />
 
-      {/* 8. กิจกรรม (Full-Width Community Activity Banner) */}
+      {/* 8. กิจกรรม (Animated Multi-Slide Community Activity Carousel) */}
       <ActivityBannerSection slides={ACTIVITY_BANNER_SLIDES} />
-
-      {/* 9. Brand Value Pillars & Southern Thailand Trust Strip */}
-      <BrandValueStrip />
     </main>
   );
 }

@@ -56,7 +56,7 @@ export default function NewTryProductsSection({ products }: NewTryProductsSectio
 
         {/* 4-Column Clickable Mixed-Price Product Cards -> /products/[slug] */}
         <div className="relative">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+          <div key={page} className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 tj-slide-fade">
             {currentProducts.map((product) => {
               const discount = getCatalogDiscountPercent(product);
               const hasPromo =

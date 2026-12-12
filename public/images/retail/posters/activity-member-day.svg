@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 360" width="1440" height="360">
+  <defs>
+    <linearGradient id="bgMember" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#052E18"/>
+      <stop offset="55%" stop-color="#035B2B"/>
+      <stop offset="100%" stop-color="#047A37"/>
+    </linearGradient>
+    <linearGradient id="goldBadge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF4A8"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+  <rect width="1440" height="360" fill="url(#bgMember)"/>
+  <circle cx="1220" cy="70" r="240" fill="#FFF08A" opacity="0.1"/>
+  <circle cx="180" cy="340" r="210" fill="#34D399" opacity="0.12"/>
+  <g opacity="0.14" fill="#FFFFFF">
+    <circle cx="120" cy="60" r="4"/><circle cx="160" cy="60" r="4"/><circle cx="200" cy="60" r="4"/>
+    <circle cx="120" cy="100" r="4"/><circle cx="160" cy="100" r="4"/><circle cx="200" cy="100" r="4"/>
+    <circle cx="1280" cy="260" r="4"/><circle cx="1320" cy="260" r="4"/><circle cx="1360" cy="260" r="4"/>
+    <circle cx="1280" cy="300" r="4"/><circle cx="1320" cy="300" r="4"/><circle cx="1360" cy="300" r="4"/>
+  </g>
+
+  <!-- Left Content -->
+  <g transform="translate(110, 62)">
+    <rect width="260" height="38" rx="19" fill="#FFF08A"/>
+    <text x="130" y="25" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="900" fill="#062E18">ACTIVITY · TJ MEMBER DAY</text>
+
+    <text x="0" y="102" font-family="sans-serif" font-size="48" font-weight="900" fill="#FFFFFF">กิจกรรมวันสมาชิก เตือนใจ</text>
+    <text x="0" y="156" font-family="sans-serif" font-size="30" font-weight="800" fill="#FFF08A">ช้อปทุกวันศุกร์ รับแต้มสะสม x2 พร้อมลุ้นคูปองพิเศษ</text>
+    <text x="0" y="202" font-family="sans-serif" font-size="20" font-weight="600" fill="#D1FAE5">ร่วมสนุกได้ทุกสาขา เพียงแสดงบาร์โค้ด TJ Member ที่จุดชำระเงิน (กิจกรรมตัวอย่าง DEMO)</text>
+  </g>
+
+  <!-- Right Emblem Visual -->
+  <g transform="translate(1035, 58)">
+    <rect x="0" y="0" width="280" height="244" rx="28" fill="#FFFFFF" opacity="0.1" stroke="#FFF08A" stroke-opacity="0.45" stroke-width="2"/>
+    <circle cx="140" cy="96" r="56" fill="url(#goldBadge)"/>
+    <text x="140" y="108" text-anchor="middle" font-family="sans-serif" font-size="40" font-weight="900" fill="#062E18">x2</text>
+    <text x="140" y="185" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="900" fill="#FFFFFF">TJ MEMBER</text>
+    <text x="140" y="216" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="700" fill="#FFF08A">แต้มคูณสองทุกวันศุกร์</text>
+  </g>
+</svg>

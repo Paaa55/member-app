@@ -42,7 +42,7 @@ export default function NewsPageView({ articles }: NewsPageViewProps) {
     <main className="flex-1 bg-white">
       {/* Compact Editorial Secondary Page Header */}
       <section className="bg-[#F6F8F7] border-b border-[#E3EAE6] py-8 sm:py-10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-4">
           <nav aria-label="Breadcrumb" className="text-xs font-semibold text-[#5C6B62]">
             <ol className="flex items-center gap-2">
               <li>
@@ -104,7 +104,7 @@ export default function NewsPageView({ articles }: NewsPageViewProps) {
         </div>
       </section>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 space-y-10">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-12 space-y-10">
         {/* Featured Story */}
         {activeCategory === 'all' && featuredArticle && (
           <section aria-labelledby="featured-news-heading">
