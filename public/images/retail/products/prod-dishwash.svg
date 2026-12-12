@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="น้ำยาล้างจานสูตรอ่อนโยน แพ็ก 3 ถุง">
+  <rect width="400" height="400" fill="#F6F7F6"/>
+  <ellipse cx="200" cy="344" rx="122" ry="15" fill="#D5DFD8"/>
+  <g transform="translate(82, 82)">
+    <rect x="0" y="34" width="108" height="214" rx="20" fill="#86EFAC" stroke="#16A34A" stroke-width="3"/>
+    <rect x="128" y="34" width="108" height="214" rx="20" fill="#86EFAC" stroke="#16A34A" stroke-width="3"/>
+    <rect x="54" y="8" width="128" height="246" rx="24" fill="#16A34A"/>
+    <rect x="70" y="38" width="96" height="156" rx="14" fill="#FFFFFF"/>
+    <circle cx="118" cy="86" r="24" fill="#FEF08A"/>
+    <text x="118" y="142" text-anchor="middle" fill="#025625" font-family="'Noto Sans Thai',sans-serif" font-size="16" font-weight="900">น้ำยาล้างจาน</text>
+    <text x="118" y="166" text-anchor="middle" fill="#16A34A" font-family="'Noto Sans Thai',sans-serif" font-size="12" font-weight="800">แพ็ก 3 ถุง</text>
+    <text x="118" y="228" text-anchor="middle" fill="#FFF08A" font-family="'Noto Sans Thai',sans-serif" font-size="12" font-weight="800">750 มล. · DEMO</text>
+  </g>
+</svg>

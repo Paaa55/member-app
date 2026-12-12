@@ -6,7 +6,10 @@
 
 export const RETAIL_ROUTES = {
   HOME: '/',
+  CATEGORIES: '/#categories',
   PROMOTIONS: '/promotions',
+  FEATURED_PRODUCTS: '/#featured-products',
+  BEST_SELLERS: '/#best-sellers',
   NEWS: '/news',
   BRANCHES: '/branches',
   ABOUT: '/#about',

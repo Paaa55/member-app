@@ -167,20 +167,16 @@ export default function HeroBanner({ slides }: HeroBannerProps) {
           <div className="lg:col-span-6 order-1 lg:order-2">
             <div className="relative overflow-hidden rounded-[26px] border border-[#04A148]/18 bg-white shadow-[0_18px_44px_-16px_rgba(8,56,30,0.22)]">
               <img
-                src={currentSlide.image}
+                src={currentSlide.desktopImage}
                 alt={currentSlide.imageAlt}
                 width={800}
                 height={540}
                 className="block w-full aspect-[800/540] object-cover"
               />
-              {currentSlide.highlightStat && (
+              {currentSlide.offerHighlight && (
                 <div className="hidden sm:flex items-center gap-3 absolute bottom-4 left-4 rounded-2xl bg-white/95 backdrop-blur-md px-4 py-2.5 shadow-md border border-[#04A148]/15">
-                  <span className="text-base font-black text-[#027A36] tabular-nums">
-                    {currentSlide.highlightStat.value}
-                  </span>
-                  <span className="h-4 w-px bg-[#D7E6DD]" aria-hidden="true" />
-                  <span className="text-xs font-semibold text-[#294335]">
-                    {currentSlide.highlightStat.label}
+                  <span className="text-xs font-extrabold text-[#027A36]">
+                    {currentSlide.offerHighlight}
                   </span>
                 </div>
               )}

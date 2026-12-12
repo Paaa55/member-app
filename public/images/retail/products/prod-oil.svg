@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="น้ำมันพืชปรุงอาหาร แพ็กคู่">
+  <rect width="400" height="400" fill="#F6F7F6"/>
+  <ellipse cx="200" cy="346" rx="115" ry="15" fill="#D5DFD8"/>
+  <!-- Left bottle -->
+  <g transform="translate(106, 62)">
+    <rect x="28" y="0" width="36" height="28" rx="6" fill="#E61E2A"/>
+    <path d="M22 28 H70 L84 68 V264 A16 16 0 0 1 68 280 H24 A16 16 0 0 1 8 264 V68 Z" fill="#FACC15" stroke="#CA8A04" stroke-width="2.5"/>
+    <rect x="16" y="114" width="60" height="86" rx="8" fill="#FFFFFF"/>
+    <text x="46" y="152" text-anchor="middle" fill="#027A36" font-family="'Noto Sans Thai',sans-serif" font-size="13" font-weight="900">น้ำมันพืช</text>
+    <text x="46" y="176" text-anchor="middle" fill="#CA8A04" font-family="'Noto Sans Thai',sans-serif" font-size="12" font-weight="800">1 ลิตร</text>
+  </g>
+  <!-- Right bottle -->
+  <g transform="translate(202, 62)">
+    <rect x="28" y="0" width="36" height="28" rx="6" fill="#E61E2A"/>
+    <path d="M22 28 H70 L84 68 V264 A16 16 0 0 1 68 280 H24 A16 16 0 0 1 8 264 V68 Z" fill="#FDE047" stroke="#CA8A04" stroke-width="2.5"/>
+    <rect x="16" y="114" width="60" height="86" rx="8" fill="#FFFFFF"/>
+    <text x="46" y="152" text-anchor="middle" fill="#027A36" font-family="'Noto Sans Thai',sans-serif" font-size="13" font-weight="900">น้ำมันพืช</text>
+    <text x="46" y="176" text-anchor="middle" fill="#CA8A04" font-family="'Noto Sans Thai',sans-serif" font-size="12" font-weight="800">1 ลิตร</text>
+  </g>
+  <rect x="132" y="294" width="136" height="32" rx="16" fill="#027A36"/>
+  <text x="200" y="315" text-anchor="middle" fill="#FFFFFF" font-family="'Noto Sans Thai',sans-serif" font-size="13" font-weight="900">แพ็กคู่ x2 · DEMO</text>
+</svg>

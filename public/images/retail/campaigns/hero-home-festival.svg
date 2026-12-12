@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 460" width="880" height="460" role="img" aria-label="แคมเปญจัดบ้านรับเทศกาลและชุดของขวัญ">
+  <rect width="880" height="460" fill="#B91C1C"/>
+  <circle cx="775" cy="95" r="190" fill="#DC2626"/>
+  <circle cx="95" cy="435" r="150" fill="#7F1D1D"/>
+
+  <g transform="translate(52, 48)">
+    <rect x="0" y="0" width="196" height="36" rx="6" fill="#FFF08A"/>
+    <text x="98" y="24" text-anchor="middle" fill="#7F1D1D" font-family="'Noto Sans Thai',sans-serif" font-size="15" font-weight="900">SEASONAL · DEMO</text>
+
+    <text x="0" y="104" fill="#FFFFFF" font-family="'Noto Sans Thai',sans-serif" font-size="44" font-weight="900">จัดบ้านรับเทศกาล</text>
+    <text x="0" y="160" fill="#FFF08A" font-family="'Noto Sans Thai',sans-serif" font-size="48" font-weight="900">ของใช้ &amp; ชุดของขวัญ</text>
+    <text x="0" y="206" fill="#FFE4E6" font-family="'Noto Sans Thai',sans-serif" font-size="20" font-weight="600">ชั้นวางจัดเก็บ · กล่องถนอมอาหาร · กระเช้าส่งสุข</text>
+
+    <rect x="0" y="242" width="276" height="74" rx="12" fill="#FFFFFF"/>
+    <text x="22" y="274" fill="#B91C1C" font-family="'Noto Sans Thai',sans-serif" font-size="14" font-weight="800">ตัวอย่างราคาแคมเปญ</text>
+    <text x="22" y="301" fill="#0C2918" font-family="'Noto Sans Thai',sans-serif" font-size="20" font-weight="900">เริ่มต้น 229 - 990 บาท</text>
+  </g>
+
+  <g transform="translate(495, 76)">
+    <rect x="0" y="0" width="330" height="296" rx="22" fill="#FFFFFF"/>
+    <!-- Gift Basket Illustration -->
+    <rect x="24" y="24" width="136" height="248" rx="14" fill="#FFF7ED" stroke="#FED7AA" stroke-width="2"/>
+    <rect x="52" y="128" width="80" height="68" rx="10" fill="#B45309"/>
+    <path d="M62 128 Q92 84 122 128" fill="none" stroke="#B45309" stroke-width="6"/>
+    <circle cx="92" cy="116" r="14" fill="#E61E2A"/>
+    <text x="92" y="226" text-anchor="middle" fill="#0C2918" font-family="'Noto Sans Thai',sans-serif" font-size="14" font-weight="900">กระเช้าส่งสุข</text>
+    <text x="92" y="252" text-anchor="middle" fill="#E61E2A" font-family="'Noto Sans Thai',sans-serif" font-size="20" font-weight="900">499฿</text>
+
+    <!-- Folding Shelf Illustration -->
+    <rect x="174" y="24" width="132" height="248" rx="14" fill="#F0FDF4" stroke="#BBF7D0" stroke-width="2"/>
+    <g transform="translate(200, 68)" stroke="#027A36" stroke-width="4" fill="none">
+      <line x1="8" y1="0" x2="8" y2="112"/>
+      <line x1="72" y1="0" x2="72" y2="112"/>
+      <rect x="4" y="14" width="72" height="10" rx="3" fill="#04A148"/>
+      <rect x="4" y="54" width="72" height="10" rx="3" fill="#04A148"/>
+      <rect x="4" y="94" width="72" height="10" rx="3" fill="#04A148"/>
+    </g>
+    <text x="240" y="226" text-anchor="middle" fill="#0C2918" font-family="'Noto Sans Thai',sans-serif" font-size="14" font-weight="900">ชั้นวาง 3 ชั้น</text>
+    <text x="240" y="252" text-anchor="middle" fill="#027A36" font-family="'Noto Sans Thai',sans-serif" font-size="20" font-weight="900">990฿</text>
+  </g>
+</svg>

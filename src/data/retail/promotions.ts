@@ -1,87 +1,83 @@
-import { RetailPromotion } from '@/types/retail';
+import { Promotion } from '@/types/retail';
 
 /**
- * Decoupled Retail Promotions Mock Data.
- * Completely separate from `src/data/memberCatalog.ts` (member system data).
+ * Decoupled DEMO Retail Promotions Catalog.
+ * Completely isolated from `src/data/memberCatalog.ts` (member system data).
  * Ready to be swapped for `GET /api/promotions` in Phase 2.
  */
-export const RETAIL_PROMOTIONS: RetailPromotion[] = [
+export const RETAIL_PROMOTIONS: Promotion[] = [
   {
     id: 'RTL-PROMO-01',
     slug: 'community-value-festival-40',
-    title: 'เทศกาลลดแรงคู่ชุมชน สินค้าจำเป็นลดสูงสุด 40%',
+    title: 'เทศกาลลดแรงคู่ชุมชน สินค้าจำเป็นราคาประหยัด',
     summary:
-      'คัดสรรสินค้าอุปโภคบริโภค ข้าวสาร น้ำมันพืช และของใช้ในบ้านราคาพิเศษตลอดเดือน เพื่อช่วยประหยัดค่าครองชีพให้ทุกครอบครัว',
+      'คัดสรรสินค้าอุปโภคบริโภค ข้าวสาร น้ำมันพืช และของใช้ในบ้านราคาพิเศษ (ข้อมูลตัวอย่างแคมเปญ) เพื่อช่วยประหยัดค่าครองชีพให้ทุกครอบครัว',
     badge: 'โปรเด่นประจำเดือน',
-    category: 'savings',
-    categoryLabel: 'สินค้าราคาพิเศษ',
-    startDate: '2026-12-01',
-    endDate: '2026-12-31',
-    periodLabel: '1 - 31 ธ.ค. 2569',
+    category: 'hot-deal',
+    categoryLabel: 'โปรโมชั่นแรง',
+    periodLabel: 'แคมเปญตัวอย่าง',
     image: '/images/promos/promo-2.svg',
-    imageAlt: 'โปรโมชั่นเทศกาลลดแรงคู่ชุมชน ลดสูงสุด 40%',
+    imageAlt: 'โปรโมชั่นเทศกาลลดแรงคู่ชุมชน',
     highlights: [
-      'ร่วมรายการสินค้าอุปโภคบริโภคและของใช้ในบ้านกว่า 200 รายการ',
-      'ใช้สิทธิ์ได้ทุกสาขาเตือนใจพาณิชย์ทั่วภาคใต้',
+      'รวมสินค้าอุปโภคบริโภคและของใช้ประจำบ้านราคาพิเศษ',
+      'ตรวจสอบรายการสินค้าที่ร่วมรายการได้ที่สาขาเตือนใจทุกสาขา',
       'สมาชิก TJ Member สะสมคะแนนเพิ่มได้ตามเงื่อนไข',
     ],
     featured: true,
     memberOnly: false,
+    isDemo: true,
   },
   {
     id: 'RTL-PROMO-02',
     slug: 'friday-double-points-member',
     title: 'ช้อปทุกวันศุกร์ สมาชิก TJ Member รับแต้มคูณ 2 เท่า',
     summary:
-      'เพียงแสดงบาร์โค้ดบัตรสมาชิกที่จุดชำระเงินทุกวันศุกร์ เมื่อช้อปครบ 300 บาทขึ้นไป รับคะแนนสะสมคูณ 2 ทันที',
+      'แสดงบาร์โค้ดบัตรสมาชิกที่จุดชำระเงินทุกวันศุกร์ เพื่อรับคะแนนสะสมพิเศษคูณ 2 สำหรับสมาชิกเตือนใจพาณิชย์',
     badge: 'เฉพาะสมาชิก',
     category: 'member',
     categoryLabel: 'สิทธิพิเศษสมาชิก',
-    startDate: '2026-12-01',
-    endDate: '2026-12-31',
-    periodLabel: 'วันนี้ - 31 ธ.ค. 2569',
+    periodLabel: 'สิทธิพิเศษตัวอย่าง',
     image: '/images/promos/promo-1.svg',
     imageAlt: 'โปรโมชั่นช้อปทุกวันศุกร์ รับแต้มคูณ 2 เท่า',
     highlights: [
-      'ยอดซื้อครบ 300 บาทขึ้นไปต่อใบเสร็จ',
-      'คะแนนโบนัสเข้าบัญชีสมาชิกอัตโนมัติหลังชำระเงิน',
+      'เปิดบาร์โค้ดบัตรสมาชิกผ่าน TJ Member ก่อนชำระเงิน',
+      'คะแนนพิเศษเข้าบัญชีอัตโนมัติตามเงื่อนไขรายการ',
       'ร่วมรายการทุกสาขาในเครือเตือนใจพาณิชย์',
     ],
     featured: true,
     memberOnly: true,
+    isDemo: true,
   },
   {
     id: 'RTL-PROMO-03',
     slug: 'birthday-month-special-gift',
-    title: 'สุขสันต์เดือนเกิด รับส่วนลด 100 บาท พร้อมกาแฟฟรี 1 แก้ว',
+    title: 'สุขสันต์เดือนเกิดสมาชิก รับส่วนลดและเครื่องดื่มพิเศษ',
     summary:
-      'เตือนใจร่วมฉลองเดือนเกิดสมาชิก มอบส่วนลดท้ายบิล 100 บาท เมื่อช้อปครบ 600 บาท พร้อมเครื่องดื่มมุมกาแฟฟรี 1 แก้ว',
+      'เตือนใจร่วมฉลองเดือนเกิดสมาชิก มอบสิทธิพิเศษคูปองส่วนลดท้ายบิลและเครื่องดื่มมุมกาแฟตามเงื่อนไขสมาชิก',
     badge: 'สิทธิพิเศษเดือนเกิด',
     category: 'member',
     categoryLabel: 'สิทธิพิเศษสมาชิก',
     periodLabel: 'ตลอดเดือนเกิดของสมาชิก',
     image: '/images/promos/promo-3.svg',
-    imageAlt: 'สิทธิพิเศษเดือนเกิดสมาชิกเตือนใจ รับส่วนลด 100 บาท',
+    imageAlt: 'สิทธิพิเศษเดือนเกิดสมาชิกเตือนใจ',
     highlights: [
-      'กดรับคูปองผ่านระบบ TJ Member หรือแสดงบัตรสมาชิกที่แคชเชียร์',
-      'ใช้สิทธิ์ได้ 1 ครั้งภายในเดือนเกิดของสมาชิก',
-      'เฉพาะสมาชิกที่ระบุวันเกิดในระบบแล้ว',
+      'ตรวจสอบสิทธิ์และเปิดคูปองผ่านระบบ TJ Member',
+      'เฉพาะสมาชิกที่ระบุวันเกิดในระบบแล้วเท่านั้น',
     ],
     featured: true,
     memberOnly: true,
+    isDemo: true,
   },
   {
     id: 'RTL-PROMO-04',
     slug: 'home-essentials-bundle-value',
     title: 'แพ็กสุดคุ้มของใช้ในครัวเรือน ซื้อคู่ประหยัดกว่า',
     summary:
-      'จับคู่ผลิตภัณฑ์ทำความสะอาดและของใช้ประจำบ้านราคาพิเศษ คุ้มค่าสำหรับทั้งครอบครัวและร้านค้าในชุมชน',
+      'จับคู่ผลิตภัณฑ์ทำความสะอาด ซักล้าง และของใช้ประจำบ้านราคาพิเศษ คุ้มค่าสำหรับทั้งครอบครัวและร้านค้าในชุมชน',
     badge: 'ซื้อคู่สุดคุ้ม',
     category: 'savings',
-    categoryLabel: 'สินค้าราคาพิเศษ',
-    startDate: '2026-12-05',
-    endDate: '2027-01-15',
-    periodLabel: '5 ธ.ค. 2569 - 15 ม.ค. 2570',
+    categoryLabel: 'แพ็กประหยัด',
+    periodLabel: 'แคมเปญตัวอย่าง',
     image: '/images/retail/promo-essentials.svg',
     imageAlt: 'โปรโมชั่นแพ็กสุดคุ้มของใช้ในครัวเรือน',
     highlights: [
@@ -89,6 +85,7 @@ export const RETAIL_PROMOTIONS: RetailPromotion[] = [
       'ตรวจสอบสินค้าที่ร่วมรายการได้ ณ จุดจำหน่ายทุกสาขา',
     ],
     memberOnly: false,
+    isDemo: true,
   },
   {
     id: 'RTL-PROMO-05',
@@ -99,9 +96,7 @@ export const RETAIL_PROMOTIONS: RetailPromotion[] = [
     badge: 'เทศกาลพิเศษ',
     category: 'seasonal',
     categoryLabel: 'แคมเปญตามฤดูกาล',
-    startDate: '2026-12-10',
-    endDate: '2027-01-10',
-    periodLabel: '10 ธ.ค. 2569 - 10 ม.ค. 2570',
+    periodLabel: 'แคมเปญตัวอย่างตามฤดูกาล',
     image: '/images/retail/promo-festival.svg',
     imageAlt: 'แคมเปญชุดของขวัญและกระเช้าเทศกาลส่งท้ายปี',
     highlights: [
@@ -109,5 +104,6 @@ export const RETAIL_PROMOTIONS: RetailPromotion[] = [
       'สอบถามการสั่งจองล่วงหน้าได้ที่สาขาใกล้บ้านหรือ Call Center',
     ],
     memberOnly: false,
+    isDemo: true,
   },
 ];

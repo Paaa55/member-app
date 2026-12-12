@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="ผงซักฟอกสูตรเข้มข้น">
+  <rect width="400" height="400" fill="#F6F7F6"/>
+  <ellipse cx="200" cy="346" rx="116" ry="15" fill="#D5DFD8"/>
+  <rect x="96" y="72" width="208" height="264" rx="22" fill="#0284C7"/>
+  <rect x="114" y="92" width="172" height="224" rx="14" fill="#FFFFFF"/>
+  <rect x="128" y="110" width="144" height="72" rx="10" fill="#0369A1"/>
+  <text x="200" y="143" text-anchor="middle" fill="#FFFFFF" font-family="'Noto Sans Thai',sans-serif" font-size="21" font-weight="900">ผงซักฟอก</text>
+  <text x="200" y="167" text-anchor="middle" fill="#BAE6FD" font-family="'Noto Sans Thai',sans-serif" font-size="13" font-weight="800">สูตรเข้มข้น 2,700 ก.</text>
+  <circle cx="172" cy="240" r="24" fill="#E0F2FE"/>
+  <circle cx="218" cy="228" r="32" fill="#BAE6FD"/>
+  <circle cx="242" cy="256" r="14" fill="#7DD3FC"/>
+  <text x="200" y="298" text-anchor="middle" fill="#0369A1" font-family="'Noto Sans Thai',sans-serif" font-size="12" font-weight="800">CLEAN FORMULA · DEMO</text>
+</svg>

@@ -5,7 +5,7 @@ import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { NewsCategory, RetailNewsArticle } from '@/types/retail';
 import { RETAIL_ROUTES } from '@/lib/routes';
-import { IconCalendar, IconChevronRight } from '@/components/ui/Icons';
+import { IconCalendar, IconChevronRight, IconTag } from '@/components/ui/Icons';
 
 interface NewsPageViewProps {
   articles: RetailNewsArticle[];
@@ -40,10 +40,10 @@ export default function NewsPageView({ articles }: NewsPageViewProps) {
 
   return (
     <main className="flex-1 bg-white">
-      {/* Page Hero Banner */}
-      <section className="bg-[#F3F9F5] border-b border-[#E1ECE5] py-10 sm:py-14">
+      {/* Compact Editorial Secondary Page Header */}
+      <section className="bg-[#F6F8F7] border-b border-[#E3EAE6] py-8 sm:py-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
-          <nav aria-label="Breadcrumb" className="text-xs font-semibold text-[#4A6254]">
+          <nav aria-label="Breadcrumb" className="text-xs font-semibold text-[#5C6B62]">
             <ol className="flex items-center gap-2">
               <li>
                 <Link href={RETAIL_ROUTES.HOME} className="hover:text-[#027A36] transition">
@@ -57,20 +57,29 @@ export default function NewsPageView({ articles }: NewsPageViewProps) {
             </ol>
           </nav>
 
-          <div className="max-w-2xl">
-            <h1 className="text-3xl sm:text-4xl font-extrabold text-[#0C2918] tracking-tight">
-              ข่าวสารและกิจกรรม
-            </h1>
-            <p className="mt-2 text-sm sm:text-base text-[#4A6254] leading-relaxed">
-              ติดตามข่าวประชาสัมพันธ์ กิจกรรมหน้าร้าน และโครงการเพื่อชุมชนของบริษัท
-              เตือนใจพาณิชย์กรุ๊ป จำกัด
-            </p>
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div className="max-w-2xl">
+              <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0C2918] tracking-tight">
+                ข่าวสารและกิจกรรม
+              </h1>
+              <p className="mt-1.5 text-sm text-[#4A6254] leading-relaxed">
+                อัปเดตข่าวประชาสัมพันธ์ กิจกรรมหน้าร้าน และโครงการเพื่อชุมชนจากเตือนใจพาณิชย์
+              </p>
+            </div>
+
+            <Link
+              href={RETAIL_ROUTES.PROMOTIONS}
+              className="inline-flex items-center gap-1.5 self-start md:self-end rounded-lg border border-[#E61E2A]/25 bg-[#FFF1F2] hover:bg-[#FFE4E6] px-4 py-2 text-xs sm:text-sm font-extrabold text-[#C81622] transition shrink-0"
+            >
+              <IconTag className="w-4 h-4" />
+              <span>ดูโปรโมชั่นสินค้าล่าสุด</span>
+            </Link>
           </div>
 
           <div
             role="tablist"
             aria-label="หมวดหมู่ข่าวสาร"
-            className="pt-2 flex flex-wrap gap-2"
+            className="pt-1 flex flex-wrap gap-2"
           >
             {NEWS_TABS.map((tab) => {
               const isSelected = activeCategory === tab.id;
@@ -81,10 +90,10 @@ export default function NewsPageView({ articles }: NewsPageViewProps) {
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => setActiveCategory(tab.id)}
-                  className={`rounded-full px-4 py-2 text-xs sm:text-sm font-bold transition ${
+                  className={`rounded-lg px-3.5 py-1.5 text-xs sm:text-sm font-bold transition ${
                     isSelected
-                      ? 'bg-[#027A36] text-white shadow-xs'
-                      : 'bg-white text-[#294335] border border-[#D4E6DB] hover:border-[#04A148]/50 hover:text-[#027A36]'
+                      ? 'bg-[#027A36] text-white'
+                      : 'bg-white text-[#294335] border border-[#D4E2DA] hover:border-[#04A148]/50 hover:text-[#027A36]'
                   }`}
                 >
                   {tab.label}
@@ -95,15 +104,12 @@ export default function NewsPageView({ articles }: NewsPageViewProps) {
         </div>
       </section>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-14">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 space-y-10">
         {/* Featured Story */}
         {activeCategory === 'all' && featuredArticle && (
           <section aria-labelledby="featured-news-heading">
-            <p className="text-xs font-extrabold uppercase tracking-wider text-[#027A36] mb-4">
-              ข่าวเด่นล่าสุด
-            </p>
-            <article className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center rounded-3xl border border-[#DCEAE1] bg-[#FAFDFB] p-5 sm:p-7">
-              <div className="lg:col-span-6 overflow-hidden rounded-2xl border border-[#D6E6DC] bg-white">
+            <article className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center rounded-xl border border-[#DCE6E0] bg-[#FAFDFB] p-4 sm:p-6">
+              <div className="lg:col-span-5 overflow-hidden rounded-lg border border-[#D6E6DC] bg-white">
                 <img
                   src={featuredArticle.image}
                   alt={featuredArticle.imageAlt}
@@ -113,67 +119,65 @@ export default function NewsPageView({ articles }: NewsPageViewProps) {
                 />
               </div>
 
-              <div className="lg:col-span-6 space-y-4">
-                <div className="flex flex-wrap items-center gap-3 text-xs">
-                  <span className="rounded-full bg-[#027A36] px-3 py-1 font-bold text-white">
+              <div className="lg:col-span-7 space-y-3">
+                <div className="flex flex-wrap items-center gap-2.5 text-xs">
+                  <span className="rounded bg-[#027A36] px-2.5 py-0.5 font-bold text-white">
                     {featuredArticle.categoryLabel}
                   </span>
                   <time
                     dateTime={featuredArticle.publishedAt}
-                    className="inline-flex items-center gap-1.5 font-semibold text-[#4A6254]"
+                    className="inline-flex items-center gap-1 font-semibold text-[#4A6254]"
                   >
                     <IconCalendar className="w-3.5 h-3.5 text-[#04A148]" />
                     <span>{featuredArticle.publishedLabel}</span>
                   </time>
-                  <span className="text-gray-400">·</span>
+                  <span className="text-gray-300">·</span>
                   <span className="text-[#4A6254]">{featuredArticle.readTimeLabel}</span>
                 </div>
 
                 <h2
                   id="featured-news-heading"
-                  className="text-2xl sm:text-3xl font-extrabold text-[#0C2918] leading-snug"
+                  className="text-xl sm:text-2xl font-extrabold text-[#0C2918] leading-snug"
                 >
                   {featuredArticle.title}
                 </h2>
 
-                <p className="text-sm sm:text-base text-[#4A6254] leading-relaxed">
+                <p className="text-sm text-[#4A6254] leading-relaxed">
                   {featuredArticle.summary}
                 </p>
 
-                <div className="pt-2">
-                  <Link
-                    href={RETAIL_ROUTES.BRANCHES}
-                    className="inline-flex items-center gap-1.5 text-sm font-extrabold text-[#027A36] hover:text-[#025625] transition"
-                  >
-                    <span>ตรวจสอบสาขาที่ให้บริการ</span>
-                    <IconChevronRight className="w-4 h-4" />
-                  </Link>
-                </div>
+                <Link
+                  href={RETAIL_ROUTES.BRANCHES}
+                  className="inline-flex items-center gap-1 text-xs sm:text-sm font-extrabold text-[#027A36] hover:text-[#025625] pt-1"
+                >
+                  <span>ค้นหาสาขาที่ให้บริการ</span>
+                  <IconChevronRight className="w-4 h-4" />
+                </Link>
               </div>
             </article>
           </section>
         )}
 
-        {/* Editorial News List */}
+        {/* News List */}
         <section aria-label="รายการข่าวสารทั้งหมด">
-          <div className="flex items-center justify-between mb-6">
-            <h2 className="text-xl sm:text-2xl font-extrabold text-[#0C2918]">
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="text-lg sm:text-xl font-extrabold text-[#0C2918]">
               {activeCategory === 'all'
                 ? 'ข่าวสารและกิจกรรมอื่น ๆ'
                 : NEWS_TABS.find((t) => t.id === activeCategory)?.label}
             </h2>
             <span className="text-xs font-bold text-[#4A6254]">
-              {listArticles.length} บทความ
+              {listArticles.length} รายการ
             </span>
           </div>
 
-          <div className="divide-y divide-[#E1ECE5] border-t border-b border-[#E1ECE5]">
+          <div className="divide-y divide-[#E4ECE7] border-t border-b border-[#E4ECE7]">
             {listArticles.map((article) => (
               <article
                 key={article.id}
-                className="py-6 sm:py-8 grid grid-cols-1 md:grid-cols-12 gap-6 items-center"
+                className="py-5 grid grid-cols-1 md:grid-cols-12 gap-5 items-center"
               >
-                <div className="md:col-span-4 lg:col-span-3 overflow-hidden rounded-2xl border border-[#D8E7DE] bg-[#F3F9F5]">
+                <div className="md:col-span-3 overflow-hidden rounded-lg border border-[#DCE6E0] bg-[#F3F9F5]">
                   <img
                     src={article.image}
                     alt={article.imageAlt}
@@ -184,9 +188,9 @@ export default function NewsPageView({ articles }: NewsPageViewProps) {
                   />
                 </div>
 
-                <div className="md:col-span-8 lg:col-span-9 space-y-2.5">
-                  <div className="flex flex-wrap items-center gap-2.5 text-xs">
-                    <span className="rounded-full bg-[#E9F7EF] px-3 py-0.5 font-extrabold text-[#027A36]">
+                <div className="md:col-span-9 space-y-2">
+                  <div className="flex flex-wrap items-center gap-2 text-xs">
+                    <span className="rounded bg-[#E9F7EF] px-2.5 py-0.5 font-extrabold text-[#027A36]">
                       {article.categoryLabel}
                     </span>
                     <time
@@ -196,11 +200,11 @@ export default function NewsPageView({ articles }: NewsPageViewProps) {
                       <IconCalendar className="w-3.5 h-3.5 text-[#04A148]" />
                       <span>{article.publishedLabel}</span>
                     </time>
-                    <span className="text-gray-400">·</span>
+                    <span className="text-gray-300">·</span>
                     <span className="text-[#4A6254]">{article.readTimeLabel}</span>
                   </div>
 
-                  <h3 className="text-lg sm:text-xl font-extrabold text-[#0C2918] leading-snug">
+                  <h3 className="text-base sm:text-lg font-extrabold text-[#0C2918] leading-snug">
                     {article.title}
                   </h3>
 

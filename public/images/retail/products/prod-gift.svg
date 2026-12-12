@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="กระเช้าของขวัญคัดสรร เตือนใจส่งสุข">
+  <rect width="400" height="400" fill="#F6F7F6"/>
+  <ellipse cx="200" cy="344" rx="124" ry="15" fill="#D5DFD8"/>
+  <g transform="translate(82, 62)">
+    <!-- Basket handle -->
+    <path d="M44 160 Q118 2 192 160" fill="none" stroke="#92400E" stroke-width="12" stroke-linecap="round"/>
+    <!-- Goods inside basket -->
+    <rect x="58" y="96" width="44" height="84" rx="8" fill="#04A148"/>
+    <rect x="108" y="80" width="52" height="100" rx="8" fill="#FDE047"/>
+    <rect x="148" y="106" width="38" height="74" rx="8" fill="#E61E2A"/>
+    <!-- Woven basket base -->
+    <path d="M22 160 H214 L192 268 H44 Z" fill="#B45309"/>
+    <line x1="32" y1="196" x2="204" y2="196" stroke="#F59E0B" stroke-width="4"/>
+    <line x1="38" y1="232" x2="198" y2="232" stroke="#F59E0B" stroke-width="4"/>
+    <!-- Red ribbon bow -->
+    <circle cx="118" cy="160" r="18" fill="#E61E2A"/>
+    <path d="M118 176 L98 214 M118 176 L138 214" stroke="#E61E2A" stroke-width="8" stroke-linecap="round"/>
+    <rect x="44" y="244" width="148" height="24" rx="12" fill="#FFFFFF"/>
+    <text x="118" y="260" text-anchor="middle" fill="#B91C1C" font-family="'Noto Sans Thai',sans-serif" font-size="11" font-weight="900">GIFT HAMPER · DEMO</text>
+  </g>
+</svg>

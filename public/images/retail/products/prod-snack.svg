@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="ขนมอบกรอบรวมรส แพ็กครอบครัว">
+  <rect width="400" height="400" fill="#F6F7F6"/>
+  <ellipse cx="200" cy="342" rx="116" ry="15" fill="#D5DFD8"/>
+  <g transform="translate(96, 74)">
+    <rect x="0" y="16" width="208" height="244" rx="20" fill="#F59E0B"/>
+    <path d="M0 24 L208 24 M0 252 L208 252" stroke="#B45309" stroke-width="8" stroke-dasharray="12 8"/>
+    <rect x="20" y="52" width="168" height="172" rx="14" fill="#FFFFFF"/>
+    <circle cx="104" cy="108" r="34" fill="#FEF3C7"/>
+    <text x="104" y="116" text-anchor="middle" fill="#D97706" font-family="'Noto Sans Thai',sans-serif" font-size="18" font-weight="900">SNACK</text>
+    <text x="104" y="172" text-anchor="middle" fill="#0C2918" font-family="'Noto Sans Thai',sans-serif" font-size="17" font-weight="900">ขนมอบกรอบรวมรส</text>
+    <text x="104" y="198" text-anchor="middle" fill="#B45309" font-family="'Noto Sans Thai',sans-serif" font-size="12" font-weight="800">แพ็ก 6 ซอง · DEMO</text>
+  </g>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="ชั้นวางเข้ามุม 3 ชั้นแบบพับได้">
+  <rect width="400" height="400" fill="#F6F7F6"/>
+  <ellipse cx="200" cy="344" rx="126" ry="15" fill="#D5DFD8"/>
+  <!-- Natural wood 3-tier folding corner shelf illustration -->
+  <g transform="translate(88, 66)">
+    <!-- Back vertical legs -->
+    <rect x="26" y="14" width="14" height="258" rx="4" fill="#A16207"/>
+    <rect x="184" y="14" width="14" height="258" rx="4" fill="#A16207"/>
+    <rect x="105" y="0" width="14" height="258" rx="4" fill="#854D0E"/>
+    <!-- 3 shelves -->
+    <polygon points="18,68 112,42 206,68 112,92" fill="#D97706" stroke="#92400E" stroke-width="2"/>
+    <polygon points="18,154 112,128 206,154 112,178" fill="#EAB308" stroke="#92400E" stroke-width="2"/>
+    <polygon points="18,240 112,214 206,240 112,264" fill="#D97706" stroke="#92400E" stroke-width="2"/>
+    <!-- Decorative pot on top shelf -->
+    <rect x="96" y="34" width="32" height="26" rx="5" fill="#04A148"/>
+    <circle cx="112" cy="24" r="14" fill="#16A34A"/>
+  </g>
+  <rect x="132" y="348" width="136" height="24" rx="12" fill="#E9F7EF"/>
+  <text x="200" y="364" text-anchor="middle" fill="#027A36" font-family="'Noto Sans Thai',sans-serif" font-size="11" font-weight="800">3-TIER SHELF · DEMO</text>
+</svg>

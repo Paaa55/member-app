@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 460" width="880" height="460" role="img" aria-label="แคมเปญสินค้าประหยัดคู่ชุมชน">
+  <rect width="880" height="460" fill="#04A148"/>
+  <circle cx="790" cy="70" r="185" fill="#027A36"/>
+  <circle cx="100" cy="430" r="145" fill="#025625" fill-opacity="0.45"/>
+
+  <!-- Left Promotional Merchandising Price Starburst -->
+  <g transform="translate(52, 46)">
+    <rect x="0" y="0" width="166" height="36" rx="6" fill="#E61E2A"/>
+    <text x="83" y="24" text-anchor="middle" fill="#FFFFFF" font-family="'Noto Sans Thai',sans-serif" font-size="16" font-weight="900">HOT DEAL · DEMO</text>
+
+    <text x="0" y="102" fill="#FFFFFF" font-family="'Noto Sans Thai',sans-serif" font-size="46" font-weight="900">เทศกาลลดแรง</text>
+    <text x="0" y="158" fill="#FFF08A" font-family="'Noto Sans Thai',sans-serif" font-size="52" font-weight="900">ประหยัดคู่ชุมชน</text>
+    <text x="0" y="202" fill="#E6F9EE" font-family="'Noto Sans Thai',sans-serif" font-size="20" font-weight="600">ข้าวสาร · น้ำมันพืช · ของใช้ในบ้าน · เครื่องครัว</text>
+
+    <!-- Bold price tag callout -->
+    <rect x="0" y="236" width="276" height="84" rx="12" fill="#FFFFFF"/>
+    <rect x="14" y="250" width="96" height="56" rx="8" fill="#E61E2A"/>
+    <text x="62" y="274" text-anchor="middle" fill="#FFE4E6" font-family="'Noto Sans Thai',sans-serif" font-size="12" font-weight="800">ลดสูงสุด</text>
+    <text x="62" y="298" text-anchor="middle" fill="#FFFFFF" font-family="'Noto Sans Thai',sans-serif" font-size="26" font-weight="900">40%</text>
+    <text x="126" y="274" fill="#0C2918" font-family="'Noto Sans Thai',sans-serif" font-size="16" font-weight="900">สินค้าตัวอย่าง</text>
+    <text x="126" y="297" fill="#027A36" font-family="'Noto Sans Thai',sans-serif" font-size="14" font-weight="700">ช้อปได้ที่ทุกสาขา</text>
+  </g>
+
+  <!-- Right Product Cluster Merchandising Stage -->
+  <g transform="translate(475, 58)">
+    <!-- Shelf shadow -->
+    <ellipse cx="180" cy="340" rx="165" ry="22" fill="#013B19" fill-opacity="0.4"/>
+
+    <!-- Rice Bag -->
+    <g transform="translate(18, 72)">
+      <rect x="0" y="22" width="136" height="222" rx="16" fill="#FFFFFF"/>
+      <path d="M12 22 L28 0 H108 L124 22 Z" fill="#FFF08A"/>
+      <rect x="16" y="44" width="104" height="52" rx="8" fill="#04A148"/>
+      <text x="68" y="68" text-anchor="middle" fill="#FFFFFF" font-family="'Noto Sans Thai',sans-serif" font-size="15" font-weight="900">ข้าวหอมมะลิ</text>
+      <text x="68" y="86" text-anchor="middle" fill="#FFF08A" font-family="'Noto Sans Thai',sans-serif" font-size="12" font-weight="800">5 กก. · DEMO</text>
+      <circle cx="68" cy="146" r="32" fill="#FEF3C7"/>
+      <text x="68" y="154" text-anchor="middle" fill="#B45309" font-family="'Noto Sans Thai',sans-serif" font-size="18" font-weight="900">189฿</text>
+      <rect x="28" y="198" width="80" height="26" rx="13" fill="#E61E2A"/>
+      <text x="68" y="216" text-anchor="middle" fill="#FFFFFF" font-family="'Noto Sans Thai',sans-serif" font-size="12" font-weight="900">-23%</text>
+    </g>
+
+    <!-- Detergent Box -->
+    <g transform="translate(166, 98)">
+      <rect x="0" y="0" width="128" height="196" rx="14" fill="#EFF6FF" stroke="#FFFFFF" stroke-width="4"/>
+      <rect x="14" y="22" width="100" height="56" rx="8" fill="#0284C7"/>
+      <text x="64" y="48" text-anchor="middle" fill="#FFFFFF" font-family="'Noto Sans Thai',sans-serif" font-size="14" font-weight="900">ผงซักฟอก</text>
+      <text x="64" y="66" text-anchor="middle" fill="#E0F2FE" font-family="'Noto Sans Thai',sans-serif" font-size="11" font-weight="700">สูตรเข้มข้น</text>
+      <text x="64" y="128" text-anchor="middle" fill="#0C2918" font-family="'Noto Sans Thai',sans-serif" font-size="24" font-weight="900">159฿</text>
+      <text x="64" y="150" text-anchor="middle" fill="#64748B" font-family="'Noto Sans Thai',sans-serif" font-size="12" text-decoration="line-through">215฿</text>
+      <rect x="24" y="160" width="80" height="24" rx="12" fill="#E61E2A"/>
+      <text x="64" y="177" text-anchor="middle" fill="#FFFFFF" font-family="'Noto Sans Thai',sans-serif" font-size="12" font-weight="900">-26%</text>
+    </g>
+
+    <!-- Oil Bottle Front -->
+    <g transform="translate(274, 126)">
+      <rect x="18" y="0" width="38" height="26" rx="6" fill="#E61E2A"/>
+      <rect x="4" y="26" width="66" height="148" rx="14" fill="#FDE047" stroke="#FFFFFF" stroke-width="4"/>
+      <rect x="12" y="62" width="50" height="58" rx="6" fill="#FFFFFF"/>
+      <text x="37" y="88" text-anchor="middle" fill="#027A36" font-family="'Noto Sans Thai',sans-serif" font-size="12" font-weight="900">น้ำมันพืช</text>
+      <text x="37" y="108" text-anchor="middle" fill="#E61E2A" font-family="'Noto Sans Thai',sans-serif" font-size="14" font-weight="900">89฿</text>
+    </g>
+  </g>
+</svg>

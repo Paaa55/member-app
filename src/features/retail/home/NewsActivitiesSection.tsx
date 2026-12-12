@@ -1,6 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
 import Link from 'next/link';
-import SectionHeader from '@/components/retail/SectionHeader';
 import { IconCalendar, IconChevronRight } from '@/components/ui/Icons';
 import { RETAIL_ROUTES } from '@/lib/routes';
 import { RetailNewsArticle } from '@/types/retail';
@@ -9,130 +8,94 @@ interface NewsActivitiesSectionProps {
   articles: RetailNewsArticle[];
 }
 
+/**
+ * Compact secondary News & Activities band placed below shopping & campaign sections.
+ */
 export default function NewsActivitiesSection({
   articles,
 }: NewsActivitiesSectionProps) {
-  const [featuredArticle, ...otherArticles] = articles;
-
-  if (!featuredArticle) return null;
+  if (articles.length === 0) return null;
 
   return (
     <section
       aria-labelledby="home-news-heading"
-      className="bg-[#F3F9F5] border-y border-[#E1ECE5] py-14 sm:py-20"
+      className="bg-[#F6F8F7] border-b border-[#E3EAE6] py-10 sm:py-12"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div id="home-news-heading">
-          <SectionHeader
-            eyebrow="ข่าวสารและกิจกรรม"
-            title="เรื่องราวและความเคลื่อนไหวคู่ชุมชน"
-            subtitle="ติดตามข่าวประชาสัมพันธ์ กิจกรรมหน้าร้าน และโครงการเพื่อชุมชนจากเตือนใจพาณิชย์"
-            actionLabel="ดูข่าวทั้งหมด"
-            actionHref={RETAIL_ROUTES.NEWS}
-          />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <p className="text-xs font-extrabold uppercase tracking-wider text-[#027A36]">
+              ข่าวสารและกิจกรรม
+            </p>
+            <h2
+              id="home-news-heading"
+              className="text-xl sm:text-2xl font-extrabold text-[#0C2918] tracking-tight mt-0.5"
+            >
+              อัปเดตล่าสุดจากเตือนใจพาณิชย์
+            </h2>
+          </div>
+
+          <Link
+            href={RETAIL_ROUTES.NEWS}
+            className="inline-flex items-center gap-1 self-start sm:self-end text-sm font-bold text-[#027A36] hover:text-[#025625] transition"
+          >
+            <span>ดูข่าวสารทั้งหมด</span>
+            <IconChevronRight className="w-4 h-4" />
+          </Link>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-          {/* Left: Featured Editorial Story */}
-          <article className="lg:col-span-6 space-y-4">
-            <div className="overflow-hidden rounded-3xl border border-[#D4E6DB] bg-white shadow-xs">
-              <img
-                src={featuredArticle.image}
-                alt={featuredArticle.imageAlt}
-                width={640}
-                height={380}
-                loading="lazy"
-                className="block w-full aspect-[640/380] object-cover"
-              />
-            </div>
-
-            <div className="space-y-2.5 pt-1">
-              <div className="flex flex-wrap items-center gap-3 text-xs">
-                <span className="rounded-full bg-[#027A36] px-3 py-1 font-bold text-white">
-                  {featuredArticle.categoryLabel}
-                </span>
-                <time
-                  dateTime={featuredArticle.publishedAt}
-                  className="inline-flex items-center gap-1.5 font-semibold text-[#4A6254]"
-                >
-                  <IconCalendar className="w-3.5 h-3.5 text-[#04A148]" />
-                  <span>{featuredArticle.publishedLabel}</span>
-                </time>
-                <span className="text-gray-400">·</span>
-                <span className="text-[#4A6254] font-medium">
-                  {featuredArticle.readTimeLabel}
-                </span>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          {articles.slice(0, 4).map((article) => (
+            <article
+              key={article.id}
+              className="group flex flex-col bg-white rounded-xl border border-[#E1E9E4] overflow-hidden hover:border-[#04A148]/45 transition"
+            >
+              <div className="bg-[#EFF6F2] overflow-hidden border-b border-[#EDF2EF]">
+                <img
+                  src={article.image}
+                  alt={article.imageAlt}
+                  width={640}
+                  height={380}
+                  loading="lazy"
+                  className="block w-full aspect-[640/380] object-cover group-hover:scale-[1.03] transition-transform duration-300"
+                />
               </div>
 
-              <h3 className="text-xl sm:text-2xl font-extrabold text-[#0C2918] leading-snug">
-                {featuredArticle.title}
-              </h3>
-
-              <p className="text-sm text-[#4A6254] leading-relaxed">
-                {featuredArticle.summary}
-              </p>
-
-              <Link
-                href={RETAIL_ROUTES.NEWS}
-                className="inline-flex items-center gap-1.5 pt-1 text-sm font-extrabold text-[#027A36] hover:text-[#025625] transition"
-              >
-                <span>อ่านเพิ่มเติม</span>
-                <IconChevronRight className="w-4 h-4" />
-              </Link>
-            </div>
-          </article>
-
-          {/* Right: Clean Editorial Newsroom List (Divided by Hairlines, Not Boxy Cards) */}
-          <div className="lg:col-span-6 divide-y divide-[#D7E6DD] border-t border-b border-[#D7E6DD]">
-            {otherArticles.slice(0, 3).map((article) => (
-              <article
-                key={article.id}
-                className="py-5 flex flex-col sm:flex-row gap-4 items-start"
-              >
-                <div className="w-full sm:w-40 shrink-0 overflow-hidden rounded-2xl border border-[#D4E6DB] bg-white">
-                  <img
-                    src={article.image}
-                    alt={article.imageAlt}
-                    width={320}
-                    height={190}
-                    loading="lazy"
-                    className="block w-full aspect-[640/380] object-cover"
-                  />
-                </div>
-
-                <div className="flex-1 min-w-0 space-y-1.5">
-                  <div className="flex flex-wrap items-center gap-2 text-xs">
+              <div className="flex-1 p-4 flex flex-col justify-between gap-2.5">
+                <div className="space-y-1.5">
+                  <div className="flex items-center gap-2 text-[11px]">
                     <span className="font-extrabold text-[#027A36]">
                       {article.categoryLabel}
                     </span>
-                    <span className="text-gray-400">·</span>
+                    <span className="text-gray-300">·</span>
                     <time
                       dateTime={article.publishedAt}
-                      className="font-medium text-[#4A6254]"
+                      className="inline-flex items-center gap-1 text-gray-500 font-medium"
                     >
-                      {article.publishedLabel}
+                      <IconCalendar className="w-3 h-3" />
+                      <span>{article.publishedLabel}</span>
                     </time>
                   </div>
 
-                  <h3 className="text-base font-extrabold text-[#0C2918] leading-snug">
+                  <h3 className="text-sm font-extrabold text-[#0C2918] leading-snug line-clamp-2">
                     {article.title}
                   </h3>
 
-                  <p className="text-xs sm:text-sm text-[#4A6254] leading-relaxed line-clamp-2">
+                  <p className="text-xs text-[#4A6254] leading-relaxed line-clamp-2">
                     {article.summary}
                   </p>
-
-                  <Link
-                    href={RETAIL_ROUTES.NEWS}
-                    className="inline-flex items-center gap-1 pt-1 text-xs font-extrabold text-[#027A36] hover:text-[#025625] transition"
-                  >
-                    <span>อ่านเพิ่มเติม</span>
-                    <IconChevronRight className="w-3.5 h-3.5" />
-                  </Link>
                 </div>
-              </article>
-            ))}
-          </div>
+
+                <Link
+                  href={RETAIL_ROUTES.NEWS}
+                  className="inline-flex items-center gap-1 text-xs font-extrabold text-[#027A36] hover:text-[#025625] pt-1"
+                >
+                  <span>อ่านเพิ่มเติม</span>
+                  <IconChevronRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+            </article>
+          ))}
         </div>
       </div>
     </section>

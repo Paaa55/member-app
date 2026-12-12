@@ -1,9 +1,8 @@
 import { RetailNewsArticle } from '@/types/retail';
 
 /**
- * Decoupled Retail News & Activities Mock Data.
+ * Decoupled DEMO Retail News & Activities Data (secondary content destination).
  * Separate from member notifications (`src/data/memberCatalog.ts`).
- * Ready to be swapped for `GET /api/news` in Phase 2.
  */
 export const RETAIL_NEWS_ARTICLES: RetailNewsArticle[] = [
   {
@@ -20,6 +19,7 @@ export const RETAIL_NEWS_ARTICLES: RetailNewsArticle[] = [
     imageAlt: 'ข่าวเปิดตัวระบบสมาชิกดิจิทัล TJ Member โฉมใหม่',
     featured: true,
     readTimeLabel: 'อ่าน 2 นาที',
+    isDemo: true,
   },
   {
     id: 'NEWS-02',
@@ -34,6 +34,7 @@ export const RETAIL_NEWS_ARTICLES: RetailNewsArticle[] = [
     image: '/images/retail/news-branches.svg',
     imageAlt: 'ข่าวเปิดให้บริการระบบค้นหาสาขาเตือนใจใกล้ฉัน 36 สาขา',
     readTimeLabel: 'อ่าน 2 นาที',
+    isDemo: true,
   },
   {
     id: 'NEWS-03',
@@ -48,6 +49,7 @@ export const RETAIL_NEWS_ARTICLES: RetailNewsArticle[] = [
     image: '/images/retail/news-activity.svg',
     imageAlt: 'กิจกรรมเตือนใจคู่ชุมชน คาราวานสินค้าประหยัด',
     readTimeLabel: 'อ่าน 3 นาที',
+    isDemo: true,
   },
   {
     id: 'NEWS-04',
@@ -62,5 +64,6 @@ export const RETAIL_NEWS_ARTICLES: RetailNewsArticle[] = [
     image: '/images/retail/news-community.svg',
     imageAlt: 'โครงการชวนพกถุงผ้ารักษ์ชุมชน เตือนใจพาณิชย์',
     readTimeLabel: 'อ่าน 2 นาที',
+    isDemo: true,
   },
 ];
