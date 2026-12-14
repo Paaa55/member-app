@@ -21,6 +21,7 @@ import {
 import { RETAIL_ROUTES } from '@/lib/routes';
 import { TUENJAI_COMPANY_INFO } from '@/data/retail/company';
 import { useRetailAuth } from '@/providers/RetailAuthProvider';
+import ScrollProgressBar from '@/components/retail/ScrollProgressBar';
 
 interface HeaderMenuItem {
   label: string;
@@ -291,7 +292,7 @@ export default function RetailHeader() {
           ) : (
             <a
               href={loginHref}
-              className="inline-flex items-center gap-1.5 h-9 sm:h-10 rounded-full bg-[#027A36] hover:bg-[#025625] active:scale-[0.98] px-3.5 sm:px-4 text-xs sm:text-[13px] font-bold text-white shadow-xs transition whitespace-nowrap"
+              className="tj-sheen inline-flex items-center gap-1.5 h-9 sm:h-10 rounded-full bg-[#027A36] hover:bg-[#025625] hover:-translate-y-0.5 active:scale-[0.98] px-3.5 sm:px-4 text-xs sm:text-[13px] font-bold text-white shadow-xs hover:shadow-md transition-all duration-300 whitespace-nowrap"
             >
               <IconCrown className="w-4 h-4 text-[#FFF08A] shrink-0" />
               <span>เข้าสู่ระบบ / สมัครสมาชิก</span>
@@ -540,6 +541,9 @@ export default function RetailHeader() {
           </p>
         </div>
       </dialog>
+
+      {/* Luminous Emerald-to-Gold Scroll Progress Line */}
+      <ScrollProgressBar />
     </header>
   );
 }

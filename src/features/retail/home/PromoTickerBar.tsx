@@ -51,8 +51,11 @@ export default function PromoTickerBar() {
     >
       <div className="max-w-[1600px] mx-auto flex items-center">
         {/* Left Fixed Brand Label */}
-        <div className="hidden sm:flex items-center gap-1.5 bg-[#04A148] px-4 py-2 text-[11px] font-black tracking-wide uppercase text-white shrink-0 z-10 shadow-[4px_0_12px_rgba(0,0,0,0.2)]">
-          <span className="h-2 w-2 rounded-full bg-[#FFF08A]" aria-hidden="true" />
+        <div className="hidden sm:flex items-center gap-2 bg-[#04A148] px-4 py-2 text-[11px] font-black tracking-wide uppercase text-white shrink-0 z-10 shadow-[4px_0_12px_rgba(0,0,0,0.2)]">
+          <span className="relative flex h-2.5 w-2.5" aria-hidden="true">
+            <span className="absolute inline-flex h-full w-full rounded-full bg-[#FFF08A] opacity-75 animate-ping" />
+            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#FFF08A]" />
+          </span>
           <span>LIVE DEALS</span>
         </div>
 

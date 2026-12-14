@@ -114,6 +114,10 @@ export default function ProductsCatalogView() {
       {/* Storefront Header Banner: Mixed-Price Retail Catalog */}
       <section className="relative overflow-hidden bg-gradient-to-br from-[#06381D] via-[#045228] to-[#027A36] text-white">
         <div className="absolute inset-0 tj-card-mesh opacity-20 pointer-events-none" aria-hidden="true" />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-16 -right-12 h-56 w-56 rounded-full bg-[#FFF08A]/16 blur-3xl tj-float-slow"
+        />
         <div className="relative max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
           <nav aria-label="Breadcrumb" className="text-xs font-semibold text-emerald-200/90 mb-3">
             <ol className="flex items-center gap-1.5">
@@ -317,14 +321,15 @@ export default function ProductsCatalogView() {
           </div>
         ) : (
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-5">
-            {filteredProducts.map((product) => {
+            {filteredProducts.map((product, idx) => {
               const discountPercent = getCatalogDiscountPercent(product);
               const detailHref = `/products/${product.slug}`;
 
               return (
                 <article
                   key={product.id}
-                  className="group flex flex-col rounded-2xl border border-[#E2ECE6] bg-white overflow-hidden shadow-[0_2px_12px_rgba(12,41,24,0.04)] hover:border-[#04A148]/50 hover:shadow-[0_12px_26px_rgba(4,161,72,0.11)] transition"
+                  style={{ animationDelay: `${Math.min(idx, 7) * 40}ms` }}
+                  className="tj-tile-enter group flex flex-col rounded-2xl border border-[#E2ECE6] bg-white overflow-hidden shadow-[0_2px_12px_rgba(12,41,24,0.04)] hover:border-[#04A148]/55 hover:-translate-y-1.5 hover:shadow-[0_18px_32px_rgba(4,161,72,0.14)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
                 >
                   {/* Clickable 1:1 Product Image -> /products/[slug] */}
                   <Link

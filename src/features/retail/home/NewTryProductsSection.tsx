@@ -9,6 +9,7 @@ import {
 } from '@/data/retail/products20Catalog';
 import { RETAIL_ROUTES } from '@/lib/routes';
 import { IconArrowLeft, IconChevronRight, IconSparkle } from '@/components/ui/Icons';
+import RevealOnScroll from '@/components/retail/RevealOnScroll';
 
 interface NewTryProductsSectionProps {
   products: Catalog20Product[];
@@ -27,9 +28,9 @@ export default function NewTryProductsSection({ products }: NewTryProductsSectio
     <section
       id="new-arrivals"
       aria-labelledby="new-arrivals-heading"
-      className="bg-white py-10 sm:py-13 scroll-mt-24 tj-scroll-reveal"
+      className="bg-white py-10 sm:py-13 scroll-mt-24"
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+      <RevealOnScroll direction="up" className="max-w-6xl mx-auto px-4 sm:px-6">
         {/* Elevated Retail Section Heading */}
         <div className="flex flex-wrap items-end justify-between gap-4 pb-4 mb-6 border-b border-[#E5EFE9]">
           <div className="space-y-1">
@@ -47,17 +48,17 @@ export default function NewTryProductsSection({ products }: NewTryProductsSectio
 
           <Link
             href={RETAIL_ROUTES.PRODUCTS}
-            className="inline-flex items-center gap-1 rounded-full border border-[#CBE4D5] bg-[#F5FBF7] hover:bg-[#027A36] hover:text-white hover:border-[#027A36] px-4 py-1.5 text-xs font-bold text-[#027A36] transition shrink-0"
+            className="tj-sheen group inline-flex items-center gap-1 rounded-full border border-[#CBE4D5] bg-[#F5FBF7] hover:bg-[#027A36] hover:text-white hover:border-[#027A36] px-4 py-1.5 text-xs font-bold text-[#027A36] transition shrink-0"
           >
             <span>ดูสินค้าทั้งหมด ({products.length})</span>
-            <IconChevronRight className="w-3.5 h-3.5" />
+            <IconChevronRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
           </Link>
         </div>
 
         {/* 4-Column Clickable Mixed-Price Product Cards -> /products/[slug] */}
         <div className="relative">
           <div key={page} className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 tj-slide-fade">
-            {currentProducts.map((product) => {
+            {currentProducts.map((product, idx) => {
               const discount = getCatalogDiscountPercent(product);
               const hasPromo =
                 discount !== null &&
@@ -68,7 +69,8 @@ export default function NewTryProductsSection({ products }: NewTryProductsSectio
                 <Link
                   key={product.id}
                   href={`/products/${product.slug}`}
-                  className="group flex flex-col rounded-2xl border border-[#E4EEE8] bg-white overflow-hidden shadow-[0_3px_14px_rgba(12,41,24,0.04)] hover:border-[#04A148]/50 hover:-translate-y-1 hover:shadow-[0_14px_28px_rgba(4,161,72,0.12)] transition"
+                  style={{ animationDelay: `${idx * 55}ms` }}
+                  className="tj-tile-enter group flex flex-col rounded-2xl border border-[#E4EEE8] bg-white overflow-hidden shadow-[0_3px_14px_rgba(12,41,24,0.04)] hover:border-[#04A148]/55 hover:-translate-y-1.5 hover:shadow-[0_18px_34px_rgba(4,161,72,0.15)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
                 >
                   <div className="relative aspect-square w-full overflow-hidden bg-[#F6FAF7]">
                     <Image
@@ -77,7 +79,7 @@ export default function NewTryProductsSection({ products }: NewTryProductsSectio
                       fill
                       unoptimized
                       sizes="(max-width: 1024px) 50vw, 25vw"
-                      className="object-contain p-3.5 group-hover:scale-[1.05] transition-transform duration-300"
+                      className="object-contain p-3.5 group-hover:scale-[1.08] group-hover:-rotate-1 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
                     />
 
                     {discount !== null ? (
@@ -171,7 +173,7 @@ export default function NewTryProductsSection({ products }: NewTryProductsSectio
             </>
           )}
         </div>
-      </div>
+      </RevealOnScroll>
     </section>
   );
 }

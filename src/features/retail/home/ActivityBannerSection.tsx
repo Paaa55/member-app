@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { ActivityBannerSlide } from '@/data/retail/homeShowcase';
 import { MINIAPP_ROUTES, RETAIL_ROUTES } from '@/lib/routes';
 import { IconArrowLeft, IconChevronRight } from '@/components/ui/Icons';
+import RevealOnScroll from '@/components/retail/RevealOnScroll';
 
 interface ActivityBannerSectionProps {
   slides: ActivityBannerSlide[];
@@ -48,9 +49,9 @@ export default function ActivityBannerSection({ slides }: ActivityBannerSectionP
       onMouseLeave={() => setIsHoverPaused(false)}
       onFocus={() => setIsHoverPaused(true)}
       onBlur={() => setIsHoverPaused(false)}
-      className="bg-white py-10 sm:py-13 scroll-mt-24 tj-scroll-reveal"
+      className="bg-white py-10 sm:py-13 scroll-mt-24"
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+      <RevealOnScroll direction="scale" className="max-w-6xl mx-auto px-4 sm:px-6">
         {/* Elevated Heading Row + Slide Controls */}
         <div className="flex flex-wrap items-end justify-between gap-4 pb-4 mb-5 border-b border-[#E5EFE9]">
           <div className="space-y-1">
@@ -199,7 +200,7 @@ export default function ActivityBannerSection({ slides }: ActivityBannerSectionP
             </div>
           )}
         </div>
-      </div>
+      </RevealOnScroll>
     </section>
   );
 }

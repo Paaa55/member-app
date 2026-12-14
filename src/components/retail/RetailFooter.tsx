@@ -2,6 +2,7 @@ import Link from 'next/link';
 import TuenjaiLogo from '@/components/ui/TuenjaiLogo';
 import BackToTopButton from '@/components/retail/BackToTopButton';
 import LineAddFriendQrCard from '@/components/retail/LineAddFriendQrCard';
+import RevealOnScroll from '@/components/retail/RevealOnScroll';
 import {
   IconChevronRight,
   IconCrown,
@@ -30,10 +31,14 @@ export default function RetailFooter() {
         <span className="w-20 bg-[#E61E2A]" />
       </div>
 
-      {/* Subtle Architectural Mesh Overlay */}
+      {/* Subtle Architectural Mesh Overlay & Ambient Floating Glow */}
       <div className="absolute inset-0 tj-card-mesh opacity-12 pointer-events-none" aria-hidden="true" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-24 left-1/4 h-72 w-72 rounded-full bg-[#10B981]/14 blur-3xl tj-float-slow"
+      />
 
-      <div className="relative max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-8 lg:pt-12">
+      <RevealOnScroll direction="up" className="relative max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-8 lg:pt-12">
         {/* Top Row: Brand Identity (1:1 Square Logo) + Direct Contact Strip */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-8 border-b border-white/12">
           <div className="flex items-start sm:items-center gap-4">
@@ -191,7 +196,7 @@ export default function RetailFooter() {
             <BackToTopButton />
           </div>
         </div>
-      </div>
+      </RevealOnScroll>
     </footer>
   );
 }
