@@ -35,13 +35,13 @@ export default function NewTryProductsSection({ products }: NewTryProductsSectio
           <div className="space-y-1">
             <span className="inline-flex items-center gap-1 rounded-full bg-[#E9F7EF] px-2.5 py-0.5 text-[10px] font-extrabold tracking-wide uppercase text-[#027A36]">
               <IconSparkle className="w-3 h-3" />
-              <span>FEATURED CATALOG · DEMO</span>
+              <span>TUENJAI CATALOG · DEMO</span>
             </span>
             <h2
               id="new-arrivals-heading"
               className="text-xl sm:text-2xl font-extrabold text-[#0C2918] tracking-tight"
             >
-              มีอะไรใหม่ อยากให้ลอง <span className="text-[#027A36]">หลากหลายราคา</span>
+              สินค้าคัดสรร <span className="text-[#027A36]">ครบดีทุกหมวด</span>
             </h2>
           </div>
 

@@ -10,20 +10,20 @@ export default function DailyAndHotDealsSection() {
   return (
     <section
       id="hot-promotions"
-      aria-label="โปรดีๆ มีให้ทุกวัน และ ลดอย่างแรง"
+      aria-label="ช้อปประหยัดคู่บ้านทุกวัน และ ดีลหั่นราคาประจำสัปดาห์"
       className="bg-[#FAFDFB] py-10 sm:py-13 border-y border-[#E6EFE9] scroll-mt-24 tj-scroll-reveal"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-7">
-          {/* Left Panel: โปรดีๆ มีให้ทุกวัน */}
+          {/* Left Panel: ช้อปประหยัดคู่บ้านทุกวัน */}
           <div className="rounded-3xl border border-[#DCECE2] bg-white p-5 sm:p-6 shadow-[0_6px_24px_rgba(4,161,72,0.06)]">
             <div className="flex items-center justify-between gap-4 pb-3.5 mb-4 border-b border-[#EAF3EE]">
               <div className="space-y-0.5">
                 <span className="inline-block rounded-full bg-[#E9F7EF] px-2.5 py-0.5 text-[10px] font-extrabold text-[#027A36]">
-                  DAILY DEALS
+                  EVERYDAY VALUE
                 </span>
                 <h2 className="text-lg sm:text-xl font-extrabold text-[#027A36] tracking-tight">
-                  โปรดีๆ มีให้ทุกวัน
+                  ช้อปประหยัด คู่บ้านทุกวัน
                 </h2>
               </div>
               <Link
@@ -55,15 +55,15 @@ export default function DailyAndHotDealsSection() {
             </Link>
           </div>
 
-          {/* Right Panel: ลดอย่างแรง */}
+          {/* Right Panel: ดีลหั่นราคาประจำสัปดาห์ */}
           <div className="rounded-3xl border border-[#F5D8DC] bg-gradient-to-b from-[#FFF8F8] to-white p-5 sm:p-6 shadow-[0_6px_24px_rgba(230,30,42,0.07)]">
             <div className="flex items-center justify-between gap-4 pb-3.5 mb-4 border-b border-[#F7E2E4]">
               <div className="space-y-0.5">
                 <span className="inline-block rounded-full bg-[#FFE4E6] px-2.5 py-0.5 text-[10px] font-extrabold text-[#C81622]">
-                  FLASH SAVINGS
+                  WEEKLY SHOCK PRICE
                 </span>
                 <h2 className="text-lg sm:text-xl font-extrabold text-[#E61E2A] tracking-tight">
-                  ลดอย่างแรง
+                  ดีลหั่นราคา ประจำสัปดาห์
                 </h2>
               </div>
               <Link

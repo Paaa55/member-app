@@ -22,13 +22,13 @@ export default function SpecialForYouSection({ data }: SpecialForYouSectionProps
         <div className="flex flex-wrap items-end justify-between gap-4 pb-4 mb-6 border-b border-[#E1EDE6]">
           <div className="space-y-1">
             <span className="inline-flex items-center rounded-full bg-[#FFE4E6] px-2.5 py-0.5 text-[10px] font-extrabold tracking-wide uppercase text-[#C81622]">
-              SPECIAL FOR YOU
+              TUENJAI PICKS
             </span>
             <h2
               id="special-for-you-heading"
               className="text-xl sm:text-2xl font-extrabold text-[#0C2918] tracking-tight"
             >
-              พิเศษสำหรับคุณ <span className="text-[#027A36]">คุ้มทุกวัน</span>
+              แคมเปญเด่น <span className="text-[#027A36]">ประจำสัปดาห์</span>
             </h2>
           </div>
           <Link

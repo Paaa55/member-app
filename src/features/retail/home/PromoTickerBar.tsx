@@ -29,8 +29,8 @@ const TICKER_ITEMS: TickerItem[] = [
   },
   {
     id: 't3',
-    badge: 'HOT DEAL',
-    text: 'โปรดีๆ มีให้ทุกวัน & ลดอย่างแรง อัปเดตดีลเด็ดประจำสัปดาห์',
+    badge: 'WEEKLY DEAL',
+    text: 'ช้อปประหยัดคู่บ้าน & ดีลหั่นราคาประจำสัปดาห์ อัปเดตทุกสาขาเตือนใจ',
     href: RETAIL_ROUTES.PROMOTIONS,
   },
   {

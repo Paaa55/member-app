@@ -147,17 +147,17 @@ export const SPECIAL_FOR_YOU_DATA: SpecialForYouData = {
 
 export const DAILY_AND_HOT_DEALS = {
   daily: {
-    title: 'โปรดีๆ มีให้ทุกวัน ราคาพิเศษคู่ชุมชน',
-    subtitle: 'นมสด เครื่องดื่ม ขนม และของกินประจำบ้านราคาคุ้มค่า (DEMO)',
+    title: 'สินค้าคู่บ้านราคาคุ้มค่า อัปเดตตลอดเดือน',
+    subtitle: 'นมสด เครื่องดื่ม ขนม และของกินประจำบ้านราคาสบายกระเป๋า (DEMO)',
     image: '/images/retail/posters/daily-deals.svg',
-    imageAlt: 'โปรดีๆ มีให้ทุกวัน อร่อยและคุ้มราคาพิเศษ',
+    imageAlt: 'สินค้าคู่บ้านราคาคุ้มค่าจากเตือนใจพาณิชย์',
     href: RETAIL_ROUTES.PROMOTIONS,
   },
   hotDrop: {
-    title: 'ลดอย่างแรง! ข้าวหอมมะลิ 5 กก. และของใช้จำเป็น',
+    title: 'หั่นราคาสุดคุ้ม! ข้าวหอมมะลิ 5 กก. และของใช้จำเป็น',
     subtitle: 'ราคาพิเศษ 189฿ จากปกติ 245฿ · ประหยัด 23% (DEMO)',
     image: '/images/retail/posters/hot-drop.svg',
-    imageAlt: 'ลดอย่างแรง ข้าวหอมมะลิ 5 กก. ราคาพิเศษ 189 บาท',
+    imageAlt: 'ดีลหั่นราคา ข้าวหอมมะลิ 5 กก. ราคาพิเศษ 189 บาท',
     href: RETAIL_ROUTES.PROMOTIONS,
   },
 };

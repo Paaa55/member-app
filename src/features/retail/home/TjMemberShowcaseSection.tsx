@@ -23,13 +23,13 @@ export default function TjMemberShowcaseSection({ data }: TjMemberShowcaseSectio
           <div className="space-y-1">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF08A]/18 border border-[#FFF08A]/35 px-3 py-0.5 text-[10px] font-extrabold tracking-wide uppercase text-[#FFF08A]">
               <IconCrown className="w-3.5 h-3.5" />
-              <span>EXCLUSIVE MEMBERSHIP</span>
+              <span>TJ MEMBER CLUB</span>
             </span>
             <h2
               id="tj-member-showcase-heading"
               className="text-xl sm:text-2xl font-extrabold text-white tracking-tight"
             >
-              สมาชิก <span className="text-[#FFF08A]">TJ Member</span> ยิ่งช้อป ยิ่งคุ้ม
+              สิทธิพิเศษ <span className="text-[#FFF08A]">คลับสมาชิก TJ Member</span>
             </h2>
           </div>
 

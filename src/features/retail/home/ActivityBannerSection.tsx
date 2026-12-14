@@ -55,13 +55,13 @@ export default function ActivityBannerSection({ slides }: ActivityBannerSectionP
         <div className="flex flex-wrap items-end justify-between gap-4 pb-4 mb-5 border-b border-[#E5EFE9]">
           <div className="space-y-1">
             <span className="inline-flex items-center rounded-full bg-[#E9F7EF] px-2.5 py-0.5 text-[10px] font-extrabold tracking-wide uppercase text-[#027A36]">
-              COMMUNITY &amp; EVENTS
+              TUENJAI COMMUNITY
             </span>
             <h2
               id="activities-heading"
               className="text-xl sm:text-2xl font-extrabold text-[#0C2918] tracking-tight"
             >
-              กิจกรรม <span className="text-[#027A36]">เตือนใจคู่ชุมชน</span>
+              เรื่องราวและโครงการ <span className="text-[#027A36]">เพื่อชุมชนภาคใต้</span>
             </h2>
           </div>
 
