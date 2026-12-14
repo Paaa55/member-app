@@ -15,6 +15,7 @@ import { buildRetailLoginUrl } from '@/lib/retailReturnTo';
 
 interface RetailAuthContextValue {
   member: Member | null;
+  pictureUrl: string | null;
   isAuthenticated: boolean;
   loading: boolean;
   refreshSession: () => Promise<void>;
@@ -27,20 +28,28 @@ const RetailAuthContext = createContext<RetailAuthContextValue | null>(null);
 /**
  * Lightweight Retail Website Auth Provider.
  *
- * Strictly zero `@line/liff` imports — reads authenticated member status exclusively
- * from our Next.js BFF Route Handler (`GET /api/auth/session`) backed by the
- * hardened HttpOnly `__Host-tj_session` cookie (never touches localStorage).
+ * Strictly zero `@line/liff` imports — reads authenticated member status and LINE avatar
+ * exclusively from our Next.js BFF Route Handler (`GET /api/auth/session`) backed by
+ * hardened HttpOnly cookies (`__Host-tj_session` / `__Host-tj_avatar`).
  */
 export function RetailAuthProvider({ children }: { children: ReactNode }) {
   const [member, setMember] = useState<Member | null>(null);
+  const [pictureUrl, setPictureUrl] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
 
   const refreshSession = useCallback(async () => {
     try {
       const data = await getBffSession();
-      setMember(data.authenticated && data.member ? data.member : null);
+      if (data.authenticated && data.member) {
+        setMember(data.member);
+        setPictureUrl(data.pictureUrl ?? null);
+      } else {
+        setMember(null);
+        setPictureUrl(null);
+      }
     } catch {
       setMember(null);
+      setPictureUrl(null);
     } finally {
       setLoading(false);
     }
@@ -52,12 +61,19 @@ export function RetailAuthProvider({ children }: { children: ReactNode }) {
     getBffSession(controller.signal)
       .then((data) => {
         if (!controller.signal.aborted) {
-          setMember(data.authenticated && data.member ? data.member : null);
+          if (data.authenticated && data.member) {
+            setMember(data.member);
+            setPictureUrl(data.pictureUrl ?? null);
+          } else {
+            setMember(null);
+            setPictureUrl(null);
+          }
         }
       })
       .catch(() => {
         if (!controller.signal.aborted) {
           setMember(null);
+          setPictureUrl(null);
         }
       })
       .finally(() => {
@@ -71,6 +87,7 @@ export function RetailAuthProvider({ children }: { children: ReactNode }) {
 
   const logout = useCallback(async () => {
     setMember(null);
+    setPictureUrl(null);
     await clearBffSession();
   }, []);
 
@@ -81,13 +98,14 @@ export function RetailAuthProvider({ children }: { children: ReactNode }) {
   const value = useMemo<RetailAuthContextValue>(
     () => ({
       member,
+      pictureUrl,
       isAuthenticated: Boolean(member),
       loading,
       refreshSession,
       logout,
       getLoginHref,
     }),
-    [member, loading, refreshSession, logout, getLoginHref],
+    [member, pictureUrl, loading, refreshSession, logout, getLoginHref],
   );
 
   return (

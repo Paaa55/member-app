@@ -52,6 +52,7 @@ export default function MiniAppEntryPage() {
     isInClient,
     isLoggedIn,
     idToken,
+    user,
     login,
     relogin,
     setRegistrationToken,
@@ -73,6 +74,8 @@ export default function MiniAppEntryPage() {
     });
   }, []);
 
+  const userPictureUrl = user?.pictureUrl ?? null;
+
   const exchangeRetailSession = useCallback(async () => {
     if (!idToken || !retailReturnTo) return;
 
@@ -80,7 +83,7 @@ export default function MiniAppEntryPage() {
     setRequiresRelogin(false);
 
     try {
-      const result = await createBffSessionFromLineIdToken(idToken);
+      const result = await createBffSessionFromLineIdToken(idToken, userPictureUrl);
 
       if (result.isRegistered === false) {
         if (result.registrationToken) {
@@ -107,7 +110,7 @@ export default function MiniAppEntryPage() {
         err instanceof Error ? err.message : 'เกิดข้อผิดพลาดในการเชื่อมต่อระบบสมาชิก',
       );
     }
-  }, [idToken, retailReturnTo, router, setRegistrationToken]);
+  }, [idToken, userPictureUrl, retailReturnTo, router, setRegistrationToken]);
 
   useEffect(() => {
     if (loading || !bridgeResolved) return;

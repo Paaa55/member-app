@@ -3,6 +3,7 @@ import type { Member } from '@/types/member';
 export interface BffSessionGetResponse {
   authenticated: boolean;
   member: Member | null;
+  pictureUrl?: string | null;
   degraded?: boolean;
   error?: string;
 }
@@ -12,6 +13,7 @@ export interface BffSessionPostResponse {
   isRegistered?: boolean;
   registrationToken?: string | null;
   member?: Member | null;
+  pictureUrl?: string | null;
   message?: string;
 }
 
@@ -51,6 +53,7 @@ export async function getBffSession(signal?: AbortSignal): Promise<BffSessionGet
  */
 export async function createBffSessionFromLineIdToken(
   idToken: string,
+  pictureUrl?: string | null,
   signal?: AbortSignal,
 ): Promise<BffSessionPostResponse> {
   const res = await fetch('/api/auth/session', {
@@ -60,7 +63,10 @@ export async function createBffSessionFromLineIdToken(
       'Content-Type': 'application/json',
       Accept: 'application/json',
     },
-    body: JSON.stringify({ idToken }),
+    body: JSON.stringify({
+      idToken,
+      ...(pictureUrl ? { pictureUrl } : {}),
+    }),
     signal,
   });
 
@@ -81,6 +87,7 @@ export async function createBffSessionFromLineIdToken(
  */
 export async function syncBffSessionFromAccessToken(
   accessToken: string,
+  pictureUrl?: string | null,
   signal?: AbortSignal,
 ): Promise<BffSessionPostResponse> {
   const res = await fetch('/api/auth/session', {
@@ -90,7 +97,10 @@ export async function syncBffSessionFromAccessToken(
       'Content-Type': 'application/json',
       Accept: 'application/json',
     },
-    body: JSON.stringify({ accessToken }),
+    body: JSON.stringify({
+      accessToken,
+      ...(pictureUrl ? { pictureUrl } : {}),
+    }),
     signal,
   });
 

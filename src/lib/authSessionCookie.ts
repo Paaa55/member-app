@@ -2,6 +2,14 @@ import type { NextRequest, NextResponse } from 'next/server';
 
 export const PROD_SESSION_COOKIE_NAME = '__Host-tj_session';
 export const DEV_SESSION_COOKIE_NAME = 'tj_session';
+export const PROD_AVATAR_COOKIE_NAME = '__Host-tj_avatar';
+export const DEV_AVATAR_COOKIE_NAME = 'tj_avatar';
+
+const ALLOWED_LINE_AVATAR_HOSTS = new Set([
+  'profile.line-scdn.net',
+  'sprofile.line-scdn.net',
+  'obs.line-scdn.net',
+]);
 
 const DEFAULT_MAX_AGE_SECONDS = 60 * 60 * 24 * 7; // 7 days fallback when JWT lacks exp
 const MIN_MAX_AGE_SECONDS = 60;
@@ -21,6 +29,87 @@ export function isSecureRequest(request: NextRequest): boolean {
 
 export function getSessionCookieName(request: NextRequest): string {
   return isSecureRequest(request) ? PROD_SESSION_COOKIE_NAME : DEV_SESSION_COOKIE_NAME;
+}
+
+export function getAvatarCookieName(request: NextRequest): string {
+  return isSecureRequest(request) ? PROD_AVATAR_COOKIE_NAME : DEV_AVATAR_COOKIE_NAME;
+}
+
+/**
+ * Strictly validates that a profile picture URL belongs to an official LINE CDN host
+ * over HTTPS (matching CSP `img-src` allowlist).
+ */
+export function sanitizeLinePictureUrl(raw: unknown): string | null {
+  if (typeof raw !== 'string') return null;
+  const trimmed = raw.trim();
+  if (!trimmed || trimmed.length > 512) return null;
+
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol !== 'https:') return null;
+    if (!ALLOWED_LINE_AVATAR_HOSTS.has(parsed.hostname.toLowerCase())) {
+      return null;
+    }
+    return parsed.toString();
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Extracts the `picture` claim from a LINE ID Token payload.
+ * Must ONLY be trusted after the NestJS backend has cryptographically verified the ID Token.
+ */
+export function extractLinePictureFromIdToken(idToken: string): string | null {
+  try {
+    const parts = idToken.split('.');
+    if (parts.length !== 3) return null;
+    const base64 = parts[1].replace(/-/g, '+').replace(/_/g, '/');
+    const padded = base64.padEnd(Math.ceil(base64.length / 4) * 4, '=');
+    const payload = JSON.parse(Buffer.from(padded, 'base64').toString('utf8')) as {
+      picture?: unknown;
+    };
+    return sanitizeLinePictureUrl(payload.picture);
+  } catch {
+    return null;
+  }
+}
+
+export function readAvatarUrlFromRequest(request: NextRequest): string | null {
+  const hostAvatar = request.cookies.get(PROD_AVATAR_COOKIE_NAME)?.value;
+  const sanitizedHost = sanitizeLinePictureUrl(hostAvatar);
+  if (sanitizedHost) return sanitizedHost;
+
+  if (!isSecureRequest(request)) {
+    const devAvatar = request.cookies.get(DEV_AVATAR_COOKIE_NAME)?.value;
+    return sanitizeLinePictureUrl(devAvatar);
+  }
+
+  return null;
+}
+
+export function setAvatarCookie(
+  response: NextResponse,
+  request: NextRequest,
+  pictureUrl: string,
+  maxAge: number,
+): void {
+  const safeUrl = sanitizeLinePictureUrl(pictureUrl);
+  if (!safeUrl) return;
+
+  const secure = isSecureRequest(request);
+  const name = getAvatarCookieName(request);
+
+  response.cookies.set({
+    name,
+    value: safeUrl,
+    httpOnly: true,
+    secure,
+    sameSite: 'lax',
+    path: '/',
+    maxAge,
+    priority: 'medium',
+  });
 }
 
 /**
@@ -109,10 +198,28 @@ export function clearSessionCookies(
       path: '/',
       maxAge: 0,
     });
+    response.cookies.set({
+      name: PROD_AVATAR_COOKIE_NAME,
+      value: '',
+      httpOnly: true,
+      secure: true,
+      sameSite: 'lax',
+      path: '/',
+      maxAge: 0,
+    });
   }
 
   response.cookies.set({
     name: DEV_SESSION_COOKIE_NAME,
+    value: '',
+    httpOnly: true,
+    secure,
+    sameSite: 'lax',
+    path: '/',
+    maxAge: 0,
+  });
+  response.cookies.set({
+    name: DEV_AVATAR_COOKIE_NAME,
     value: '',
     httpOnly: true,
     secure,

@@ -252,7 +252,9 @@ export default function LineRegisterView({ previewStep }: LineRegisterViewProps 
           setRegistrationToken(tokenData.registrationToken);
         } else if (tokenData.isRegistered && tokenData.accessToken) {
           setAccessToken(tokenData.accessToken);
-          await syncBffSessionFromAccessToken(tokenData.accessToken).catch(() => {});
+          await syncBffSessionFromAccessToken(tokenData.accessToken, user?.pictureUrl).catch(
+            () => {},
+          );
           const retailReturn = !isInClient ? consumeRetailReturnTo() : null;
           if (retailReturn) {
             window.location.replace(retailReturn);
@@ -325,7 +327,9 @@ export default function LineRegisterView({ previewStep }: LineRegisterViewProps 
       // 3. Save access token, establish HttpOnly BFF cookie, and clean up registration token
       if (registerData.accessToken) {
         setAccessToken(registerData.accessToken);
-        await syncBffSessionFromAccessToken(registerData.accessToken).catch(() => {});
+        await syncBffSessionFromAccessToken(registerData.accessToken, user?.pictureUrl).catch(
+          () => {},
+        );
       }
       setRegistrationToken(null);
       setRegisteredMember(registerData.member || null);

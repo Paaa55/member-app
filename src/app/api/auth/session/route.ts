@@ -1,9 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server';
 import {
   clearSessionCookies,
+  deriveCookieMaxAge,
+  extractLinePictureFromIdToken,
   getBackendApiBaseUrl,
   isSameOriginRequest,
+  readAvatarUrlFromRequest,
   readSessionTokenFromRequest,
+  sanitizeLinePictureUrl,
+  setAvatarCookie,
   setSessionCookie,
 } from '@/lib/authSessionCookie';
 import type { LineLoginResponse, Member } from '@/types/member';
@@ -66,13 +71,13 @@ async function fetchMemberFromBackend(
 export async function GET(request: NextRequest) {
   const token = readSessionTokenFromRequest(request);
   if (!token) {
-    return jsonNoStore({ authenticated: false, member: null }, 200);
+    return jsonNoStore({ authenticated: false, member: null, pictureUrl: null }, 200);
   }
 
   const apiBaseUrl = getBackendApiBaseUrl();
   if (!apiBaseUrl) {
     return jsonNoStore(
-      { authenticated: false, member: null, error: 'Backend API not configured' },
+      { authenticated: false, member: null, pictureUrl: null, error: 'Backend API not configured' },
       503,
     );
   }
@@ -81,27 +86,37 @@ export async function GET(request: NextRequest) {
     const result = await fetchMemberFromBackend(apiBaseUrl, token);
 
     if (result.status === 200 && result.member) {
+      const backendPicture = sanitizeLinePictureUrl(
+        (result.member as Member & { pictureUrl?: unknown; linePictureUrl?: unknown }).pictureUrl ??
+          (result.member as Member & { linePictureUrl?: unknown }).linePictureUrl,
+      );
+      const pictureUrl = backendPicture ?? readAvatarUrlFromRequest(request);
+
       return jsonNoStore({
         authenticated: true,
         member: result.member,
+        pictureUrl,
       });
     }
 
     // Token expired or revoked by backend — clear stale HttpOnly cookie cleanly
     if (result.status === 401 || result.status === 403) {
-      const response = jsonNoStore({ authenticated: false, member: null }, 200);
+      const response = jsonNoStore(
+        { authenticated: false, member: null, pictureUrl: null },
+        200,
+      );
       clearSessionCookies(response, request);
       return response;
     }
 
     // Transient backend failure — do not wipe a potentially valid cookie
     return jsonNoStore(
-      { authenticated: false, member: null, degraded: true },
+      { authenticated: false, member: null, pictureUrl: null, degraded: true },
       200,
     );
   } catch {
     return jsonNoStore(
-      { authenticated: false, member: null, degraded: true },
+      { authenticated: false, member: null, pictureUrl: null, degraded: true },
       200,
     );
   }
@@ -110,6 +125,7 @@ export async function GET(request: NextRequest) {
 interface CreateSessionPayload {
   idToken?: unknown;
   accessToken?: unknown;
+  pictureUrl?: unknown;
 }
 
 /**
@@ -144,6 +160,8 @@ export async function POST(request: NextRequest) {
     typeof payload.accessToken === 'string' && payload.accessToken.trim().length > 0
       ? payload.accessToken.trim()
       : null;
+
+  const clientPictureUrl = sanitizeLinePictureUrl(payload.pictureUrl);
 
   if (!idToken && !accessToken) {
     return jsonNoStore({ message: 'Either idToken or accessToken is required' }, 400);
@@ -185,13 +203,18 @@ export async function POST(request: NextRequest) {
 
       const profileResult = await fetchMemberFromBackend(apiBaseUrl, lineData.accessToken);
       const member = profileResult.status === 200 ? profileResult.member : lineData.member ?? null;
+      const pictureUrl = extractLinePictureFromIdToken(idToken) ?? clientPictureUrl;
 
       const response = jsonNoStore({
         authenticated: true,
         isRegistered: true,
         member,
+        pictureUrl,
       });
       setSessionCookie(response, request, lineData.accessToken);
+      if (pictureUrl) {
+        setAvatarCookie(response, request, pictureUrl, deriveCookieMaxAge(lineData.accessToken));
+      }
       return response;
     }
 
@@ -209,8 +232,12 @@ export async function POST(request: NextRequest) {
         authenticated: true,
         isRegistered: true,
         member: profileResult.member,
+        pictureUrl: clientPictureUrl,
       });
       setSessionCookie(response, request, accessToken);
+      if (clientPictureUrl) {
+        setAvatarCookie(response, request, clientPictureUrl, deriveCookieMaxAge(accessToken));
+      }
       return response;
     }
   } catch {
@@ -229,7 +256,7 @@ export async function DELETE(request: NextRequest) {
     return jsonNoStore({ message: 'Forbidden cross-origin request' }, 403);
   }
 
-  const response = jsonNoStore({ authenticated: false, member: null }, 200);
+  const response = jsonNoStore({ authenticated: false, member: null, pictureUrl: null }, 200);
   clearSessionCookies(response, request);
   return response;
 }

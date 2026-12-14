@@ -75,6 +75,8 @@ export default function MemberDashboardView() {
   const [showLiquidReveal, setShowLiquidReveal] = useState(true);
   const [liquidRevealKey, setLiquidRevealKey] = useState(0);
 
+  const userPictureUrl = user?.pictureUrl ?? null;
+
   // Authenticate and load member data
   const authenticate = useCallback(async (isManualRefresh = false) => {
     if (!idToken) return;
@@ -106,8 +108,8 @@ export default function MemberDashboardView() {
       }
 
       setAccessToken(loginData.accessToken);
-      // Silently establish HttpOnly __Host-tj_session cookie so Retail pages share login state
-      void syncBffSessionFromAccessToken(loginData.accessToken).catch(() => {});
+      // Silently establish HttpOnly __Host-tj_session & __Host-tj_avatar cookies for Retail
+      void syncBffSessionFromAccessToken(loginData.accessToken, userPictureUrl).catch(() => {});
 
       const profileData = await fetchCurrentMember(loginData.accessToken);
       setMember(profileData);
@@ -121,7 +123,7 @@ export default function MemberDashboardView() {
     } finally {
       setIsRefreshing(false);
     }
-  }, [idToken, isInClient, setAccessToken, setRegistrationToken]);
+  }, [idToken, isInClient, userPictureUrl, setAccessToken, setRegistrationToken]);
 
   useEffect(() => {
     let ignore = false;
