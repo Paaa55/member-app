@@ -18,7 +18,7 @@ import {
   IconTag,
   IconUser,
 } from '@/components/ui/Icons';
-import { MINIAPP_ROUTES, RETAIL_ROUTES } from '@/lib/routes';
+import { RETAIL_ROUTES } from '@/lib/routes';
 import { TUENJAI_COMPANY_INFO } from '@/data/retail/company';
 import { useRetailAuth } from '@/providers/RetailAuthProvider';
 
@@ -269,32 +269,20 @@ export default function RetailHeader() {
                         </p>
                       )}
                       <p className="text-[10px] font-semibold text-[#027A36]">
-                        เข้าสู่ระบบแล้ว (HttpOnly Session)
+                        เข้าสู่ระบบแล้ว
                       </p>
                     </div>
                   </div>
 
-                  <div className="space-y-1">
-                    <a
-                      href={MINIAPP_ROUTES.MEMBER}
-                      role="menuitem"
-                      className="flex w-full items-center justify-between rounded-xl px-3 py-2 text-xs font-bold text-[#0C2918] hover:bg-[#EFF8F2] hover:text-[#027A36] transition"
-                    >
-                      <span className="inline-flex items-center gap-2">
-                        <IconCrown className="w-4 h-4 text-[#CA8A04]" />
-                        <span>เปิดบัตรสมาชิก TJ Member</span>
-                      </span>
-                      <IconChevronRight className="w-3.5 h-3.5 opacity-60" />
-                    </a>
-
+                  <div className="pt-0.5">
                     <button
                       type="button"
                       role="menuitem"
                       disabled={isLoggingOut}
                       onClick={() => void handleLogout()}
-                      className="flex w-full items-center justify-between rounded-xl px-3 py-2 text-xs font-bold text-[#C81622] hover:bg-[#FFF1F2] transition disabled:opacity-50"
+                      className="flex w-full items-center justify-center rounded-xl border border-[#F5D0D4] bg-[#FFF5F6] px-3 py-2 text-xs font-extrabold text-[#C81622] hover:bg-[#FFE6E9] transition disabled:opacity-50"
                     >
-                      <span>{isLoggingOut ? 'กำลังออกจากระบบ...' : 'ออกจากระบบ'}</span>
+                      {isLoggingOut ? 'กำลังออกจากระบบ...' : 'ออกจากระบบ'}
                     </button>
                   </div>
                 </div>
@@ -306,7 +294,7 @@ export default function RetailHeader() {
               className="inline-flex items-center gap-1.5 h-9 sm:h-10 rounded-full bg-[#027A36] hover:bg-[#025625] active:scale-[0.98] px-3.5 sm:px-4 text-xs sm:text-[13px] font-bold text-white shadow-xs transition whitespace-nowrap"
             >
               <IconCrown className="w-4 h-4 text-[#FFF08A] shrink-0" />
-              <span>เข้าสู่ระบบ TJ Member</span>
+              <span>เข้าสู่ระบบ / สมัครสมาชิก</span>
             </a>
           )}
 
@@ -496,26 +484,17 @@ export default function RetailHeader() {
                     </p>
                   </div>
                 </div>
-                <div className="space-y-2">
-                  <a
-                    href={MINIAPP_ROUTES.MEMBER}
-                    className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#FFF08A] hover:bg-[#FDE047] py-2.5 px-4 text-xs font-extrabold text-[#062E18] transition"
-                  >
-                    <IconCrown className="w-4 h-4" />
-                    <span>เปิดบัตรสมาชิก TJ Member</span>
-                  </a>
-                  <button
-                    type="button"
-                    disabled={isLoggingOut}
-                    onClick={() => {
-                      closeDrawer();
-                      void handleLogout();
-                    }}
-                    className="flex w-full items-center justify-center rounded-lg border border-white/25 bg-white/10 hover:bg-white/20 py-2 px-4 text-xs font-bold text-white transition"
-                  >
-                    {isLoggingOut ? 'กำลังออกจากระบบ...' : 'ออกจากระบบ'}
-                  </button>
-                </div>
+                <button
+                  type="button"
+                  disabled={isLoggingOut}
+                  onClick={() => {
+                    closeDrawer();
+                    void handleLogout();
+                  }}
+                  className="flex w-full items-center justify-center rounded-lg border border-white/25 bg-white/10 hover:bg-white/20 py-2.5 px-4 text-xs font-bold text-white transition"
+                >
+                  {isLoggingOut ? 'กำลังออกจากระบบ...' : 'ออกจากระบบ'}
+                </button>
               </>
             ) : (
               <>
@@ -524,16 +503,25 @@ export default function RetailHeader() {
                     สมาชิก TJ Member
                   </p>
                   <p className="text-[11px] text-emerald-100/90 mt-1 leading-relaxed">
-                    เข้าสู่ระบบด้วย LINE เพื่อสะสมแต้มและใช้งานต่อเนื่องบนหน้าเว็บไซต์ (กลับมาหน้าเดิมอัตโนมัติ)
+                    มีบัญชีแล้วเข้าสู่ระบบทันที หรือสมัครสมาชิกใหม่ผ่านเว็บไซต์ได้เลย
                   </p>
                 </div>
-                <a
-                  href={loginHref}
-                  className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#FFF08A] hover:bg-[#FDE047] py-2.5 px-4 text-sm font-extrabold text-[#062E18] transition"
-                >
-                  <IconCrown className="w-4 h-4" />
-                  <span>เข้าสู่ระบบ TJ Member</span>
-                </a>
+                <div className="space-y-2">
+                  <a
+                    href={loginHref}
+                    className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#FFF08A] hover:bg-[#FDE047] py-2.5 px-4 text-sm font-extrabold text-[#062E18] transition"
+                  >
+                    <IconCrown className="w-4 h-4" />
+                    <span>เข้าสู่ระบบ / สมัครสมาชิก</span>
+                  </a>
+                  <Link
+                    href={RETAIL_ROUTES.REGISTER}
+                    onClick={closeDrawer}
+                    className="flex w-full items-center justify-center rounded-lg border border-white/25 bg-white/10 hover:bg-white/20 py-2 px-4 text-xs font-bold text-white transition"
+                  >
+                    สมัครด้วยเบอร์โทรศัพท์
+                  </Link>
+                </div>
               </>
             )}
           </div>

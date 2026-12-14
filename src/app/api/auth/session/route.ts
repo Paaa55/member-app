@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import {
+  clearRegistrationCookies,
   clearSessionCookies,
   deriveCookieMaxAge,
   extractLinePictureFromIdToken,
@@ -9,6 +10,7 @@ import {
   readSessionTokenFromRequest,
   sanitizeLinePictureUrl,
   setAvatarCookie,
+  setRegistrationCookie,
   setSessionCookie,
 } from '@/lib/authSessionCookie';
 import type { LineLoginResponse, Member } from '@/types/member';
@@ -190,11 +192,20 @@ export async function POST(request: NextRequest) {
       }
 
       if (!lineData?.isRegistered) {
-        return jsonNoStore({
+        const pictureUrl = extractLinePictureFromIdToken(idToken) ?? clientPictureUrl;
+        const response = jsonNoStore({
           authenticated: false,
           isRegistered: false,
-          registrationToken: lineData?.registrationToken ?? null,
+          hasPendingLineRegistration: Boolean(lineData?.registrationToken),
+          pictureUrl,
         });
+        if (lineData?.registrationToken) {
+          setRegistrationCookie(response, request, lineData.registrationToken);
+        }
+        if (pictureUrl) {
+          setAvatarCookie(response, request, pictureUrl, 60 * 10);
+        }
+        return response;
       }
 
       if (!lineData.accessToken) {
@@ -211,6 +222,7 @@ export async function POST(request: NextRequest) {
         member,
         pictureUrl,
       });
+      clearRegistrationCookies(response, request);
       setSessionCookie(response, request, lineData.accessToken);
       if (pictureUrl) {
         setAvatarCookie(response, request, pictureUrl, deriveCookieMaxAge(lineData.accessToken));

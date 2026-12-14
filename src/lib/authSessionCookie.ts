@@ -4,6 +4,10 @@ export const PROD_SESSION_COOKIE_NAME = '__Host-tj_session';
 export const DEV_SESSION_COOKIE_NAME = 'tj_session';
 export const PROD_AVATAR_COOKIE_NAME = '__Host-tj_avatar';
 export const DEV_AVATAR_COOKIE_NAME = 'tj_avatar';
+export const PROD_REG_COOKIE_NAME = '__Host-tj_reg';
+export const DEV_REG_COOKIE_NAME = 'tj_reg';
+
+const REG_COOKIE_MAX_AGE_SECONDS = 60 * 10; // 10 minutes for pending LINE onboarding
 
 const ALLOWED_LINE_AVATAR_HOSTS = new Set([
   'profile.line-scdn.net',
@@ -33,6 +37,71 @@ export function getSessionCookieName(request: NextRequest): string {
 
 export function getAvatarCookieName(request: NextRequest): string {
   return isSecureRequest(request) ? PROD_AVATAR_COOKIE_NAME : DEV_AVATAR_COOKIE_NAME;
+}
+
+export function getRegCookieName(request: NextRequest): string {
+  return isSecureRequest(request) ? PROD_REG_COOKIE_NAME : DEV_REG_COOKIE_NAME;
+}
+
+export function readRegistrationTokenFromRequest(request: NextRequest): string | null {
+  const hostReg = request.cookies.get(PROD_REG_COOKIE_NAME)?.value?.trim();
+  if (hostReg) return hostReg;
+
+  if (!isSecureRequest(request)) {
+    const devReg = request.cookies.get(DEV_REG_COOKIE_NAME)?.value?.trim();
+    if (devReg) return devReg;
+  }
+
+  return null;
+}
+
+export function setRegistrationCookie(
+  response: NextResponse,
+  request: NextRequest,
+  registrationToken: string,
+): void {
+  const secure = isSecureRequest(request);
+  const name = getRegCookieName(request);
+
+  response.cookies.set({
+    name,
+    value: registrationToken,
+    httpOnly: true,
+    secure,
+    sameSite: 'lax',
+    path: '/',
+    maxAge: REG_COOKIE_MAX_AGE_SECONDS,
+    priority: 'high',
+  });
+}
+
+export function clearRegistrationCookies(
+  response: NextResponse,
+  request: NextRequest,
+): void {
+  const secure = isSecureRequest(request);
+
+  if (secure) {
+    response.cookies.set({
+      name: PROD_REG_COOKIE_NAME,
+      value: '',
+      httpOnly: true,
+      secure: true,
+      sameSite: 'lax',
+      path: '/',
+      maxAge: 0,
+    });
+  }
+
+  response.cookies.set({
+    name: DEV_REG_COOKIE_NAME,
+    value: '',
+    httpOnly: true,
+    secure,
+    sameSite: 'lax',
+    path: '/',
+    maxAge: 0,
+  });
 }
 
 /**
@@ -227,6 +296,7 @@ export function clearSessionCookies(
     path: '/',
     maxAge: 0,
   });
+  clearRegistrationCookies(response, request);
 }
 
 /**

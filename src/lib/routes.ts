@@ -13,6 +13,7 @@ export const RETAIL_ROUTES = {
   BEST_SELLERS: '/products',
   NEWS: '/news',
   BRANCHES: '/branches',
+  REGISTER: '/register',
   ABOUT: '/#about',
 } as const;
 

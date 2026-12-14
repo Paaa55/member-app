@@ -55,7 +55,6 @@ export default function MiniAppEntryPage() {
     user,
     login,
     relogin,
-    setRegistrationToken,
   } = useLiff();
 
   const [retailReturnTo, setRetailReturnTo] = useState<string | null>(null);
@@ -86,11 +85,9 @@ export default function MiniAppEntryPage() {
       const result = await createBffSessionFromLineIdToken(idToken, userPictureUrl);
 
       if (result.isRegistered === false) {
-        if (result.registrationToken) {
-          setRegistrationToken(result.registrationToken);
-        }
-        // Keep `tj_retail_return_to` in sessionStorage so after registration we return to Retail!
-        router.replace(MINIAPP_ROUTES.REGISTER_LINE);
+        // Pending registrationToken is already stored in HttpOnly `__Host-tj_reg` cookie;
+        // navigate cleanly back to the Retail Website `/register` page (keeps `tj_retail_return_to`)!
+        window.location.replace(RETAIL_ROUTES.REGISTER);
         return;
       }
 
@@ -110,7 +107,7 @@ export default function MiniAppEntryPage() {
         err instanceof Error ? err.message : 'เกิดข้อผิดพลาดในการเชื่อมต่อระบบสมาชิก',
       );
     }
-  }, [idToken, userPictureUrl, retailReturnTo, router, setRegistrationToken]);
+  }, [idToken, userPictureUrl, retailReturnTo]);
 
   useEffect(() => {
     if (loading || !bridgeResolved) return;
