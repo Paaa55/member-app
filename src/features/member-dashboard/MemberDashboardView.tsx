@@ -17,6 +17,7 @@ import {
   fetchCurrentMember,
   updateCurrentMemberName,
 } from '@/services/authApi';
+import { syncBffSessionFromAccessToken } from '@/services/sessionApi';
 import DashboardHeader from '@/components/layout/DashboardHeader';
 import BottomNav, { MainTabId } from '@/components/layout/BottomNav';
 import {
@@ -105,6 +106,8 @@ export default function MemberDashboardView() {
       }
 
       setAccessToken(loginData.accessToken);
+      // Silently establish HttpOnly __Host-tj_session cookie so Retail pages share login state
+      void syncBffSessionFromAccessToken(loginData.accessToken).catch(() => {});
 
       const profileData = await fetchCurrentMember(loginData.accessToken);
       setMember(profileData);

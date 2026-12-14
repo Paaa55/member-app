@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useLiff } from '@/providers/LiffProvider';
 import { MINIAPP_ROUTES } from '@/lib/routes';
+import { syncBffSessionFromAccessToken } from '@/services/sessionApi';
 import TuenjaiCardBackground from '@/components/ui/TuenjaiCardBackground';
 import { normalizePhoneNumber, formatDisplayPhone } from '@/lib/formatters';
 import {
@@ -249,6 +250,7 @@ export default function PhoneRegisterView({ previewStep }: PhoneRegisterViewProp
 
       if (data.accessToken) {
         setAccessToken(data.accessToken);
+        await syncBffSessionFromAccessToken(data.accessToken).catch(() => {});
       }
 
       setRegisteredMember(data.member || null);

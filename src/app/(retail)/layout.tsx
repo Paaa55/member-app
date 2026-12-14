@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import RetailHeader from '@/components/retail/RetailHeader';
 import RetailFooter from '@/components/retail/RetailFooter';
+import { RetailAuthProvider } from '@/providers/RetailAuthProvider';
 
 export const metadata: Metadata = {
   title: {
@@ -23,18 +24,20 @@ export default function RetailLayout({
   children: ReactNode;
 }>) {
   return (
-    <div className="min-h-dvh flex flex-col bg-white text-[#112418] selection:bg-[#04A148]/20">
-      <a
-        href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-xl focus:bg-[#025625] focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-white focus:shadow-lg"
-      >
-        ข้ามไปยังเนื้อหาหลัก
-      </a>
-      <RetailHeader />
-      <div id="main-content" className="flex-1 flex flex-col">
-        {children}
+    <RetailAuthProvider>
+      <div className="min-h-dvh flex flex-col bg-white text-[#112418] selection:bg-[#04A148]/20">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-xl focus:bg-[#025625] focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-white focus:shadow-lg"
+        >
+          ข้ามไปยังเนื้อหาหลัก
+        </a>
+        <RetailHeader />
+        <div id="main-content" className="flex-1 flex flex-col">
+          {children}
+        </div>
+        <RetailFooter />
       </div>
-      <RetailFooter />
-    </div>
+    </RetailAuthProvider>
   );
 }

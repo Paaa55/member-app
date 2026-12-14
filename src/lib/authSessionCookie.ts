@@ -1,0 +1,171 @@
+import type { NextRequest, NextResponse } from 'next/server';
+
+export const PROD_SESSION_COOKIE_NAME = '__Host-tj_session';
+export const DEV_SESSION_COOKIE_NAME = 'tj_session';
+
+const DEFAULT_MAX_AGE_SECONDS = 60 * 60 * 24 * 7; // 7 days fallback when JWT lacks exp
+const MIN_MAX_AGE_SECONDS = 60;
+const MAX_MAX_AGE_SECONDS = 60 * 60 * 24 * 30; // Cap cookie lifetime at 30 days
+
+/**
+ * Determines whether the incoming request arrived over HTTPS.
+ * Browsers enforce that `__Host-` prefixed cookies require `Secure: true` (HTTPS),
+ * so plain HTTP `localhost` dev uses `tj_session` while HTTPS/production uses `__Host-tj_session`.
+ */
+export function isSecureRequest(request: NextRequest): boolean {
+  const forwardedProto = request.headers.get('x-forwarded-proto')?.split(',')[0]?.trim();
+  if (forwardedProto === 'https') return true;
+  if (forwardedProto === 'http') return false;
+  return request.nextUrl.protocol === 'https:';
+}
+
+export function getSessionCookieName(request: NextRequest): string {
+  return isSecureRequest(request) ? PROD_SESSION_COOKIE_NAME : DEV_SESSION_COOKIE_NAME;
+}
+
+/**
+ * Reads the session token from incoming cookies, preferring `__Host-tj_session`.
+ */
+export function readSessionTokenFromRequest(request: NextRequest): string | null {
+  const hostCookie = request.cookies.get(PROD_SESSION_COOKIE_NAME)?.value?.trim();
+  if (hostCookie) return hostCookie;
+
+  if (!isSecureRequest(request)) {
+    const devCookie = request.cookies.get(DEV_SESSION_COOKIE_NAME)?.value?.trim();
+    if (devCookie) return devCookie;
+  }
+
+  return null;
+}
+
+/**
+ * Computes a sensible cookie maxAge from a JWT's `exp` claim (for cookie expiry only;
+ * cryptographic verification is always performed by the NestJS backend).
+ */
+export function deriveCookieMaxAge(jwtToken: string): number {
+  try {
+    const parts = jwtToken.split('.');
+    if (parts.length === 3) {
+      const base64 = parts[1].replace(/-/g, '+').replace(/_/g, '/');
+      const padded = base64.padEnd(Math.ceil(base64.length / 4) * 4, '=');
+      const payload = JSON.parse(Buffer.from(padded, 'base64').toString('utf8')) as {
+        exp?: unknown;
+      };
+      if (typeof payload.exp === 'number' && Number.isFinite(payload.exp)) {
+        const remaining = Math.floor(payload.exp - Date.now() / 1000);
+        if (remaining >= MIN_MAX_AGE_SECONDS) {
+          return Math.min(remaining, MAX_MAX_AGE_SECONDS);
+        }
+        return MIN_MAX_AGE_SECONDS;
+      }
+    }
+  } catch {
+    // Non-JWT or malformed payload — fall back to safe default TTL
+  }
+  return DEFAULT_MAX_AGE_SECONDS;
+}
+
+/**
+ * Writes the hardened HttpOnly session cookie onto a NextResponse.
+ * Notice: `domain` is intentionally omitted so `__Host-` prefix rules are strictly satisfied.
+ */
+export function setSessionCookie(
+  response: NextResponse,
+  request: NextRequest,
+  accessToken: string,
+): void {
+  const secure = isSecureRequest(request);
+  const name = getSessionCookieName(request);
+  const maxAge = deriveCookieMaxAge(accessToken);
+
+  response.cookies.set({
+    name,
+    value: accessToken,
+    httpOnly: true,
+    secure,
+    sameSite: 'lax',
+    path: '/',
+    maxAge,
+    priority: 'high',
+  });
+}
+
+/**
+ * Clears both production (`__Host-tj_session`) and local dev (`tj_session`) cookies.
+ */
+export function clearSessionCookies(
+  response: NextResponse,
+  request: NextRequest,
+): void {
+  const secure = isSecureRequest(request);
+
+  if (secure) {
+    response.cookies.set({
+      name: PROD_SESSION_COOKIE_NAME,
+      value: '',
+      httpOnly: true,
+      secure: true,
+      sameSite: 'lax',
+      path: '/',
+      maxAge: 0,
+    });
+  }
+
+  response.cookies.set({
+    name: DEV_SESSION_COOKIE_NAME,
+    value: '',
+    httpOnly: true,
+    secure,
+    sameSite: 'lax',
+    path: '/',
+    maxAge: 0,
+  });
+}
+
+/**
+ * Enforces Same-Origin checks on mutating BFF requests (CSRF defense-in-depth
+ * alongside `SameSite=Lax`).
+ */
+export function isSameOriginRequest(request: NextRequest): boolean {
+  const expectedHost = (
+    request.headers.get('x-forwarded-host')?.split(',')[0]?.trim() ||
+    request.headers.get('host') ||
+    request.nextUrl.host
+  ).toLowerCase();
+
+  const originHeader = request.headers.get('origin');
+  if (originHeader) {
+    try {
+      const originUrl = new URL(originHeader);
+      return originUrl.host.toLowerCase() === expectedHost;
+    } catch {
+      return false;
+    }
+  }
+
+  const refererHeader = request.headers.get('referer');
+  if (refererHeader) {
+    try {
+      const refererUrl = new URL(refererHeader);
+      return refererUrl.host.toLowerCase() === expectedHost;
+    } catch {
+      return false;
+    }
+  }
+
+  // Reject state-changing requests with neither Origin nor Referer in production;
+  // allow curl/local testing only if Sec-Fetch-Site explicitly says same-origin or none.
+  const secFetchSite = request.headers.get('sec-fetch-site');
+  if (secFetchSite === 'same-origin') {
+    return true;
+  }
+
+  return false;
+}
+
+export function getBackendApiBaseUrl(): string | null {
+  const raw =
+    process.env.API_BASE_URL?.trim() || process.env.NEXT_PUBLIC_API_BASE_URL?.trim();
+  if (!raw) return null;
+  return raw.replace(/\/$/, '');
+}

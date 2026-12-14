@@ -6,6 +6,8 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useLiff } from '@/providers/LiffProvider';
 import { MINIAPP_ROUTES } from '@/lib/routes';
+import { consumeRetailReturnTo } from '@/lib/retailReturnTo';
+import { syncBffSessionFromAccessToken } from '@/services/sessionApi';
 import TuenjaiLogo from '@/components/ui/TuenjaiLogo';
 import TuenjaiCardBackground from '@/components/ui/TuenjaiCardBackground';
 import { normalizePhoneNumber, formatDisplayPhone } from '@/lib/formatters';
@@ -33,6 +35,7 @@ export default function LineRegisterView({ previewStep }: LineRegisterViewProps 
   const router = useRouter();
   const {
     loading: liffLoading,
+    isInClient,
     isLoggedIn,
     user: liffUser,
     idToken,
@@ -249,6 +252,12 @@ export default function LineRegisterView({ previewStep }: LineRegisterViewProps 
           setRegistrationToken(tokenData.registrationToken);
         } else if (tokenData.isRegistered && tokenData.accessToken) {
           setAccessToken(tokenData.accessToken);
+          await syncBffSessionFromAccessToken(tokenData.accessToken).catch(() => {});
+          const retailReturn = !isInClient ? consumeRetailReturnTo() : null;
+          if (retailReturn) {
+            window.location.replace(retailReturn);
+            return;
+          }
           router.replace(MINIAPP_ROUTES.MEMBER);
           return;
         }
@@ -313,17 +322,23 @@ export default function LineRegisterView({ previewStep }: LineRegisterViewProps 
         throw new Error(registerData.message || 'การสมัครสมาชิกไม่สำเร็จ กรุณาลองใหม่อีกครั้ง');
       }
 
-      // 3. Save access token and clean up registration token
+      // 3. Save access token, establish HttpOnly BFF cookie, and clean up registration token
       if (registerData.accessToken) {
         setAccessToken(registerData.accessToken);
+        await syncBffSessionFromAccessToken(registerData.accessToken).catch(() => {});
       }
       setRegistrationToken(null);
       setRegisteredMember(registerData.member || null);
       setStep('success');
 
-      // Auto redirect to membership dashboard after 2 seconds
+      // Auto redirect back to Retail origin (if came from Retail) or membership dashboard after 2s
+      const retailReturn = !isInClient ? consumeRetailReturnTo() : null;
       setTimeout(() => {
-        router.replace(MINIAPP_ROUTES.MEMBER);
+        if (retailReturn) {
+          window.location.replace(retailReturn);
+        } else {
+          router.replace(MINIAPP_ROUTES.MEMBER);
+        }
       }, 2000);
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : 'เกิดข้อผิดพลาดในการลงทะเบียน';

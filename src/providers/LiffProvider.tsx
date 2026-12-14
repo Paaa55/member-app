@@ -15,6 +15,8 @@ import {
   LIFF_OAUTH_QUERY_KEYS,
   MINIAPP_ROUTES,
 } from '@/lib/routes';
+import { saveRetailReturnTo } from '@/lib/retailReturnTo';
+import { clearBffSession } from '@/services/sessionApi';
 
 interface LiffUser {
   userId: string;
@@ -129,6 +131,17 @@ function initializeLiff(): Promise<void> {
     }
 
     const withLoginOnExternalBrowser = shouldEnableAutoLoginOnExternalBrowser();
+
+    // Persist validated Retail `?returnTo=...` BEFORE liff.init() triggers any OAuth redirect
+    try {
+      const searchParams = new URLSearchParams(window.location.search);
+      const returnToParam = searchParams.get('returnTo');
+      if (returnToParam) {
+        saveRetailReturnTo(returnToParam);
+      }
+    } catch {
+      // Ignore query parsing / storage errors
+    }
 
     if (withLoginOnExternalBrowser) {
       try {
@@ -330,6 +343,7 @@ export function LiffProvider({ children }: { children: ReactNode }) {
     setIdToken(null);
     setUser(null);
     setIsLoggedIn(false);
+    void clearBffSession();
 
     if (isInitialized && !liff.isInClient() && liff.isLoggedIn()) {
       liff.logout();

@@ -8,6 +8,7 @@ import {
   IconBell,
   IconChevronRight,
   IconClose,
+  IconCoins,
   IconCrown,
   IconHome,
   IconPhone,
@@ -15,9 +16,11 @@ import {
   IconSearch,
   IconShoppingBag,
   IconTag,
+  IconUser,
 } from '@/components/ui/Icons';
 import { MINIAPP_ROUTES, RETAIL_ROUTES } from '@/lib/routes';
 import { TUENJAI_COMPANY_INFO } from '@/data/retail/company';
+import { useRetailAuth } from '@/providers/RetailAuthProvider';
 
 interface HeaderMenuItem {
   label: string;
@@ -47,10 +50,46 @@ function MenuIcon({ icon, className = 'w-4 h-4' }: { icon: HeaderMenuItem['icon'
 
 export default function RetailHeader() {
   const pathname = usePathname();
+  const { member, isAuthenticated, logout, getLoginHref } = useRetailAuth();
   const drawerRef = useRef<HTMLDialogElement | null>(null);
   const openBtnRef = useRef<HTMLButtonElement | null>(null);
+  const memberMenuRef = useRef<HTMLDivElement | null>(null);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [memberMenuOpen, setMemberMenuOpen] = useState(false);
+  const [isLoggingOut, setIsLoggingOut] = useState(false);
+
+  const loginHref = getLoginHref(pathname || RETAIL_ROUTES.HOME);
+
+  useEffect(() => {
+    if (!memberMenuOpen) return;
+    const handleOutside = (event: MouseEvent) => {
+      if (memberMenuRef.current && !memberMenuRef.current.contains(event.target as Node)) {
+        setMemberMenuOpen(false);
+      }
+    };
+    const handleKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setMemberMenuOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleOutside);
+    document.addEventListener('keydown', handleKey);
+    return () => {
+      document.removeEventListener('mousedown', handleOutside);
+      document.removeEventListener('keydown', handleKey);
+    };
+  }, [memberMenuOpen]);
+
+  const handleLogout = async () => {
+    setIsLoggingOut(true);
+    setMemberMenuOpen(false);
+    try {
+      await logout();
+    } finally {
+      setIsLoggingOut(false);
+    }
+  };
 
   const isActive = (item: HeaderMenuItem) => {
     return pathname === item.href || pathname.startsWith(`${item.href}/`);
@@ -159,14 +198,87 @@ export default function RetailHeader() {
             <span className="hidden md:inline">ค้นหา</span>
           </button>
 
-          {/* Prominent TJ Member Entry (Standard anchor for clean isolated LIFF init) */}
-          <a
-            href={MINIAPP_ROUTES.ENTRY}
-            className="inline-flex items-center gap-1.5 h-9 sm:h-10 rounded-full bg-[#027A36] hover:bg-[#025625] active:scale-[0.98] px-3.5 sm:px-4 text-xs sm:text-[13px] font-bold text-white shadow-xs transition whitespace-nowrap"
-          >
-            <IconCrown className="w-4 h-4 text-[#FFF08A] shrink-0" />
-            <span>TJ Member</span>
-          </a>
+          {/* Prominent TJ Member Login / Authenticated Member Session Menu */}
+          {isAuthenticated && member ? (
+            <div ref={memberMenuRef} className="relative">
+              <button
+                type="button"
+                onClick={() => setMemberMenuOpen((prev) => !prev)}
+                aria-expanded={memberMenuOpen}
+                aria-haspopup="menu"
+                aria-label={`บัญชีสมาชิก ${member.name}`}
+                className="inline-flex items-center gap-2 h-9 sm:h-10 rounded-full border border-[#04A148]/35 bg-[#EFF9F3] hover:bg-[#E2F4E9] pl-2.5 pr-3.5 text-xs sm:text-[13px] font-bold text-[#063B1F] shadow-2xs transition max-w-[190px] sm:max-w-[230px]"
+              >
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#027A36] text-white">
+                  <IconUser className="w-3.5 h-3.5" />
+                </span>
+                <span className="truncate">{member.name}</span>
+                <span className="hidden sm:inline-flex items-center gap-0.5 rounded-full bg-[#027A36] px-2 py-0.5 text-[10px] font-extrabold text-[#FFF08A] shrink-0 tabular-nums">
+                  {member.currentPoints.toLocaleString('th-TH')} แต้ม
+                </span>
+              </button>
+
+              {memberMenuOpen && (
+                <div
+                  role="menu"
+                  aria-label="เมนูบัญชีสมาชิก TJ Member"
+                  className="absolute right-0 mt-2 w-68 rounded-2xl border border-[#DCEAE1] bg-white p-3 shadow-[0_14px_34px_rgba(6,46,24,0.16)] z-50 space-y-2.5"
+                >
+                  <div className="rounded-xl bg-[#F4FAF6] border border-[#E2EFE7] p-3 space-y-1">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-xs font-extrabold text-[#0C2918] truncate">
+                        {member.name}
+                      </span>
+                      <span className="inline-flex items-center gap-1 rounded-full bg-[#027A36] px-2 py-0.5 text-[10px] font-extrabold text-[#FFF08A] shrink-0">
+                        <IconCoins className="w-3 h-3" />
+                        <span>{member.currentPoints.toLocaleString('th-TH')} แต้ม</span>
+                      </span>
+                    </div>
+                    {member.memberCode && (
+                      <p className="font-mono text-[11px] text-[#556E60]">
+                        รหัสสมาชิก: {member.memberCode}
+                      </p>
+                    )}
+                    <p className="text-[10px] font-semibold text-[#027A36]">
+                      เข้าสู่ระบบแล้ว (HttpOnly Session)
+                    </p>
+                  </div>
+
+                  <div className="space-y-1">
+                    <a
+                      href={MINIAPP_ROUTES.MEMBER}
+                      role="menuitem"
+                      className="flex w-full items-center justify-between rounded-xl px-3 py-2 text-xs font-bold text-[#0C2918] hover:bg-[#EFF8F2] hover:text-[#027A36] transition"
+                    >
+                      <span className="inline-flex items-center gap-2">
+                        <IconCrown className="w-4 h-4 text-[#CA8A04]" />
+                        <span>เปิดบัตรสมาชิก TJ Member</span>
+                      </span>
+                      <IconChevronRight className="w-3.5 h-3.5 opacity-60" />
+                    </a>
+
+                    <button
+                      type="button"
+                      role="menuitem"
+                      disabled={isLoggingOut}
+                      onClick={() => void handleLogout()}
+                      className="flex w-full items-center justify-between rounded-xl px-3 py-2 text-xs font-bold text-[#C81622] hover:bg-[#FFF1F2] transition disabled:opacity-50"
+                    >
+                      <span>{isLoggingOut ? 'กำลังออกจากระบบ...' : 'ออกจากระบบ'}</span>
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
+          ) : (
+            <a
+              href={loginHref}
+              className="inline-flex items-center gap-1.5 h-9 sm:h-10 rounded-full bg-[#027A36] hover:bg-[#025625] active:scale-[0.98] px-3.5 sm:px-4 text-xs sm:text-[13px] font-bold text-white shadow-xs transition whitespace-nowrap"
+            >
+              <IconCrown className="w-4 h-4 text-[#FFF08A] shrink-0" />
+              <span>เข้าสู่ระบบ TJ Member</span>
+            </a>
+          )}
 
           <button
             ref={openBtnRef}
@@ -327,21 +439,57 @@ export default function RetailHeader() {
           </ul>
 
           <div className="mt-5 rounded-xl bg-[#063B1F] text-white p-4 space-y-3">
-            <div>
-              <p className="text-xs font-extrabold text-[#FFF08A]">
-                สมาชิก TJ Member
-              </p>
-              <p className="text-[11px] text-emerald-100/90 mt-1 leading-relaxed">
-                สะสมคะแนน 25 บาท = 1 แต้ม รับคูปองส่วนลดและสแกนบาร์โค้ดหน้าร้านได้ทุกสาขา
-              </p>
-            </div>
-            <a
-              href={MINIAPP_ROUTES.ENTRY}
-              className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#FFF08A] hover:bg-[#FDE047] py-2.5 px-4 text-sm font-extrabold text-[#062E18] transition"
-            >
-              <IconCrown className="w-4 h-4" />
-              <span>เข้าสู่ TJ Member</span>
-            </a>
+            {isAuthenticated && member ? (
+              <>
+                <div className="space-y-1">
+                  <p className="text-[11px] font-extrabold text-[#FFF08A]">
+                    เข้าสู่ระบบสมาชิกแล้ว
+                  </p>
+                  <p className="text-sm font-extrabold text-white truncate">{member.name}</p>
+                  <p className="text-xs text-emerald-100/90 tabular-nums">
+                    คะแนนสะสม: {member.currentPoints.toLocaleString('th-TH')} แต้ม
+                  </p>
+                </div>
+                <div className="space-y-2">
+                  <a
+                    href={MINIAPP_ROUTES.MEMBER}
+                    className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#FFF08A] hover:bg-[#FDE047] py-2.5 px-4 text-xs font-extrabold text-[#062E18] transition"
+                  >
+                    <IconCrown className="w-4 h-4" />
+                    <span>เปิดบัตรสมาชิก TJ Member</span>
+                  </a>
+                  <button
+                    type="button"
+                    disabled={isLoggingOut}
+                    onClick={() => {
+                      closeDrawer();
+                      void handleLogout();
+                    }}
+                    className="flex w-full items-center justify-center rounded-lg border border-white/25 bg-white/10 hover:bg-white/20 py-2 px-4 text-xs font-bold text-white transition"
+                  >
+                    {isLoggingOut ? 'กำลังออกจากระบบ...' : 'ออกจากระบบ'}
+                  </button>
+                </div>
+              </>
+            ) : (
+              <>
+                <div>
+                  <p className="text-xs font-extrabold text-[#FFF08A]">
+                    สมาชิก TJ Member
+                  </p>
+                  <p className="text-[11px] text-emerald-100/90 mt-1 leading-relaxed">
+                    เข้าสู่ระบบด้วย LINE เพื่อสะสมแต้มและใช้งานต่อเนื่องบนหน้าเว็บไซต์ (กลับมาหน้าเดิมอัตโนมัติ)
+                  </p>
+                </div>
+                <a
+                  href={loginHref}
+                  className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#FFF08A] hover:bg-[#FDE047] py-2.5 px-4 text-sm font-extrabold text-[#062E18] transition"
+                >
+                  <IconCrown className="w-4 h-4" />
+                  <span>เข้าสู่ระบบ TJ Member</span>
+                </a>
+              </>
+            )}
           </div>
         </nav>
 
