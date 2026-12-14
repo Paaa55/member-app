@@ -423,9 +423,33 @@ input[type="date"] {
   pointer-events: none;
 }
 
+/* QuickCategoryDock 7A (1.2px) + H2 Duotone Bloom + Hover Card Frame */
+.tj-cat-tile {
+  transition:
+    background-color 240ms ease,
+    border-color 240ms ease,
+    box-shadow 280ms ease;
+}
+
+.tj-cat-tile:hover,
+.tj-cat-tile:focus-visible {
+  background-color: var(--cat-hover-bg);
+  border-color: var(--cat-hover-border);
+  box-shadow: 0 12px 26px -10px var(--cat-hover-shadow);
+}
+
+.tj-duotone-fill {
+  transition: fill-opacity 260ms ease;
+}
+
+.tj-cat-tile:hover .tj-duotone-fill,
+.tj-cat-tile:focus-visible .tj-duotone-fill {
+  fill-opacity: 0.36;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .tj-slide-fade {
-    animation: tj-slide-fade 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: tj-slide-fade 420ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
   }
 
   .tj-float-slow {
@@ -437,11 +461,33 @@ input[type="date"] {
   }
 
   .tj-tile-enter {
-    animation: tj-tile-pop 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: tj-tile-pop 520ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
   }
 
   .tj-sheen:hover::after {
     animation: tj-sheen-sweep 760ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .tj-cat-tile {
+    transition:
+      background-color 240ms ease,
+      border-color 240ms ease,
+      box-shadow 300ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .tj-cat-tile:hover,
+  .tj-cat-tile:focus-visible {
+    transform: translate3d(0, -3px, 0);
+  }
+
+  .tj-cat-icon {
+    transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1), filter 280ms ease;
+  }
+
+  .tj-cat-tile:hover .tj-cat-icon,
+  .tj-cat-tile:focus-visible .tj-cat-icon {
+    transform: translate3d(0, -4px, 0) scale(1.14) rotate(-7deg);
   }
 
   @supports (animation-timeline: scroll()) {
