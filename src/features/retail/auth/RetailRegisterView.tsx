@@ -480,6 +480,23 @@ export default function RetailRegisterView() {
                             : 'ขอรหัส OTP เพื่อสมัครสมาชิก'}
                       </span>
                     </button>
+
+                    <p className="text-center text-[11px] text-[#5B7465] leading-relaxed">
+                      การดำเนินการสมัครสมาชิกถือว่าคุณรับทราบและยอมรับ{' '}
+                      <Link
+                        href={RETAIL_ROUTES.TERMS}
+                        className="font-bold text-[#027A36] hover:underline"
+                      >
+                        ข้อกำหนดการใช้งาน
+                      </Link>{' '}
+                      และ{' '}
+                      <Link
+                        href={RETAIL_ROUTES.PRIVACY}
+                        className="font-bold text-[#027A36] hover:underline"
+                      >
+                        นโยบายความเป็นส่วนตัว (PDPA)
+                      </Link>
+                    </p>
                   </form>
                 ) : (
                   <form onSubmit={handleCompleteRegistration} className="space-y-4">

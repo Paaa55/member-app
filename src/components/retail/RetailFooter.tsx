@@ -163,6 +163,14 @@ export default function RetailFooter() {
                 </Link>
               </li>
               <li>
+                <Link
+                  href={RETAIL_ROUTES.ABOUT}
+                  className="text-emerald-100/80 hover:text-white transition"
+                >
+                  เกี่ยวกับเตือนใจพาณิชย์
+                </Link>
+              </li>
+              <li>
                 <a
                   href={MINIAPP_ROUTES.ENTRY}
                   className="inline-flex items-center gap-1.5 font-bold text-[#FFF08A] hover:underline transition"
@@ -182,7 +190,18 @@ export default function RetailFooter() {
 
         {/* Bottom Legal & Animated Back-to-Top Row */}
         <div className="pt-5 border-t border-white/12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-emerald-200/75">
-          <div className="space-y-0.5">
+          <div className="space-y-1.5">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-semibold text-emerald-100/85">
+              <Link href={RETAIL_ROUTES.ABOUT} className="hover:text-[#FFF08A] transition">
+                เกี่ยวกับเรา
+              </Link>
+              <Link href={RETAIL_ROUTES.PRIVACY} className="hover:text-[#FFF08A] transition">
+                นโยบายความเป็นส่วนตัว (PDPA)
+              </Link>
+              <Link href={RETAIL_ROUTES.TERMS} className="hover:text-[#FFF08A] transition">
+                ข้อกำหนดการใช้งาน
+              </Link>
+            </div>
             <p>
               © 2569 {TUENJAI_COMPANY_INFO.legalNameTh} ({TUENJAI_COMPANY_INFO.brandNameEn}).
               สงวนลิขสิทธิ์

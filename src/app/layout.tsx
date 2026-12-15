@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Noto_Sans_Thai } from "next/font/google";
+import { SITE_URL } from "@/lib/siteConfig";
 import "./globals.css";
 
 const notoSansThai = Noto_Sans_Thai({
@@ -20,6 +21,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "เตือนใจ Member",
     template: "%s | เตือนใจ Member",

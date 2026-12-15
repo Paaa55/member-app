@@ -14,7 +14,9 @@ export const RETAIL_ROUTES = {
   NEWS: '/news',
   BRANCHES: '/branches',
   REGISTER: '/register',
-  ABOUT: '/#about',
+  ABOUT: '/about',
+  PRIVACY: '/privacy',
+  TERMS: '/terms',
 } as const;
 
 export const MINIAPP_ROUTES = {
