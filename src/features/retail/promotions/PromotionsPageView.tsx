@@ -10,6 +10,7 @@ import {
   fetchPublicPromotions,
   mapCmsPromotionToRetail,
 } from '@/services/cmsApi';
+import { getApiBaseUrl } from '@/services/apiClient';
 import {
   IconCalendar,
   IconCheck,
@@ -37,17 +38,25 @@ export default function PromotionsPageView({
   dealProducts,
 }: PromotionsPageViewProps) {
   const [livePromotions, setLivePromotions] = useState<Promotion[]>(promotions);
+  const [isLoadingCms, setIsLoadingCms] = useState<boolean>(() => Boolean(getApiBaseUrl()));
   const [hasLiveCms, setHasLiveCms] = useState(false);
   const [activeCategory, setActiveCategory] = useState<PromotionCategory>('all');
 
   useEffect(() => {
+    if (!getApiBaseUrl()) return;
     const controller = new AbortController();
-    void fetchPublicPromotions('RETAIL', controller.signal).then((items) => {
-      if (!controller.signal.aborted && items.length > 0) {
-        setLivePromotions(items.map(mapCmsPromotionToRetail));
-        setHasLiveCms(true);
-      }
-    });
+    void fetchPublicPromotions('RETAIL', controller.signal)
+      .then((items) => {
+        if (!controller.signal.aborted && items.length > 0) {
+          setLivePromotions(items.map(mapCmsPromotionToRetail));
+          setHasLiveCms(true);
+        }
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) {
+          setIsLoadingCms(false);
+        }
+      });
     return () => controller.abort();
   }, []);
 
@@ -94,7 +103,7 @@ export default function PromotionsPageView({
                   <IconTag className="w-3.5 h-3.5" />
                   <span>HOT PROMOTIONS</span>
                 </span>
-                {!hasLiveCms && (
+                {!isLoadingCms && !hasLiveCms && (
                   <span className="rounded bg-white border border-[#EBCBCE] px-2 py-0.5 text-[10px] font-bold text-[#7F1D1D]">
                     ข้อมูลแคมเปญและสินค้าตัวอย่าง · DEMO
                   </span>
@@ -149,7 +158,39 @@ export default function PromotionsPageView({
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-12">
         {/* Featured Campaign Spotlight */}
-        {activeCategory === 'all' && featuredPromo && (
+        {activeCategory === 'all' && isLoadingCms && (
+          <section aria-label="กำลังโหลดแคมเปญไฮไลต์" aria-busy="true">
+            <div className="h-4 w-40 rounded tj-skeleton mb-3" />
+            <div className="grid grid-cols-1 lg:grid-cols-12 overflow-hidden rounded-xl border border-[#E5EFE9] bg-white">
+              <div className="lg:col-span-6">
+                <div className="h-full w-full aspect-[640/340] lg:aspect-auto lg:min-h-[340px] tj-skeleton" />
+              </div>
+              <div className="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between gap-5">
+                <div className="space-y-3">
+                  <div className="flex items-center gap-2.5">
+                    <span className="h-5 w-24 rounded tj-skeleton" />
+                    <span className="h-4 w-32 rounded tj-skeleton" />
+                  </div>
+                  <div className="h-8 w-4/5 rounded-lg tj-skeleton" />
+                  <div className="space-y-2">
+                    <div className="h-4 w-full rounded tj-skeleton" />
+                    <div className="h-4 w-5/6 rounded tj-skeleton" />
+                  </div>
+                  <div className="space-y-2 pt-1">
+                    <div className="h-4 w-3/4 rounded tj-skeleton" />
+                    <div className="h-4 w-2/3 rounded tj-skeleton" />
+                  </div>
+                </div>
+                <div className="flex flex-wrap items-center gap-3 pt-2">
+                  <span className="h-10 w-36 rounded-lg tj-skeleton" />
+                  <span className="h-10 w-36 rounded-lg tj-skeleton" />
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {activeCategory === 'all' && !isLoadingCms && featuredPromo && (
           <section aria-labelledby="featured-promo-heading">
             <p className="text-xs font-extrabold uppercase tracking-wider text-[#C81622] mb-3">
               แคมเปญไฮไลต์ประจำเดือน
@@ -260,89 +301,131 @@ export default function PromotionsPageView({
                 : CATEGORY_TABS.find((t) => t.id === activeCategory)?.label}
             </h2>
             <span className="text-xs font-bold text-[#4A6254]">
-              {campaignList.length} แคมเปญ
+              {isLoadingCms ? (
+                <span className="inline-block h-4 w-16 rounded tj-skeleton align-middle" />
+              ) : (
+                `${campaignList.length} แคมเปญ`
+              )}
             </span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {campaignList.map((promo) => (
-              <article
-                key={promo.id}
-                className="flex flex-col overflow-hidden rounded-xl border border-[#DCE6E0] bg-white hover:border-[#04A148]/45 transition"
-              >
-                <div className="bg-[#E9F7EF] overflow-hidden">
-                  <img
-                    src={promo.image}
-                    alt={promo.imageAlt}
-                    width={640}
-                    height={340}
-                    loading="lazy"
-                    className="block w-full aspect-[640/340] object-cover"
-                  />
+          {isLoadingCms ? (
+            <div
+              aria-label="กำลังโหลดแคมเปญโปรโมชั่น"
+              aria-busy="true"
+              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
+            >
+              {[0, 1, 2].map((idx) => (
+                <div
+                  key={idx}
+                  className="flex flex-col overflow-hidden rounded-xl border border-[#DCE6E0] bg-white"
+                >
+                  <div className="w-full aspect-[640/340] tj-skeleton" />
+                  <div className="flex-1 p-5 flex flex-col justify-between gap-4">
+                    <div className="space-y-2.5">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="h-5 w-20 rounded tj-skeleton" />
+                        <span className="h-3.5 w-24 rounded tj-skeleton" />
+                      </div>
+                      <div className="h-6 w-5/6 rounded tj-skeleton" />
+                      <div className="space-y-1.5">
+                        <div className="h-3.5 w-full rounded tj-skeleton" />
+                        <div className="h-3.5 w-4/5 rounded tj-skeleton" />
+                      </div>
+                      <div className="space-y-1.5 pt-1">
+                        <div className="h-3.5 w-3/4 rounded tj-skeleton" />
+                        <div className="h-3.5 w-2/3 rounded tj-skeleton" />
+                      </div>
+                    </div>
+                    <div className="pt-3 border-t border-[#EDF3EF] flex items-center justify-between">
+                      <span className="h-3.5 w-20 rounded tj-skeleton" />
+                      <span className="h-3.5 w-24 rounded tj-skeleton" />
+                    </div>
+                  </div>
                 </div>
+              ))}
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              {campaignList.map((promo) => (
+                <article
+                  key={promo.id}
+                  className="flex flex-col overflow-hidden rounded-xl border border-[#DCE6E0] bg-white hover:border-[#04A148]/45 transition"
+                >
+                  <div className="bg-[#E9F7EF] overflow-hidden">
+                    <img
+                      src={promo.image}
+                      alt={promo.imageAlt}
+                      width={640}
+                      height={340}
+                      loading="lazy"
+                      className="block w-full aspect-[640/340] object-cover"
+                    />
+                  </div>
 
-                <div className="flex-1 p-5 flex flex-col justify-between gap-4">
-                  <div className="space-y-2.5">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span
-                        className={`rounded px-2.5 py-0.5 text-[11px] font-extrabold ${
-                          promo.memberOnly
-                            ? 'bg-[#FEF9C3] text-[#854D0E]'
-                            : 'bg-[#E9F7EF] text-[#027A36]'
-                        }`}
-                      >
-                        {promo.badge}
-                      </span>
-                      <span className="text-[11px] font-semibold text-gray-500">
-                        {promo.periodLabel}
-                      </span>
+                  <div className="flex-1 p-5 flex flex-col justify-between gap-4">
+                    <div className="space-y-2.5">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span
+                          className={`rounded px-2.5 py-0.5 text-[11px] font-extrabold ${
+                            promo.memberOnly
+                              ? 'bg-[#FEF9C3] text-[#854D0E]'
+                              : 'bg-[#E9F7EF] text-[#027A36]'
+                          }`}
+                        >
+                          {promo.badge}
+                        </span>
+                        <span className="text-[11px] font-semibold text-gray-500">
+                          {promo.periodLabel}
+                        </span>
+                      </div>
+
+                      <h3 className="text-base sm:text-lg font-extrabold text-[#0C2918] leading-snug">
+                        {promo.title}
+                      </h3>
+
+                      <p className="text-xs sm:text-sm text-[#4A6254] leading-relaxed">
+                        {promo.summary}
+                      </p>
+
+                      <ul className="space-y-1.5 pt-1">
+                        {promo.highlights.map((item) => (
+                          <li
+                            key={item}
+                            className="flex items-start gap-2 text-xs text-[#244232]"
+                          >
+                            <IconCheck className="w-3.5 h-3.5 text-[#04A148] shrink-0 mt-0.5" />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
 
-                    <h3 className="text-base sm:text-lg font-extrabold text-[#0C2918] leading-snug">
-                      {promo.title}
-                    </h3>
-
-                    <p className="text-xs sm:text-sm text-[#4A6254] leading-relaxed">
-                      {promo.summary}
-                    </p>
-
-                    <ul className="space-y-1.5 pt-1">
-                      {promo.highlights.map((item) => (
-                        <li
-                          key={item}
-                          className="flex items-start gap-2 text-xs text-[#244232]"
+                    <div className="pt-3 border-t border-[#EDF3EF] flex items-center justify-between text-xs font-bold">
+                      <span className="text-[#4A6254]">{promo.categoryLabel}</span>
+                      {promo.memberOnly ? (
+                        <a
+                          href={MINIAPP_ROUTES.ENTRY}
+                          className="inline-flex items-center gap-1 text-[#027A36] hover:text-[#025625]"
                         >
-                          <IconCheck className="w-3.5 h-3.5 text-[#04A148] shrink-0 mt-0.5" />
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
+                          <span>ใช้สิทธิ์สมาชิก</span>
+                          <IconChevronRight className="w-3.5 h-3.5" />
+                        </a>
+                      ) : (
+                        <Link
+                          href={RETAIL_ROUTES.BRANCHES}
+                          className="inline-flex items-center gap-1 text-[#027A36] hover:text-[#025625]"
+                        >
+                          <span>เช็กสาขาใกล้ฉัน</span>
+                          <IconChevronRight className="w-3.5 h-3.5" />
+                        </Link>
+                      )}
+                    </div>
                   </div>
-
-                  <div className="pt-3 border-t border-[#EDF3EF] flex items-center justify-between text-xs font-bold">
-                    <span className="text-[#4A6254]">{promo.categoryLabel}</span>
-                    {promo.memberOnly ? (
-                      <a
-                        href={MINIAPP_ROUTES.ENTRY}
-                        className="inline-flex items-center gap-1 text-[#027A36] hover:text-[#025625]"
-                      >
-                        <span>ใช้สิทธิ์สมาชิก</span>
-                        <IconChevronRight className="w-3.5 h-3.5" />
-                      </a>
-                    ) : (
-                      <Link
-                        href={RETAIL_ROUTES.BRANCHES}
-                        className="inline-flex items-center gap-1 text-[#027A36] hover:text-[#025625]"
-                      >
-                        <span>เช็กสาขาใกล้ฉัน</span>
-                        <IconChevronRight className="w-3.5 h-3.5" />
-                      </Link>
-                    )}
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
+                </article>
+              ))}
+            </div>
+          )}
         </section>
       </div>
     </main>

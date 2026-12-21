@@ -11,6 +11,7 @@ import {
   mapCmsBannerToHeroSlide,
   type LiveHeroSlide,
 } from '@/services/cmsApi';
+import { getApiBaseUrl } from '@/services/apiClient';
 
 interface FullBleedHeroProps {
   slides: HomeBannerSlide[];
@@ -18,18 +19,26 @@ interface FullBleedHeroProps {
 
 export default function FullBleedHero({ slides }: FullBleedHeroProps) {
   const [liveSlides, setLiveSlides] = useState<LiveHeroSlide[]>(slides);
+  const [isLoadingCms, setIsLoadingCms] = useState<boolean>(() => Boolean(getApiBaseUrl()));
   const [activeIndex, setActiveIndex] = useState(0);
   const [isHoverPaused, setIsHoverPaused] = useState(false);
   const [isUserPaused, setIsUserPaused] = useState(false);
 
   useEffect(() => {
+    if (!getApiBaseUrl()) return;
     const controller = new AbortController();
-    void fetchPublicBanners('RETAIL', 'HERO', controller.signal).then((banners) => {
-      if (!controller.signal.aborted && banners.length > 0) {
-        setLiveSlides(banners.map(mapCmsBannerToHeroSlide));
-        setActiveIndex(0);
-      }
-    });
+    void fetchPublicBanners('RETAIL', 'HERO', controller.signal)
+      .then((banners) => {
+        if (!controller.signal.aborted && banners.length > 0) {
+          setLiveSlides(banners.map(mapCmsBannerToHeroSlide));
+          setActiveIndex(0);
+        }
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) {
+          setIsLoadingCms(false);
+        }
+      });
     return () => controller.abort();
   }, []);
 
@@ -37,7 +46,7 @@ export default function FullBleedHero({ slides }: FullBleedHeroProps) {
   const isPaused = isHoverPaused || isUserPaused;
 
   useEffect(() => {
-    if (total <= 1 || isPaused) return;
+    if (isLoadingCms || total <= 1 || isPaused) return;
     if (
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -50,7 +59,33 @@ export default function FullBleedHero({ slides }: FullBleedHeroProps) {
     }, 5500);
 
     return () => window.clearInterval(timer);
-  }, [total, isPaused]);
+  }, [isLoadingCms, total, isPaused]);
+
+  if (isLoadingCms) {
+    return (
+      <section
+        aria-label="กำลังโหลดแบนเนอร์แคมเปญหลัก"
+        aria-busy="true"
+        className="relative w-full bg-white overflow-hidden"
+      >
+        <h1 className="sr-only">
+          เตือนใจพาณิชย์ · ครบดี ถูกดี คู่ชุมชน โปรโมชั่น สินค้าแนะนำ กิจกรรม และสมาชิก TJ Member
+        </h1>
+        <div className="w-full bg-[#EAF4EE]">
+          <div className="max-w-[1600px] mx-auto relative overflow-hidden">
+            <div className="block w-full aspect-[1440/420] max-h-[440px] tj-skeleton" />
+          </div>
+        </div>
+        {slides.length > 1 && (
+          <div className="flex items-center justify-center gap-2 py-2.5 bg-white sm:hidden">
+            <span className="h-2 w-7 rounded-full tj-skeleton" />
+            <span className="h-2 w-2 rounded-full tj-skeleton" />
+            <span className="ml-1 h-4 w-9 rounded-full tj-skeleton" />
+          </div>
+        )}
+      </section>
+    );
+  }
 
   if (total === 0) return null;
 

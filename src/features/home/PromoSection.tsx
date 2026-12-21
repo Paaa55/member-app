@@ -8,6 +8,7 @@ import {
   fetchPublicPromotions,
   mapCmsPromotionToMiniApp,
 } from '@/services/cmsApi';
+import { getApiBaseUrl } from '@/services/apiClient';
 
 interface PromoSectionProps {
   selectedPromo: PromoItem | null;
@@ -23,14 +24,22 @@ export default function PromoSection({
   onToggleShowAll,
 }: PromoSectionProps) {
   const [promoItems, setPromoItems] = useState<PromoItem[]>(PROMO_ITEMS);
+  const [isLoadingCms, setIsLoadingCms] = useState<boolean>(() => Boolean(getApiBaseUrl()));
 
   useEffect(() => {
+    if (!getApiBaseUrl()) return;
     const controller = new AbortController();
-    void fetchPublicPromotions('MINIAPP', controller.signal).then((items) => {
-      if (!controller.signal.aborted && items.length > 0) {
-        setPromoItems(items.map(mapCmsPromotionToMiniApp));
-      }
-    });
+    void fetchPublicPromotions('MINIAPP', controller.signal)
+      .then((items) => {
+        if (!controller.signal.aborted && items.length > 0) {
+          setPromoItems(items.map(mapCmsPromotionToMiniApp));
+        }
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) {
+          setIsLoadingCms(false);
+        }
+      });
     return () => controller.abort();
   }, []);
   useEffect(() => {
@@ -74,24 +83,41 @@ export default function PromoSection({
         </button>
       </div>
 
-      {/* Image-only horizontal swipe carousel */}
-      <div className="-mx-4 px-4 flex gap-3 overflow-x-auto snap-x snap-mandatory no-scrollbar pb-1">
-        {promoItems.map((promo) => (
-          <button
-            key={promo.id}
-            type="button"
-            onClick={() => onSelectPromo(promo)}
-            aria-label={`ดูรายละเอียดโปรโมชั่น ${promo.title}`}
-            className="w-[86%] shrink-0 snap-center overflow-hidden rounded-[20px] tj-surface-shadow border border-[#04A148]/12 bg-white active:scale-[0.98] transition focus-visible:outline-2"
-          >
-            <img
-              src={promo.image}
-              alt={promo.title}
-              className="block w-full aspect-[640/340] object-cover"
-            />
-          </button>
-        ))}
-      </div>
+      {/* Image-only horizontal swipe carousel (or exact-height skeleton while fetching CMS) */}
+      {isLoadingCms ? (
+        <div
+          aria-label="กำลังโหลดโปรโมชั่น"
+          aria-busy="true"
+          className="-mx-4 px-4 flex gap-3 overflow-x-hidden pb-1"
+        >
+          {[0, 1].map((idx) => (
+            <div
+              key={idx}
+              className="w-[86%] shrink-0 overflow-hidden rounded-[20px] tj-surface-shadow border border-[#04A148]/12 bg-white"
+            >
+              <div className="block w-full aspect-[640/340] tj-skeleton" />
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div className="-mx-4 px-4 flex gap-3 overflow-x-auto snap-x snap-mandatory no-scrollbar pb-1">
+          {promoItems.map((promo) => (
+            <button
+              key={promo.id}
+              type="button"
+              onClick={() => onSelectPromo(promo)}
+              aria-label={`ดูรายละเอียดโปรโมชั่น ${promo.title}`}
+              className="w-[86%] shrink-0 snap-center overflow-hidden rounded-[20px] tj-surface-shadow border border-[#04A148]/12 bg-white active:scale-[0.98] transition focus-visible:outline-2"
+            >
+              <img
+                src={promo.image}
+                alt={promo.title}
+                className="block w-full aspect-[640/340] object-cover"
+              />
+            </button>
+          ))}
+        </div>
+      )}
 
       {/* All Promotions Full List Modal (Fixed Header + Scrollable Body + Fixed Footer) */}
       {showAllPromos && !selectedPromo && (
