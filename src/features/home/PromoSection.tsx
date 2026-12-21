@@ -1,9 +1,13 @@
 /* eslint-disable @next/next/no-img-element */
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { PROMO_ITEMS, PromoItem } from '@/data/memberCatalog';
 import { IconCheck, IconChevronRight, IconClose } from '@/components/ui/Icons';
+import {
+  fetchPublicPromotions,
+  mapCmsPromotionToMiniApp,
+} from '@/services/cmsApi';
 
 interface PromoSectionProps {
   selectedPromo: PromoItem | null;
@@ -18,6 +22,17 @@ export default function PromoSection({
   showAllPromos,
   onToggleShowAll,
 }: PromoSectionProps) {
+  const [promoItems, setPromoItems] = useState<PromoItem[]>(PROMO_ITEMS);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    void fetchPublicPromotions('MINIAPP', controller.signal).then((items) => {
+      if (!controller.signal.aborted && items.length > 0) {
+        setPromoItems(items.map(mapCmsPromotionToMiniApp));
+      }
+    });
+    return () => controller.abort();
+  }, []);
   useEffect(() => {
     if (!selectedPromo && !showAllPromos) return;
     const prevOverflow = document.body.style.overflow;
@@ -61,7 +76,7 @@ export default function PromoSection({
 
       {/* Image-only horizontal swipe carousel */}
       <div className="-mx-4 px-4 flex gap-3 overflow-x-auto snap-x snap-mandatory no-scrollbar pb-1">
-        {PROMO_ITEMS.map((promo) => (
+        {promoItems.map((promo) => (
           <button
             key={promo.id}
             type="button"
@@ -94,7 +109,7 @@ export default function PromoSection({
             {/* Fixed Header */}
             <div className="shrink-0 flex items-center justify-between px-5 py-4 border-b border-gray-100 bg-white">
               <h3 className="text-sm font-extrabold text-[#0C2918]">
-                โปรโมชั่นและสิทธิพิเศษทั้งหมด ({PROMO_ITEMS.length})
+                โปรโมชั่นและสิทธิพิเศษทั้งหมด ({promoItems.length})
               </h3>
               <button
                 type="button"
@@ -108,7 +123,7 @@ export default function PromoSection({
 
             {/* Scrollable Body */}
             <div className="flex-1 overflow-y-auto overscroll-contain px-5 py-4 space-y-3">
-              {PROMO_ITEMS.map((promo) => (
+              {promoItems.map((promo) => (
                 <button
                   key={promo.id}
                   type="button"

@@ -1,8 +1,10 @@
 /* eslint-disable @next/next/no-img-element */
 'use client';
 
+import { useEffect, useState } from 'react';
 import { COUPON_ITEMS, CouponItem } from '@/data/memberCatalog';
 import { IconChevronRight } from '@/components/ui/Icons';
+import { fetchPublicCoupons, mapCmsCouponToMiniApp } from '@/services/cmsApi';
 
 interface CouponSectionProps {
   onSelectCoupon: (coupon: CouponItem) => void;
@@ -15,6 +17,18 @@ export default function CouponSection({
   onViewAllCoupons,
   showHeader = true,
 }: CouponSectionProps) {
+  const [couponItems, setCouponItems] = useState<CouponItem[]>(COUPON_ITEMS);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    void fetchPublicCoupons(controller.signal).then((items) => {
+      if (!controller.signal.aborted && items.length > 0) {
+        setCouponItems(items.map(mapCmsCouponToMiniApp));
+      }
+    });
+    return () => controller.abort();
+  }, []);
+
   return (
     <section aria-label="คูปอง" className="w-full mt-4">
       {showHeader && (
@@ -41,7 +55,7 @@ export default function CouponSection({
 
       {/* Visual Coupon Cards — Tap any coupon to open fullscreen image + barcode */}
       <div className="space-y-2.5">
-        {COUPON_ITEMS.map((coupon) => (
+        {couponItems.map((coupon) => (
           <button
             key={coupon.id}
             type="button"

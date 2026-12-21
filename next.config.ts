@@ -28,11 +28,14 @@ function buildContentSecurityPolicy(): string {
     "'self'",
     "data:",
     "blob:",
+    "https://*.public.blob.vercel-storage.com",
     "https://profile.line-scdn.net",
     "https://sprofile.line-scdn.net",
     "https://obs.line-scdn.net",
     "https://*.tiles.mapbox.com",
     "https://api.mapbox.com",
+    ...(apiOrigin ? [apiOrigin] : []),
+    ...(isDev ? ["http://localhost:3001", "http://127.0.0.1:3001"] : []),
   ];
 
   const connectSrc = [
@@ -115,6 +118,14 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  images: {
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "*.public.blob.vercel-storage.com",
+      },
+    ],
+  },
   experimental: {
     agentFeedback: true,
   },

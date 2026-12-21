@@ -1,11 +1,15 @@
 /* eslint-disable @next/next/no-img-element */
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import ProductCard from '@/components/retail/ProductCard';
 import { Product, Promotion, PromotionCategory } from '@/types/retail';
 import { MINIAPP_ROUTES, RETAIL_ROUTES } from '@/lib/routes';
+import {
+  fetchPublicPromotions,
+  mapCmsPromotionToRetail,
+} from '@/services/cmsApi';
 import {
   IconCalendar,
   IconCheck,
@@ -32,19 +36,32 @@ export default function PromotionsPageView({
   promotions,
   dealProducts,
 }: PromotionsPageViewProps) {
+  const [livePromotions, setLivePromotions] = useState<Promotion[]>(promotions);
+  const [hasLiveCms, setHasLiveCms] = useState(false);
   const [activeCategory, setActiveCategory] = useState<PromotionCategory>('all');
 
+  useEffect(() => {
+    const controller = new AbortController();
+    void fetchPublicPromotions('RETAIL', controller.signal).then((items) => {
+      if (!controller.signal.aborted && items.length > 0) {
+        setLivePromotions(items.map(mapCmsPromotionToRetail));
+        setHasLiveCms(true);
+      }
+    });
+    return () => controller.abort();
+  }, []);
+
   const featuredPromo = useMemo(
-    () => promotions.find((item) => item.featured) ?? promotions[0] ?? null,
-    [promotions],
+    () => livePromotions.find((item) => item.featured) ?? livePromotions[0] ?? null,
+    [livePromotions],
   );
 
   const filteredPromotions = useMemo(() => {
     if (activeCategory === 'all') {
-      return promotions;
+      return livePromotions;
     }
-    return promotions.filter((item) => item.category === activeCategory);
-  }, [promotions, activeCategory]);
+    return livePromotions.filter((item) => item.category === activeCategory);
+  }, [livePromotions, activeCategory]);
 
   const campaignList =
     activeCategory === 'all' && featuredPromo
@@ -77,9 +94,11 @@ export default function PromotionsPageView({
                   <IconTag className="w-3.5 h-3.5" />
                   <span>HOT PROMOTIONS</span>
                 </span>
-                <span className="rounded bg-white border border-[#EBCBCE] px-2 py-0.5 text-[10px] font-bold text-[#7F1D1D]">
-                  ข้อมูลแคมเปญและสินค้าตัวอย่าง · DEMO
-                </span>
+                {!hasLiveCms && (
+                  <span className="rounded bg-white border border-[#EBCBCE] px-2 py-0.5 text-[10px] font-bold text-[#7F1D1D]">
+                    ข้อมูลแคมเปญและสินค้าตัวอย่าง · DEMO
+                  </span>
+                )}
               </div>
               <h1 className="text-2xl sm:text-4xl font-extrabold text-[#0C2918] tracking-tight">
                 โปรโมชั่นแรง &amp; ดีลสินค้าสุดคุ้ม

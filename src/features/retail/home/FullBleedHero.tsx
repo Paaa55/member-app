@@ -6,17 +6,34 @@ import Link from 'next/link';
 import { HomeBannerSlide } from '@/data/retail/homeShowcase';
 import { MINIAPP_ROUTES } from '@/lib/routes';
 import { IconArrowLeft, IconChevronRight } from '@/components/ui/Icons';
+import {
+  fetchPublicBanners,
+  mapCmsBannerToHeroSlide,
+  type LiveHeroSlide,
+} from '@/services/cmsApi';
 
 interface FullBleedHeroProps {
   slides: HomeBannerSlide[];
 }
 
 export default function FullBleedHero({ slides }: FullBleedHeroProps) {
+  const [liveSlides, setLiveSlides] = useState<LiveHeroSlide[]>(slides);
   const [activeIndex, setActiveIndex] = useState(0);
   const [isHoverPaused, setIsHoverPaused] = useState(false);
   const [isUserPaused, setIsUserPaused] = useState(false);
 
-  const total = slides.length;
+  useEffect(() => {
+    const controller = new AbortController();
+    void fetchPublicBanners('RETAIL', 'HERO', controller.signal).then((banners) => {
+      if (!controller.signal.aborted && banners.length > 0) {
+        setLiveSlides(banners.map(mapCmsBannerToHeroSlide));
+        setActiveIndex(0);
+      }
+    });
+    return () => controller.abort();
+  }, []);
+
+  const total = liveSlides.length;
   const isPaused = isHoverPaused || isUserPaused;
 
   useEffect(() => {
@@ -58,10 +75,23 @@ export default function FullBleedHero({ slides }: FullBleedHeroProps) {
             className="flex transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none will-change-transform"
             style={{ transform: `translate3d(-${activeIndex * 100}%, 0, 0)` }}
           >
-            {slides.map((slide, idx) => {
+            {liveSlides.map((slide, idx) => {
               const isMiniApp = slide.href === MINIAPP_ROUTES.ENTRY;
               const isCurrent = idx === activeIndex;
-              const bannerImg = (
+              const bannerImg = slide.mobileImage ? (
+                <picture>
+                  <source media="(max-width: 639px)" srcSet={slide.mobileImage} />
+                  <img
+                    src={slide.image}
+                    alt={slide.imageAlt}
+                    width={1440}
+                    height={420}
+                    className={`block w-full aspect-[1440/420] max-h-[440px] object-cover transition-transform duration-700 ease-out motion-reduce:transition-none ${
+                      isCurrent ? 'scale-100' : 'scale-[1.03]'
+                    }`}
+                  />
+                </picture>
+              ) : (
                 <img
                   src={slide.image}
                   alt={slide.imageAlt}
@@ -132,7 +162,7 @@ export default function FullBleedHero({ slides }: FullBleedHeroProps) {
       {total > 1 && (
         <div className="flex items-center justify-center gap-2 py-2.5 bg-white sm:bg-black/35 sm:px-3.5 sm:py-1.5 sm:rounded-full sm:backdrop-blur-xs sm:absolute sm:bottom-3 sm:left-1/2 sm:-translate-x-1/2">
           <div role="tablist" aria-label="เลือกสไลด์แบนเนอร์" className="flex items-center gap-2">
-            {slides.map((slide, idx) => {
+            {liveSlides.map((slide, idx) => {
               const isActive = idx === activeIndex;
               return (
                 <button
