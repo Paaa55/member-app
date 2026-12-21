@@ -11,7 +11,8 @@ import {
   PromoItem,
 } from '@/data/memberCatalog';
 import { getBirthdayStatus } from '@/lib/formatters';
-import { ApiError } from '@/services/apiClient';
+import { ApiError, getApiBaseUrl } from '@/services/apiClient';
+import { fetchPublicCoupons, mapCmsCouponToMiniApp } from '@/services/cmsApi';
 import {
   authenticateWithLine,
   fetchCurrentMember,
@@ -74,8 +75,28 @@ export default function MemberDashboardView() {
   const [isHbdPreview, setIsHbdPreview] = useState(false);
   const [showLiquidReveal, setShowLiquidReveal] = useState(true);
   const [liquidRevealKey, setLiquidRevealKey] = useState(0);
+  const [liveCoupons, setLiveCoupons] = useState<CouponItem[]>(COUPON_ITEMS);
+  const [isCouponsLoading, setIsCouponsLoading] = useState<boolean>(() => Boolean(getApiBaseUrl()));
 
   const userPictureUrl = user?.pictureUrl ?? null;
+
+  // Fetch live CMS coupons once for BottomNav badge, Home CouponSection, and CouponsTab
+  useEffect(() => {
+    if (!getApiBaseUrl()) return;
+    const controller = new AbortController();
+    void fetchPublicCoupons(controller.signal)
+      .then((items) => {
+        if (!controller.signal.aborted && items.length > 0) {
+          setLiveCoupons(items.map(mapCmsCouponToMiniApp));
+        }
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) {
+          setIsCouponsLoading(false);
+        }
+      });
+    return () => controller.abort();
+  }, []);
 
   // Authenticate and load member data
   const authenticate = useCallback(async (isManualRefresh = false) => {
@@ -350,6 +371,8 @@ export default function MemberDashboardView() {
 
             {/* 4. Coupons (Visual coupon images -> fullscreen image + barcode on tap) */}
             <CouponSection
+              coupons={liveCoupons}
+              isLoading={isCouponsLoading}
               onSelectCoupon={(coupon) => setSelectedCoupon(coupon)}
               onViewAllCoupons={() => setActiveTab('coupons')}
             />
@@ -363,7 +386,11 @@ export default function MemberDashboardView() {
 
         {/* TAB: COUPONS */}
         {activeTab === 'coupons' && (
-          <CouponsTab onSelectCoupon={(coupon) => setSelectedCoupon(coupon)} />
+          <CouponsTab
+            coupons={liveCoupons}
+            isLoading={isCouponsLoading}
+            onSelectCoupon={(coupon) => setSelectedCoupon(coupon)}
+          />
         )}
 
         {/* TAB: POINTS */}
@@ -438,7 +465,7 @@ export default function MemberDashboardView() {
         }}
         profilePictureUrl={user?.pictureUrl}
         memberName={member.name}
-        couponCount={COUPON_ITEMS.length}
+        couponCount={isCouponsLoading ? 0 : liveCoupons.length}
         unreadNotifications={unreadCount}
       />
     </main>

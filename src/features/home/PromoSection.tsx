@@ -231,22 +231,26 @@ export default function PromoSection({
                   <h4 className="text-base font-extrabold text-[#0C2918] leading-snug">
                     {selectedPromo.title}
                   </h4>
-                  <p className="text-xs text-gray-600 mt-1.5 leading-relaxed">
-                    {selectedPromo.description}
-                  </p>
+                  {selectedPromo.description.trim().length > 0 && (
+                    <p className="text-xs text-gray-600 mt-1.5 leading-relaxed">
+                      {selectedPromo.description}
+                    </p>
+                  )}
                 </div>
 
-                <div className="rounded-2xl bg-[#F4FBF6] border border-[#04A148]/15 p-3.5 space-y-2">
-                  <p className="text-xs font-bold text-[#0C2918]">เงื่อนไขและรายละเอียด</p>
-                  <ul className="space-y-1.5">
-                    {selectedPromo.highlights.map((line, i) => (
-                      <li key={i} className="flex items-start gap-2 text-xs text-[#1D3B29]">
-                        <IconCheck className="w-3.5 h-3.5 text-[#04A148] shrink-0 mt-0.5" />
-                        <span>{line}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                {selectedPromo.highlights.length > 0 && (
+                  <div className="rounded-2xl bg-[#F4FBF6] border border-[#04A148]/15 p-3.5 space-y-2">
+                    <p className="text-xs font-bold text-[#0C2918]">เงื่อนไขและรายละเอียด</p>
+                    <ul className="space-y-1.5">
+                      {selectedPromo.highlights.map((line, i) => (
+                        <li key={i} className="flex items-start gap-2 text-xs text-[#1D3B29]">
+                          <IconCheck className="w-3.5 h-3.5 text-[#04A148] shrink-0 mt-0.5" />
+                          <span>{line}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
               </div>
             </div>
 

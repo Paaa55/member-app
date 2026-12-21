@@ -154,11 +154,19 @@ export function mapCmsBannerToHeroSlide(banner: PublicCmsBanner): LiveHeroSlide 
 
 export function mapCmsPromotionToRetail(promo: PublicCmsPromotion): Promotion {
   const category = promo.isFeatured ? 'hot-deal' : 'savings';
+  const summaryText = promo.summary?.trim() || '';
+  const conditionLines = promo.description
+    ? promo.description
+        .split('\n')
+        .map((line) => line.trim())
+        .filter((line) => Boolean(line) && line !== summaryText)
+    : [];
+
   return {
     id: `cms-promo-${promo.id}`,
     slug: promo.slug,
     title: promo.title,
-    summary: promo.summary || promo.description || 'สิทธิพิเศษจากเตือนใจพาณิชย์',
+    summary: summaryText || 'สิทธิพิเศษสำหรับลูกค้าและสมาชิก TJ Member เตือนใจพาณิชย์',
     badge: promo.badge || 'โปรโมชั่นพิเศษ',
     category,
     categoryLabel: promo.isFeatured ? 'โปรโมชั่นแรง' : 'แพ็กประหยัด',
@@ -167,43 +175,40 @@ export function mapCmsPromotionToRetail(promo: PublicCmsPromotion): Promotion {
     periodLabel: formatPeriodLabel(promo.startAt, promo.endAt),
     image: promo.imageUrl,
     imageAlt: promo.title,
-    highlights: [
-      promo.branchCodes.length > 0
-        ? `ร่วมรายการ ${promo.branchCodes.length} สาขา`
-        : 'ร่วมรายการทุกสาขาเตือนใจพาณิชย์',
-      ...(promo.description
-        ? promo.description
-            .split('\n')
-            .map((line) => line.trim())
-            .filter(Boolean)
-            .slice(0, 2)
-        : []),
-    ],
+    highlights:
+      conditionLines.length > 0
+        ? conditionLines.slice(0, 3)
+        : [
+            promo.branchCodes.length > 0
+              ? `ร่วมรายการ ${promo.branchCodes.length} สาขา`
+              : 'ร่วมรายการทุกสาขาเตือนใจพาณิชย์',
+          ],
     featured: promo.isFeatured,
     isDemo: false,
   };
 }
 
 export function mapCmsPromotionToMiniApp(promo: PublicCmsPromotion): PromoItem {
-  const highlights = promo.description
+  const summaryText = promo.summary?.trim() || '';
+  const conditionLines = promo.description
     ? promo.description
         .split('\n')
         .map((line) => line.trim())
-        .filter(Boolean)
+        .filter((line) => Boolean(line) && line !== summaryText)
     : [];
 
   return {
     id: `cms-promo-${promo.id}`,
     image: promo.imageUrl,
     title: promo.title,
-    subtitle: promo.summary || 'สิทธิพิเศษสำหรับสมาชิก TJ Member',
+    subtitle: summaryText || 'สิทธิพิเศษสำหรับสมาชิก TJ Member',
     badge: promo.badge || 'โปรโมชั่นพิเศษ',
     period: formatPeriodLabel(promo.startAt, promo.endAt),
-    description:
-      promo.description || promo.summary || 'สิทธิพิเศษสำหรับสมาชิก TJ Member ทุกสาขาเตือนใจพาณิชย์',
+    // แสดงเฉพาะข้อความสรุปสั้นๆ ใต้หัวข้อ (ไม่ซ้ำกับเงื่อนไขทีละข้อในกล่องด้านล่าง)
+    description: summaryText,
     highlights:
-      highlights.length > 0
-        ? highlights
+      conditionLines.length > 0
+        ? conditionLines
         : [
             promo.branchCodes.length > 0
               ? `ร่วมรายการ ${promo.branchCodes.length} สาขาที่กำหนด`
