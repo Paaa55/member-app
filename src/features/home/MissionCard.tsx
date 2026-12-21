@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 'use client';
 
 import { Fragment } from 'react';
@@ -49,17 +50,26 @@ function MissionBadgeIcon({ category }: { category: MissionItem['category'] }) {
 }
 
 export default function MissionCard({ mission }: { mission: MissionItem }) {
-  const pct = Math.min(100, Math.round((mission.current / mission.target) * 100));
-  const useMultiJoints = mission.target <= 5;
+  const safeTarget = Math.max(1, mission.target);
+  const pct = Math.min(100, Math.round((mission.current / safeTarget) * 100));
+  const useMultiJoints = safeTarget <= 5;
   const stepNumbers = useMultiJoints
-    ? Array.from({ length: mission.target }, (_, idx) => idx + 1)
+    ? Array.from({ length: safeTarget }, (_, idx) => idx + 1)
     : [];
 
   return (
     <div className="rounded-[20px] border border-[#04A148]/15 bg-[#F6FBF8] p-4">
-      {/* Top Info Row with Theme Icon */}
+      {/* Top Info Row with Theme Icon or Uploaded Mission Image */}
       <div className="flex items-start gap-3">
-        <MissionBadgeIcon category={mission.category} />
+        {mission.imageUrl ? (
+          <img
+            src={mission.imageUrl}
+            alt={mission.title}
+            className="h-12 w-12 shrink-0 rounded-2xl object-cover border border-[#04A148]/15 bg-white shadow-[0_6px_14px_rgba(4,161,72,0.16)]"
+          />
+        ) : (
+          <MissionBadgeIcon category={mission.category} />
+        )}
 
         <div className="flex-1 min-w-0">
           <div className="flex items-start justify-between gap-2">

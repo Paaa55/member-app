@@ -30,6 +30,7 @@ export interface MissionItem {
   unit: string;
   reward: string;
   category: 'shopping' | 'fresh' | 'invite' | 'coffee';
+  imageUrl?: string | null;
 }
 
 export interface BranchItem {
@@ -73,6 +74,7 @@ export interface PurchaseHistoryItem {
 
 export interface RedeemRewardItem {
   id: string;
+  posItemCode?: string;
   image: string;
   title: string;
   desc: string;

@@ -5,10 +5,19 @@ import { useEffect, useState } from 'react';
 import { Member } from '@/types/member';
 import {
   MISSION_ITEMS,
+  MissionItem,
   PURCHASE_HISTORY_ITEMS,
   PurchaseHistoryItem,
   REDEEM_REWARDS,
+  RedeemRewardItem,
 } from '@/data/memberCatalog';
+import { getApiBaseUrl } from '@/services/apiClient';
+import {
+  fetchPublicMissionDisplays,
+  fetchPublicRewards,
+  mapCmsMissionToMiniApp,
+  mapCmsRewardToMiniApp,
+} from '@/services/cmsApi';
 import MissionCard from './MissionCard';
 import ReceiptDetailModal from '@/features/points/ReceiptDetailModal';
 import TuenjaiCardBackground from '@/components/ui/TuenjaiCardBackground';
@@ -38,6 +47,41 @@ export default function HomeSubMenu({
   const [activeModal, setActiveModal] = useState<SubModalType>(null);
   const [selectedReceipt, setSelectedReceipt] = useState<PurchaseHistoryItem | null>(null);
   const [redeemedId, setRedeemedId] = useState<string | null>(null);
+  const [missions, setMissions] = useState<MissionItem[]>(MISSION_ITEMS);
+  const [isMissionsLoading, setIsMissionsLoading] = useState(() => Boolean(getApiBaseUrl()));
+  const [rewards, setRewards] = useState<RedeemRewardItem[]>(REDEEM_REWARDS);
+  const [isRewardsLoading, setIsRewardsLoading] = useState(() => Boolean(getApiBaseUrl()));
+
+  useEffect(() => {
+    if (!getApiBaseUrl()) return;
+    const controller = new AbortController();
+
+    fetchPublicMissionDisplays(controller.signal)
+      .then((live) => {
+        if (controller.signal.aborted) return;
+        if (live.length > 0) {
+          setMissions(live.map(mapCmsMissionToMiniApp));
+        }
+        setIsMissionsLoading(false);
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setIsMissionsLoading(false);
+      });
+
+    fetchPublicRewards(controller.signal)
+      .then((live) => {
+        if (controller.signal.aborted) return;
+        if (live.length > 0) {
+          setRewards(live.map(mapCmsRewardToMiniApp));
+        }
+        setIsRewardsLoading(false);
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setIsRewardsLoading(false);
+      });
+
+    return () => controller.abort();
+  }, []);
 
   useEffect(() => {
     if (!activeModal || selectedReceipt) return;
@@ -177,9 +221,33 @@ export default function HomeSubMenu({
               {/* Missions (with icons & adaptive joint steppers) */}
               {activeModal === 'missions' && (
                 <div className="space-y-3">
-                  {MISSION_ITEMS.map((mission) => (
-                    <MissionCard key={mission.id} mission={mission} />
-                  ))}
+                  {isMissionsLoading
+                    ? Array.from({ length: 3 }).map((_, idx) => (
+                        <div
+                          key={`mission-skeleton-${idx}`}
+                          aria-hidden="true"
+                          className="rounded-[20px] border border-[#04A148]/15 bg-[#F6FBF8] p-4"
+                        >
+                          <div className="flex items-start gap-3">
+                            <div className="h-12 w-12 shrink-0 rounded-2xl tj-skeleton" />
+                            <div className="flex-1 min-w-0">
+                              <div className="flex items-start justify-between gap-2">
+                                <div className="h-3.5 w-2/3 rounded-md tj-skeleton" />
+                                <div className="h-5 w-16 shrink-0 rounded-full tj-skeleton" />
+                              </div>
+                              <div className="mt-1.5 h-3 w-full rounded-md tj-skeleton" />
+                            </div>
+                          </div>
+                          <div className="mt-3.5 flex items-center justify-between">
+                            <div className="h-3 w-28 rounded-md tj-skeleton" />
+                            <div className="h-3 w-9 rounded-md tj-skeleton" />
+                          </div>
+                          <div className="mt-2.5 h-7 w-full rounded-full tj-skeleton" />
+                        </div>
+                      ))
+                    : missions.map((mission) => (
+                        <MissionCard key={mission.id} mission={mission} />
+                      ))}
                 </div>
               )}
 
@@ -267,44 +335,61 @@ export default function HomeSubMenu({
                     </div>
                   </div>
 
-                  {REDEEM_REWARDS.map((reward) => {
-                    const canRedeem = member.currentPoints >= reward.pointsCost;
-                    const isDone = redeemedId === reward.id;
-                    return (
-                      <div
-                        key={reward.id}
-                        className="rounded-[20px] border border-[#04A148]/15 bg-[#F6FBF8] p-2.5 flex items-center gap-3"
-                      >
-                        <img
-                          src={reward.image}
-                          alt={reward.title}
-                          className="h-[74px] w-[74px] shrink-0 rounded-[14px] object-cover shadow-xs"
-                        />
-                        <div className="flex-1 min-w-0 py-0.5">
-                          <span className="inline-block rounded-full bg-[#FFF1F2] px-2 py-0.5 text-[10px] font-bold text-[#C81622] leading-none">
-                            {reward.tag}
-                          </span>
-                          <h4 className="text-xs font-extrabold text-[#0C2918] mt-1 truncate leading-tight">
-                            {reward.title}
-                          </h4>
-                          <p className="text-[11px] text-gray-600 mt-0.5 line-clamp-1 leading-tight">
-                            {reward.desc}
-                          </p>
-                          <p className="text-xs font-extrabold text-[#027A36] mt-1 leading-none">
-                            ใช้ {reward.pointsCost.toLocaleString()} แต้ม
-                          </p>
-                        </div>
-                        <button
-                          type="button"
-                          disabled={!canRedeem || isDone}
-                          onClick={() => setRedeemedId(reward.id)}
-                          className="shrink-0 mr-0.5 rounded-xl bg-[#027A36] hover:bg-[#025625] disabled:bg-gray-200 disabled:text-gray-500 text-white px-3 py-2 text-xs font-bold transition active:scale-95"
+                  {isRewardsLoading
+                    ? Array.from({ length: 3 }).map((_, idx) => (
+                        <div
+                          key={`reward-skeleton-${idx}`}
+                          aria-hidden="true"
+                          className="rounded-[20px] border border-[#04A148]/15 bg-[#F6FBF8] p-2.5 flex items-center gap-3"
                         >
-                          {isDone ? 'แลกแล้ว' : canRedeem ? 'แลกสิทธิ์' : 'แต้มไม่พอ'}
-                        </button>
-                      </div>
-                    );
-                  })}
+                          <div className="h-[74px] w-[74px] shrink-0 rounded-[14px] tj-skeleton" />
+                          <div className="flex-1 min-w-0 py-0.5 space-y-1.5">
+                            <div className="h-3.5 w-14 rounded-full tj-skeleton" />
+                            <div className="h-3.5 w-4/5 rounded-md tj-skeleton" />
+                            <div className="h-3 w-full rounded-md tj-skeleton" />
+                            <div className="h-3.5 w-20 rounded-md tj-skeleton" />
+                          </div>
+                          <div className="h-8 w-[72px] shrink-0 mr-0.5 rounded-xl tj-skeleton" />
+                        </div>
+                      ))
+                    : rewards.map((reward) => {
+                        const canRedeem = member.currentPoints >= reward.pointsCost;
+                        const isDone = redeemedId === reward.id;
+                        return (
+                          <div
+                            key={reward.id}
+                            className="rounded-[20px] border border-[#04A148]/15 bg-[#F6FBF8] p-2.5 flex items-center gap-3"
+                          >
+                            <img
+                              src={reward.image}
+                              alt={reward.title}
+                              className="h-[74px] w-[74px] shrink-0 rounded-[14px] object-cover shadow-xs bg-white"
+                            />
+                            <div className="flex-1 min-w-0 py-0.5">
+                              <span className="inline-block rounded-full bg-[#FFF1F2] px-2 py-0.5 text-[10px] font-bold text-[#C81622] leading-none">
+                                {reward.tag}
+                              </span>
+                              <h4 className="text-xs font-extrabold text-[#0C2918] mt-1 truncate leading-tight">
+                                {reward.title}
+                              </h4>
+                              <p className="text-[11px] text-gray-600 mt-0.5 line-clamp-1 leading-tight">
+                                {reward.desc}
+                              </p>
+                              <p className="text-xs font-extrabold text-[#027A36] mt-1 leading-none">
+                                ใช้ {reward.pointsCost.toLocaleString()} แต้ม
+                              </p>
+                            </div>
+                            <button
+                              type="button"
+                              disabled={!canRedeem || isDone}
+                              onClick={() => setRedeemedId(reward.id)}
+                              className="shrink-0 mr-0.5 rounded-xl bg-[#027A36] hover:bg-[#025625] disabled:bg-gray-200 disabled:text-gray-500 text-white px-3 py-2 text-xs font-bold transition active:scale-95"
+                            >
+                              {isDone ? 'แลกแล้ว' : canRedeem ? 'แลกสิทธิ์' : 'แต้มไม่พอ'}
+                            </button>
+                          </div>
+                        );
+                      })}
                 </div>
               )}
             </div>

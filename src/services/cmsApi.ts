@@ -2,7 +2,12 @@ import { apiRequest, getApiBaseUrl } from '@/services/apiClient';
 import { RETAIL_ROUTES } from '@/lib/routes';
 import type { HomeBannerSlide } from '@/data/retail/homeShowcase';
 import type { Promotion } from '@/types/retail';
-import type { CouponItem, PromoItem } from '@/data/memberCatalog';
+import type {
+  CouponItem,
+  MissionItem,
+  PromoItem,
+  RedeemRewardItem,
+} from '@/data/memberCatalog';
 
 export type CmsChannel = 'RETAIL' | 'MINIAPP' | 'BOTH';
 export type CmsBannerSlot = 'HERO' | 'PROMO_STRIP' | 'POPUP' | 'TICKER';
@@ -49,6 +54,35 @@ export interface PublicCmsCoupon {
   pointsCost: number;
   triggerType: 'MANUAL_CLAIM' | 'BIRTHDAY' | 'WELCOME' | 'POINT_REDEEM';
   endAt: string | null;
+}
+
+export interface PublicCmsMissionDisplay {
+  id: string;
+  posMissionId: number;
+  displayTitle: string;
+  description: string | null;
+  rewardLabel: string;
+  targetCount: number;
+  unitLabel: string;
+  demoCurrent: number;
+  category: 'SHOPPING' | 'FRESH' | 'COFFEE' | 'INVITE';
+  imageUrl: string | null;
+  sortOrder: number;
+}
+
+export interface PublicCmsReward {
+  id: string;
+  posItemCode: string;
+  title: string;
+  description: string | null;
+  tag: string | null;
+  imageUrl: string;
+  pointsCost: number;
+  stockQty: number | null;
+  branchCodes: string[];
+  startAt: string | null;
+  endAt: string | null;
+  sortOrder: number;
 }
 
 function isSafeCmsUrl(url: string | null | undefined): url is string {
@@ -131,6 +165,41 @@ export async function fetchPublicCoupons(
       cache: 'no-store',
     });
     return Array.isArray(data) ? data : [];
+  } catch {
+    return [];
+  }
+}
+
+export async function fetchPublicMissionDisplays(
+  signal?: AbortSignal,
+): Promise<PublicCmsMissionDisplay[]> {
+  if (!getApiBaseUrl()) return [];
+  try {
+    const data = await apiRequest<PublicCmsMissionDisplay[]>(
+      '/api/cms/mission-displays',
+      {
+        signal,
+        cache: 'no-store',
+      },
+    );
+    return Array.isArray(data) ? data : [];
+  } catch {
+    return [];
+  }
+}
+
+export async function fetchPublicRewards(
+  signal?: AbortSignal,
+): Promise<PublicCmsReward[]> {
+  if (!getApiBaseUrl()) return [];
+  try {
+    const data = await apiRequest<PublicCmsReward[]>('/api/cms/rewards', {
+      signal,
+      cache: 'no-store',
+    });
+    return Array.isArray(data)
+      ? data.filter((item) => isSafeCmsUrl(item.imageUrl))
+      : [];
   } catch {
     return [];
   }
@@ -257,5 +326,49 @@ export function mapCmsCouponToMiniApp(coupon: PublicCmsCoupon): CouponItem {
       ...(coupon.description ? [coupon.description] : []),
       'แสดงบาร์โค้ดนี้ที่แคชเชียร์ก่อนชำระเงิน',
     ],
+  };
+}
+
+export function mapCmsMissionToMiniApp(
+  mission: PublicCmsMissionDisplay,
+): MissionItem {
+  const categoryMap: Record<
+    PublicCmsMissionDisplay['category'],
+    MissionItem['category']
+  > = {
+    SHOPPING: 'shopping',
+    FRESH: 'fresh',
+    COFFEE: 'coffee',
+    INVITE: 'invite',
+  };
+
+  return {
+    id: `cms-mission-${mission.posMissionId}`,
+    title: mission.displayTitle,
+    desc:
+      mission.description?.trim() ||
+      'สะสมยอดครบตามเงื่อนไขที่สาขาเตือนใจเพื่อรับของรางวัลพิเศษ',
+    current: Math.max(0, Number(mission.demoCurrent) || 0),
+    target: Math.max(1, Number(mission.targetCount) || 1),
+    unit: mission.unitLabel?.trim() || 'ชิ้น',
+    reward: mission.rewardLabel,
+    category: categoryMap[mission.category] ?? 'shopping',
+    imageUrl: isSafeCmsUrl(mission.imageUrl) ? mission.imageUrl : null,
+  };
+}
+
+export function mapCmsRewardToMiniApp(
+  reward: PublicCmsReward,
+): RedeemRewardItem {
+  return {
+    id: `cms-reward-${reward.id}`,
+    posItemCode: reward.posItemCode,
+    image: reward.imageUrl,
+    title: reward.title,
+    desc:
+      reward.description?.trim() ||
+      'แลกรับสิทธิ์หรือของรางวัลได้ที่จุดบริการลูกค้าทุกสาขา',
+    pointsCost: Math.max(0, Number(reward.pointsCost) || 0),
+    tag: reward.tag?.trim() || 'สิทธิพิเศษสมาชิก',
   };
 }
