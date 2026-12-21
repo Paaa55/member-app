@@ -1,16 +1,26 @@
 /* eslint-disable @next/next/no-img-element */
+'use client';
+
+import { useMemo } from 'react';
 import Link from 'next/link';
 import { SpecialForYouData } from '@/data/retail/homeShowcase';
 import { MINIAPP_ROUTES, RETAIL_ROUTES } from '@/lib/routes';
 import { IconChevronRight } from '@/components/ui/Icons';
 import RevealOnScroll from '@/components/retail/RevealOnScroll';
+import { useRetailHomeCms } from '@/features/retail/home/RetailHomeCmsProvider';
+import { mergeWeeklyCampaignBlocks } from '@/services/cmsApi';
 
 interface SpecialForYouSectionProps {
   data: SpecialForYouData;
 }
 
 export default function SpecialForYouSection({ data }: SpecialForYouSectionProps) {
-  const { leftPoster, rightTopBanner, rightMiniDeals } = data;
+  const { blocks, isLoading } = useRetailHomeCms();
+  const activeData = useMemo(
+    () => mergeWeeklyCampaignBlocks(blocks, data),
+    [blocks, data],
+  );
+  const { leftPoster, rightTopBanner, rightMiniDeals } = activeData;
   const leftIsMiniApp = leftPoster.href === MINIAPP_ROUTES.ENTRY;
 
   return (
@@ -44,88 +54,114 @@ export default function SpecialForYouSection({ data }: SpecialForYouSectionProps
         </RevealOnScroll>
 
         {/* Asymmetric Bento Grid: 1 Tall Poster Left + Top Wide Banner & 2 Mini Cards Right */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-5 items-stretch">
-          {/* Left Tall Feature Poster */}
-          <RevealOnScroll direction="left" className="md:col-span-5 flex flex-col">
-            {leftIsMiniApp ? (
-              <a
-                href={leftPoster.href}
-                className="group block flex-1 overflow-hidden rounded-2xl border border-[#EAEFEE] shadow-[0_4px_18px_rgba(12,41,24,0.06)] hover:-translate-y-1 hover:shadow-[0_16px_34px_rgba(12,41,24,0.14)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
-              >
-                <img
-                  src={leftPoster.image}
-                  alt={leftPoster.imageAlt}
-                  width={540}
-                  height={600}
-                  className="block h-full w-full aspect-[9/10] object-cover group-hover:scale-[1.04] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
-                />
-              </a>
-            ) : (
+        {isLoading ? (
+          <div aria-hidden="true" className="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-5 items-stretch">
+            <div className="md:col-span-5">
+              <div className="w-full h-full aspect-[9/10] rounded-2xl border border-[#EAEFEE] tj-skeleton" />
+            </div>
+            <div className="md:col-span-7 flex flex-col justify-between gap-4 sm:gap-5">
+              <div className="w-full aspect-[2/1] rounded-2xl border border-[#EAEFEE] tj-skeleton" />
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {[0, 1].map((idx) => (
+                  <div
+                    key={idx}
+                    className="flex items-center gap-3.5 rounded-2xl border border-[#E7EFEA] bg-white p-3"
+                  >
+                    <div className="h-24 w-24 shrink-0 rounded-xl tj-skeleton" />
+                    <div className="min-w-0 flex-1 space-y-2">
+                      <div className="h-4 w-5/6 rounded-md tj-skeleton" />
+                      <div className="h-3.5 w-full rounded-md tj-skeleton" />
+                      <div className="h-3.5 w-2/3 rounded-md tj-skeleton" />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-5 items-stretch">
+            {/* Left Tall Feature Poster */}
+            <RevealOnScroll direction="left" className="md:col-span-5 flex flex-col">
+              {leftIsMiniApp ? (
+                <a
+                  href={leftPoster.href}
+                  className="group block flex-1 overflow-hidden rounded-2xl border border-[#EAEFEE] shadow-[0_4px_18px_rgba(12,41,24,0.06)] hover:-translate-y-1 hover:shadow-[0_16px_34px_rgba(12,41,24,0.14)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                >
+                  <img
+                    src={leftPoster.image}
+                    alt={leftPoster.imageAlt}
+                    width={540}
+                    height={600}
+                    className="block h-full w-full aspect-[9/10] object-cover group-hover:scale-[1.04] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                  />
+                </a>
+              ) : (
+                <Link
+                  href={leftPoster.href}
+                  className="group block flex-1 overflow-hidden rounded-2xl border border-[#EAEFEE] shadow-[0_4px_18px_rgba(12,41,24,0.06)] hover:-translate-y-1 hover:shadow-[0_16px_34px_rgba(12,41,24,0.14)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                >
+                  <img
+                    src={leftPoster.image}
+                    alt={leftPoster.imageAlt}
+                    width={540}
+                    height={600}
+                    className="block h-full w-full aspect-[9/10] object-cover group-hover:scale-[1.04] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                  />
+                </Link>
+              )}
+            </RevealOnScroll>
+
+            {/* Right Stacked Column */}
+            <RevealOnScroll direction="right" delayMs={100} className="md:col-span-7 flex flex-col justify-between gap-4 sm:gap-5">
+              {/* Top Wide Promotional Banner */}
               <Link
-                href={leftPoster.href}
-                className="group block flex-1 overflow-hidden rounded-2xl border border-[#EAEFEE] shadow-[0_4px_18px_rgba(12,41,24,0.06)] hover:-translate-y-1 hover:shadow-[0_16px_34px_rgba(12,41,24,0.14)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                href={rightTopBanner.href}
+                className="group block overflow-hidden rounded-2xl border border-[#EAEFEE] shadow-[0_4px_18px_rgba(12,41,24,0.06)] hover:-translate-y-1 hover:shadow-[0_16px_34px_rgba(12,41,24,0.14)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
               >
                 <img
-                  src={leftPoster.image}
-                  alt={leftPoster.imageAlt}
-                  width={540}
-                  height={600}
-                  className="block h-full w-full aspect-[9/10] object-cover group-hover:scale-[1.04] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                  src={rightTopBanner.image}
+                  alt={rightTopBanner.imageAlt}
+                  width={680}
+                  height={340}
+                  className="block w-full aspect-[2/1] object-cover group-hover:scale-[1.04] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
                 />
               </Link>
-            )}
-          </RevealOnScroll>
 
-          {/* Right Stacked Column */}
-          <RevealOnScroll direction="right" delayMs={100} className="md:col-span-7 flex flex-col justify-between gap-4 sm:gap-5">
-            {/* Top Wide Promotional Banner */}
-            <Link
-              href={rightTopBanner.href}
-              className="group block overflow-hidden rounded-2xl border border-[#EAEFEE] shadow-[0_4px_18px_rgba(12,41,24,0.06)] hover:-translate-y-1 hover:shadow-[0_16px_34px_rgba(12,41,24,0.14)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
-            >
-              <img
-                src={rightTopBanner.image}
-                alt={rightTopBanner.imageAlt}
-                width={680}
-                height={340}
-                className="block w-full aspect-[2/1] object-cover group-hover:scale-[1.04] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
-              />
-            </Link>
-
-            {/* Bottom 2 Side-by-Side Compact Promo Cards */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {rightMiniDeals.map((deal) => (
-                <Link
-                  key={deal.id}
-                  href={deal.href}
-                  className="group flex items-center gap-3.5 rounded-2xl border border-[#E7EFEA] bg-white p-3 hover:border-[#04A148]/50 hover:-translate-y-1 hover:shadow-[0_12px_26px_rgba(4,161,72,0.12)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
-                >
-                  <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-[#F6F7F6] border border-[#ECEFED]">
-                    <img
-                      src={deal.image}
-                      alt={deal.imageAlt}
-                      width={160}
-                      height={160}
-                      loading="lazy"
-                      className="h-full w-full object-cover group-hover:scale-110 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
-                    />
-                    <span className="absolute top-1.5 left-1.5 rounded bg-[#E61E2A] px-1.5 py-0.5 text-[10px] font-black text-white shadow-xs">
-                      {deal.priceNote}
-                    </span>
-                  </div>
-                  <div className="min-w-0 flex-1 space-y-1">
-                    <h3 className="text-sm font-extrabold text-[#0C2918] group-hover:text-[#027A36] leading-snug line-clamp-2 transition-colors">
-                      {deal.title}
-                    </h3>
-                    <p className="text-xs text-[#556B5E] leading-relaxed line-clamp-2">
-                      {deal.subtitle}
-                    </p>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </RevealOnScroll>
-        </div>
+              {/* Bottom 2 Side-by-Side Compact Promo Cards */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {rightMiniDeals.map((deal) => (
+                  <Link
+                    key={deal.id}
+                    href={deal.href}
+                    className="group flex items-center gap-3.5 rounded-2xl border border-[#E7EFEA] bg-white p-3 hover:border-[#04A148]/50 hover:-translate-y-1 hover:shadow-[0_12px_26px_rgba(4,161,72,0.12)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                  >
+                    <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-[#F6F7F6] border border-[#ECEFED]">
+                      <img
+                        src={deal.image}
+                        alt={deal.imageAlt}
+                        width={160}
+                        height={160}
+                        loading="lazy"
+                        className="h-full w-full object-cover group-hover:scale-110 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                      />
+                      <span className="absolute top-1.5 left-1.5 rounded bg-[#E61E2A] px-1.5 py-0.5 text-[10px] font-black text-white shadow-xs">
+                        {deal.priceNote}
+                      </span>
+                    </div>
+                    <div className="min-w-0 flex-1 space-y-1">
+                      <h3 className="text-sm font-extrabold text-[#0C2918] group-hover:text-[#027A36] leading-snug line-clamp-2 transition-colors">
+                        {deal.title}
+                      </h3>
+                      <p className="text-xs text-[#556B5E] leading-relaxed line-clamp-2">
+                        {deal.subtitle}
+                      </p>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </RevealOnScroll>
+          </div>
+        )}
       </div>
     </section>
   );

@@ -1,7 +1,12 @@
 import { apiRequest, getApiBaseUrl } from '@/services/apiClient';
 import { RETAIL_ROUTES } from '@/lib/routes';
-import type { HomeBannerSlide } from '@/data/retail/homeShowcase';
-import type { Promotion } from '@/types/retail';
+import type {
+  ActivityBannerSlide,
+  HomeBannerSlide,
+  MemberBentoData,
+  SpecialForYouData,
+} from '@/data/retail/homeShowcase';
+import type { NewsCategory, Promotion, RetailNewsArticle } from '@/types/retail';
 import type {
   CouponItem,
   MissionItem,
@@ -82,6 +87,42 @@ export interface PublicCmsReward {
   branchCodes: string[];
   startAt: string | null;
   endAt: string | null;
+  sortOrder: number;
+}
+
+export type PublicRetailBlockSection =
+  | 'TICKER'
+  | 'WEEKLY_CAMPAIGN'
+  | 'DAILY_DEALS'
+  | 'HOT_DROP'
+  | 'MEMBER_CLUB'
+  | 'ACTIVITY_SLIDE';
+
+export interface PublicCmsRetailBlock {
+  id: string;
+  section: PublicRetailBlockSection;
+  placement: string;
+  badge: string | null;
+  title: string;
+  subtitle: string | null;
+  imageUrl: string | null;
+  linkUrl: string | null;
+  sortOrder: number;
+  startAt: string | null;
+  endAt: string | null;
+}
+
+export interface PublicCmsNewsArticle {
+  id: string;
+  slug: string;
+  title: string;
+  summary: string;
+  content: string | null;
+  category: 'ANNOUNCEMENT' | 'ACTIVITY' | 'COMMUNITY';
+  imageUrl: string;
+  readTimeLabel: string | null;
+  publishedAt: string;
+  isFeatured: boolean;
   sortOrder: number;
 }
 
@@ -194,6 +235,38 @@ export async function fetchPublicRewards(
   if (!getApiBaseUrl()) return [];
   try {
     const data = await apiRequest<PublicCmsReward[]>('/api/cms/rewards', {
+      signal,
+      cache: 'no-store',
+    });
+    return Array.isArray(data)
+      ? data.filter((item) => isSafeCmsUrl(item.imageUrl))
+      : [];
+  } catch {
+    return [];
+  }
+}
+
+export async function fetchPublicRetailBlocks(
+  signal?: AbortSignal,
+): Promise<PublicCmsRetailBlock[]> {
+  if (!getApiBaseUrl()) return [];
+  try {
+    const data = await apiRequest<PublicCmsRetailBlock[]>('/api/cms/retail-blocks', {
+      signal,
+      cache: 'no-store',
+    });
+    return Array.isArray(data) ? data : [];
+  } catch {
+    return [];
+  }
+}
+
+export async function fetchPublicNews(
+  signal?: AbortSignal,
+): Promise<PublicCmsNewsArticle[]> {
+  if (!getApiBaseUrl()) return [];
+  try {
+    const data = await apiRequest<PublicCmsNewsArticle[]>('/api/cms/news', {
       signal,
       cache: 'no-store',
     });
@@ -370,5 +443,148 @@ export function mapCmsRewardToMiniApp(
       'แลกรับสิทธิ์หรือของรางวัลได้ที่จุดบริการลูกค้าทุกสาขา',
     pointsCost: Math.max(0, Number(reward.pointsCost) || 0),
     tag: reward.tag?.trim() || 'สิทธิพิเศษสมาชิก',
+  };
+}
+
+export function resolveCmsLink(linkUrl: string | null | undefined, fallback: string): string {
+  return isSafeCmsUrl(linkUrl) ? linkUrl.trim() : fallback;
+}
+
+export function mergeWeeklyCampaignBlocks(
+  blocks: PublicCmsRetailBlock[],
+  fallback: SpecialForYouData,
+): SpecialForYouData {
+  const weekly = blocks.filter(
+    (b) => b.section === 'WEEKLY_CAMPAIGN' && isSafeCmsUrl(b.imageUrl),
+  );
+  if (weekly.length === 0) return fallback;
+
+  const leftBlock = weekly.find((b) => b.placement === 'LEFT_POSTER');
+  const rightTopBlock = weekly.find((b) => b.placement === 'RIGHT_TOP');
+  const miniBlocks = weekly.filter((b) => b.placement === 'MINI_DEAL').slice(0, 2);
+
+  return {
+    leftPoster: leftBlock && isSafeCmsUrl(leftBlock.imageUrl)
+      ? {
+          id: `cms-block-${leftBlock.id}`,
+          title: leftBlock.title,
+          subtitle: leftBlock.subtitle?.trim() || '',
+          image: leftBlock.imageUrl,
+          imageAlt: leftBlock.subtitle
+            ? `${leftBlock.title} — ${leftBlock.subtitle}`
+            : leftBlock.title,
+          href: resolveCmsLink(leftBlock.linkUrl, fallback.leftPoster.href),
+          isDemo: false,
+        }
+      : fallback.leftPoster,
+    rightTopBanner: rightTopBlock && isSafeCmsUrl(rightTopBlock.imageUrl)
+      ? {
+          id: `cms-block-${rightTopBlock.id}`,
+          title: rightTopBlock.title,
+          subtitle: rightTopBlock.subtitle?.trim() || '',
+          image: rightTopBlock.imageUrl,
+          imageAlt: rightTopBlock.subtitle
+            ? `${rightTopBlock.title} — ${rightTopBlock.subtitle}`
+            : rightTopBlock.title,
+          href: resolveCmsLink(rightTopBlock.linkUrl, fallback.rightTopBanner.href),
+          isDemo: false,
+        }
+      : fallback.rightTopBanner,
+    rightMiniDeals:
+      miniBlocks.length > 0
+        ? miniBlocks.map((b, idx) => ({
+            id: `cms-block-${b.id}`,
+            title: b.title,
+            subtitle: b.subtitle?.trim() || 'ราคาพิเศษเฉพาะช่วงแคมเปญ',
+            priceNote: b.badge?.trim() || 'พิเศษ',
+            image: b.imageUrl as string,
+            imageAlt: b.title,
+            href: resolveCmsLink(
+              b.linkUrl,
+              fallback.rightMiniDeals[idx]?.href ?? RETAIL_ROUTES.PROMOTIONS,
+            ),
+            isDemo: false,
+          }))
+        : fallback.rightMiniDeals,
+  };
+}
+
+export function mergeMemberClubBlocks(
+  blocks: PublicCmsRetailBlock[],
+  fallback: MemberBentoData,
+): MemberBentoData {
+  const club = blocks.filter(
+    (b) => b.section === 'MEMBER_CLUB' && isSafeCmsUrl(b.imageUrl),
+  );
+  if (club.length === 0) return fallback;
+
+  const leftMainBlock = club.find((b) => b.placement === 'LEFT_MAIN');
+  const rightTopBlock = club.find((b) => b.placement === 'RIGHT_TOP');
+  const rightBottomBlock = club.find((b) => b.placement === 'RIGHT_BOTTOM');
+
+  const toSlot = (
+    block: PublicCmsRetailBlock | undefined,
+    fb: MemberBentoData['leftMain'],
+  ): MemberBentoData['leftMain'] =>
+    block && isSafeCmsUrl(block.imageUrl)
+      ? {
+          title: block.title,
+          subtitle: block.subtitle?.trim() || fb.subtitle,
+          image: block.imageUrl,
+          imageAlt: block.title,
+          href: resolveCmsLink(block.linkUrl, fb.href),
+        }
+      : fb;
+
+  return {
+    leftMain: toSlot(leftMainBlock, fallback.leftMain),
+    rightTop: toSlot(rightTopBlock, fallback.rightTop),
+    rightBottom: toSlot(rightBottomBlock, fallback.rightBottom),
+  };
+}
+
+export function mapActivitySlideBlocks(
+  blocks: PublicCmsRetailBlock[],
+): ActivityBannerSlide[] {
+  return blocks
+    .filter((b) => b.section === 'ACTIVITY_SLIDE' && isSafeCmsUrl(b.imageUrl))
+    .map((b) => ({
+      id: `cms-activity-${b.id}`,
+      title: b.title,
+      image: b.imageUrl as string,
+      imageAlt: b.subtitle ? `${b.title} — ${b.subtitle}` : b.title,
+      href: resolveCmsLink(b.linkUrl, RETAIL_ROUTES.NEWS),
+      isDemo: false,
+    }));
+}
+
+export function mapCmsNewsToRetail(item: PublicCmsNewsArticle): RetailNewsArticle {
+  const categoryMap: Record<
+    PublicCmsNewsArticle['category'],
+    { category: Exclude<NewsCategory, 'all'>; label: string }
+  > = {
+    ANNOUNCEMENT: { category: 'announcement', label: 'ข่าวประชาสัมพันธ์' },
+    ACTIVITY: { category: 'activity', label: 'กิจกรรมหน้าร้าน' },
+    COMMUNITY: { category: 'community', label: 'เพื่อชุมชน' },
+  };
+
+  const mappedCat = categoryMap[item.category] ?? categoryMap.ANNOUNCEMENT;
+  const isoDate = item.publishedAt ? item.publishedAt.slice(0, 10) : '';
+  const publishedLabel = formatThaiShortDate(item.publishedAt) ?? 'ล่าสุด';
+
+  return {
+    id: `cms-news-${item.id}`,
+    slug: item.slug,
+    title: item.title,
+    summary: item.summary,
+    publishedAt: isoDate,
+    publishedLabel,
+    category: mappedCat.category,
+    categoryLabel: mappedCat.label,
+    image: item.imageUrl,
+    imageAlt: item.title,
+    featured: item.isFeatured,
+    readTimeLabel: item.readTimeLabel?.trim() || 'อ่าน 2 นาที',
+    isDemo: false,
   };
 }

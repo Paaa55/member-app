@@ -1,12 +1,43 @@
 /* eslint-disable @next/next/no-img-element */
+'use client';
+
+import { useMemo } from 'react';
 import Link from 'next/link';
 import { DAILY_AND_HOT_DEALS } from '@/data/retail/homeShowcase';
 import { RETAIL_ROUTES } from '@/lib/routes';
 import { IconChevronRight } from '@/components/ui/Icons';
 import RevealOnScroll from '@/components/retail/RevealOnScroll';
+import { useRetailHomeCms } from '@/features/retail/home/RetailHomeCmsProvider';
+import { resolveCmsLink } from '@/services/cmsApi';
 
 export default function DailyAndHotDealsSection() {
-  const { daily, hotDrop } = DAILY_AND_HOT_DEALS;
+  const { blocks, isLoading } = useRetailHomeCms();
+
+  const { daily, hotDrop } = useMemo(() => {
+    const dailyBlock = blocks.find((b) => b.section === 'DAILY_DEALS' && b.imageUrl);
+    const hotDropBlock = blocks.find((b) => b.section === 'HOT_DROP' && b.imageUrl);
+
+    return {
+      daily: dailyBlock?.imageUrl
+        ? {
+            title: dailyBlock.title,
+            subtitle: dailyBlock.subtitle?.trim() || DAILY_AND_HOT_DEALS.daily.subtitle,
+            image: dailyBlock.imageUrl,
+            imageAlt: dailyBlock.title,
+            href: resolveCmsLink(dailyBlock.linkUrl, RETAIL_ROUTES.PROMOTIONS),
+          }
+        : DAILY_AND_HOT_DEALS.daily,
+      hotDrop: hotDropBlock?.imageUrl
+        ? {
+            title: hotDropBlock.title,
+            subtitle: hotDropBlock.subtitle?.trim() || DAILY_AND_HOT_DEALS.hotDrop.subtitle,
+            image: hotDropBlock.imageUrl,
+            imageAlt: hotDropBlock.title,
+            href: resolveCmsLink(hotDropBlock.linkUrl, RETAIL_ROUTES.PROMOTIONS),
+          }
+        : DAILY_AND_HOT_DEALS.hotDrop,
+    };
+  }, [blocks]);
 
   return (
     <section
@@ -37,24 +68,34 @@ export default function DailyAndHotDealsSection() {
                 </Link>
               </div>
 
-              <Link href={daily.href} className="group block space-y-3">
-                <div className="overflow-hidden rounded-2xl border border-[#EAEFEE] shadow-[0_4px_16px_rgba(12,41,24,0.06)]">
-                  <img
-                    src={daily.image}
-                    alt={daily.imageAlt}
-                    width={640}
-                    height={300}
-                    loading="lazy"
-                    className="block w-full aspect-[640/300] object-cover group-hover:scale-[1.05] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
-                  />
+              {isLoading ? (
+                <div aria-hidden="true" className="space-y-3">
+                  <div className="w-full aspect-[640/300] rounded-2xl border border-[#EAEFEE] tj-skeleton" />
+                  <div className="space-y-1.5">
+                    <div className="h-5 w-4/5 rounded-md tj-skeleton" />
+                    <div className="h-3.5 w-3/5 rounded-md tj-skeleton" />
+                  </div>
                 </div>
-                <div className="space-y-0.5">
-                  <h3 className="text-sm sm:text-base font-extrabold text-[#0C2918] group-hover:text-[#027A36] transition">
-                    {daily.title}
-                  </h3>
-                  <p className="text-xs text-[#617569]">{daily.subtitle}</p>
-                </div>
-              </Link>
+              ) : (
+                <Link href={daily.href} className="group block space-y-3">
+                  <div className="overflow-hidden rounded-2xl border border-[#EAEFEE] shadow-[0_4px_16px_rgba(12,41,24,0.06)]">
+                    <img
+                      src={daily.image}
+                      alt={daily.imageAlt}
+                      width={640}
+                      height={300}
+                      loading="lazy"
+                      className="block w-full aspect-[640/300] object-cover group-hover:scale-[1.05] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                    />
+                  </div>
+                  <div className="space-y-0.5">
+                    <h3 className="text-sm sm:text-base font-extrabold text-[#0C2918] group-hover:text-[#027A36] transition">
+                      {daily.title}
+                    </h3>
+                    <p className="text-xs text-[#617569]">{daily.subtitle}</p>
+                  </div>
+                </Link>
+              )}
             </div>
           </RevealOnScroll>
 
@@ -79,24 +120,34 @@ export default function DailyAndHotDealsSection() {
                 </Link>
               </div>
 
-              <Link href={hotDrop.href} className="group block space-y-3">
-                <div className="overflow-hidden rounded-2xl border border-[#F3DCDE] shadow-[0_4px_16px_rgba(230,30,42,0.08)]">
-                  <img
-                    src={hotDrop.image}
-                    alt={hotDrop.imageAlt}
-                    width={640}
-                    height={300}
-                    loading="lazy"
-                    className="block w-full aspect-[640/300] object-cover group-hover:scale-[1.05] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
-                  />
+              {isLoading ? (
+                <div aria-hidden="true" className="space-y-3">
+                  <div className="w-full aspect-[640/300] rounded-2xl border border-[#F3DCDE] tj-skeleton" />
+                  <div className="space-y-1.5">
+                    <div className="h-5 w-4/5 rounded-md tj-skeleton" />
+                    <div className="h-3.5 w-3/5 rounded-md tj-skeleton" />
+                  </div>
                 </div>
-                <div className="space-y-0.5">
-                  <h3 className="text-sm sm:text-base font-extrabold text-[#0C2918] group-hover:text-[#E61E2A] transition">
-                    {hotDrop.title}
-                  </h3>
-                  <p className="text-xs text-[#617569]">{hotDrop.subtitle}</p>
-                </div>
-              </Link>
+              ) : (
+                <Link href={hotDrop.href} className="group block space-y-3">
+                  <div className="overflow-hidden rounded-2xl border border-[#F3DCDE] shadow-[0_4px_16px_rgba(230,30,42,0.08)]">
+                    <img
+                      src={hotDrop.image}
+                      alt={hotDrop.imageAlt}
+                      width={640}
+                      height={300}
+                      loading="lazy"
+                      className="block w-full aspect-[640/300] object-cover group-hover:scale-[1.05] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                    />
+                  </div>
+                  <div className="space-y-0.5">
+                    <h3 className="text-sm sm:text-base font-extrabold text-[#0C2918] group-hover:text-[#E61E2A] transition">
+                      {hotDrop.title}
+                    </h3>
+                    <p className="text-xs text-[#617569]">{hotDrop.subtitle}</p>
+                  </div>
+                </Link>
+              )}
             </div>
           </RevealOnScroll>
         </div>

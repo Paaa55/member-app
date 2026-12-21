@@ -1,16 +1,26 @@
 /* eslint-disable @next/next/no-img-element */
+'use client';
+
+import { useMemo } from 'react';
 import { MemberBentoData } from '@/data/retail/homeShowcase';
 import { MINIAPP_ROUTES } from '@/lib/routes';
 import { IconChevronRight, IconCrown } from '@/components/ui/Icons';
 import LineAddFriendQrCard from '@/components/retail/LineAddFriendQrCard';
 import RevealOnScroll from '@/components/retail/RevealOnScroll';
+import { useRetailHomeCms } from '@/features/retail/home/RetailHomeCmsProvider';
+import { mergeMemberClubBlocks } from '@/services/cmsApi';
 
 interface TjMemberShowcaseSectionProps {
   data: MemberBentoData;
 }
 
 export default function TjMemberShowcaseSection({ data }: TjMemberShowcaseSectionProps) {
-  const { leftMain, rightTop, rightBottom } = data;
+  const { blocks, isLoading } = useRetailHomeCms();
+  const activeData = useMemo(
+    () => mergeMemberClubBlocks(blocks, data),
+    [blocks, data],
+  );
+  const { leftMain, rightTop, rightBottom } = activeData;
 
   return (
     <section
@@ -57,79 +67,105 @@ export default function TjMemberShowcaseSection({ data }: TjMemberShowcaseSectio
         </RevealOnScroll>
 
         {/* Asymmetric VIP Bento: 1 Tall Square Left + 2 Stacked Wide Banners Right */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
-          {/* Left Main TJ Member Poster */}
-          <RevealOnScroll direction="left" className="md:col-span-6">
-            <a
-              href={leftMain.href}
-              className="group block rounded-2xl bg-white/8 border border-white/15 p-3 hover:bg-white/12 hover:-translate-y-1 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] space-y-3"
-            >
-              <div className="overflow-hidden rounded-xl shadow-[0_10px_28px_rgba(0,0,0,0.3)]">
-                <img
-                  src={leftMain.image}
-                  alt={leftMain.imageAlt}
-                  width={540}
-                  height={540}
-                  loading="lazy"
-                  className="block w-full aspect-square object-cover group-hover:scale-[1.04] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
-                />
+        {isLoading ? (
+          <div aria-hidden="true" className="grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
+            <div className="md:col-span-6 rounded-2xl bg-white/8 border border-white/15 p-3 space-y-3">
+              <div className="w-full aspect-square rounded-xl bg-white/15 animate-pulse" />
+              <div className="px-1 space-y-1.5">
+                <div className="h-5 w-3/4 rounded-md bg-white/15 animate-pulse" />
+                <div className="h-3.5 w-2/3 rounded-md bg-white/10 animate-pulse" />
               </div>
-              <div className="px-1 space-y-0.5">
-                <h3 className="text-sm sm:text-base font-extrabold text-white group-hover:text-[#FFF08A] transition">
-                  {leftMain.title}
-                </h3>
-                <p className="text-xs text-emerald-100/80">{leftMain.subtitle}</p>
-              </div>
-            </a>
-          </RevealOnScroll>
+            </div>
+            <div className="md:col-span-6 flex flex-col gap-5">
+              {[0, 1].map((idx) => (
+                <div
+                  key={idx}
+                  className="rounded-2xl bg-white/8 border border-white/15 p-3 space-y-2.5"
+                >
+                  <div className="w-full aspect-[640/300] rounded-xl bg-white/15 animate-pulse" />
+                  <div className="px-1 space-y-1.5">
+                    <div className="h-4 w-3/4 rounded-md bg-white/15 animate-pulse" />
+                    <div className="h-3.5 w-2/3 rounded-md bg-white/10 animate-pulse" />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
+            {/* Left Main TJ Member Poster */}
+            <RevealOnScroll direction="left" className="md:col-span-6">
+              <a
+                href={leftMain.href}
+                className="group block rounded-2xl bg-white/8 border border-white/15 p-3 hover:bg-white/12 hover:-translate-y-1 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] space-y-3"
+              >
+                <div className="overflow-hidden rounded-xl shadow-[0_10px_28px_rgba(0,0,0,0.3)]">
+                  <img
+                    src={leftMain.image}
+                    alt={leftMain.imageAlt}
+                    width={540}
+                    height={540}
+                    loading="lazy"
+                    className="block w-full aspect-square object-cover group-hover:scale-[1.04] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                  />
+                </div>
+                <div className="px-1 space-y-0.5">
+                  <h3 className="text-sm sm:text-base font-extrabold text-white group-hover:text-[#FFF08A] transition">
+                    {leftMain.title}
+                  </h3>
+                  <p className="text-xs text-emerald-100/80">{leftMain.subtitle}</p>
+                </div>
+              </a>
+            </RevealOnScroll>
 
-          {/* Right 2 Stacked Member Perk Banners */}
-          <RevealOnScroll direction="right" delayMs={100} className="md:col-span-6 flex flex-col gap-5">
-            <a
-              href={rightTop.href}
-              className="group block rounded-2xl bg-white/8 border border-white/15 p-3 hover:bg-white/12 hover:-translate-y-1 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] space-y-2.5"
-            >
-              <div className="overflow-hidden rounded-xl shadow-[0_8px_24px_rgba(0,0,0,0.25)]">
-                <img
-                  src={rightTop.image}
-                  alt={rightTop.imageAlt}
-                  width={640}
-                  height={340}
-                  loading="lazy"
-                  className="block w-full aspect-[640/300] object-cover group-hover:scale-[1.04] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
-                />
-              </div>
-              <div className="px-1 space-y-0.5">
-                <h3 className="text-sm font-extrabold text-white group-hover:text-[#FFF08A] transition">
-                  {rightTop.title}
-                </h3>
-                <p className="text-xs text-emerald-100/80">{rightTop.subtitle}</p>
-              </div>
-            </a>
+            {/* Right 2 Stacked Member Perk Banners */}
+            <RevealOnScroll direction="right" delayMs={100} className="md:col-span-6 flex flex-col gap-5">
+              <a
+                href={rightTop.href}
+                className="group block rounded-2xl bg-white/8 border border-white/15 p-3 hover:bg-white/12 hover:-translate-y-1 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] space-y-2.5"
+              >
+                <div className="overflow-hidden rounded-xl shadow-[0_8px_24px_rgba(0,0,0,0.25)]">
+                  <img
+                    src={rightTop.image}
+                    alt={rightTop.imageAlt}
+                    width={640}
+                    height={340}
+                    loading="lazy"
+                    className="block w-full aspect-[640/300] object-cover group-hover:scale-[1.04] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                  />
+                </div>
+                <div className="px-1 space-y-0.5">
+                  <h3 className="text-sm font-extrabold text-white group-hover:text-[#FFF08A] transition">
+                    {rightTop.title}
+                  </h3>
+                  <p className="text-xs text-emerald-100/80">{rightTop.subtitle}</p>
+                </div>
+              </a>
 
-            <a
-              href={rightBottom.href}
-              className="group block rounded-2xl bg-white/8 border border-white/15 p-3 hover:bg-white/12 hover:-translate-y-1 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] space-y-2.5"
-            >
-              <div className="overflow-hidden rounded-xl shadow-[0_8px_24px_rgba(0,0,0,0.25)]">
-                <img
-                  src={rightBottom.image}
-                  alt={rightBottom.imageAlt}
-                  width={640}
-                  height={340}
-                  loading="lazy"
-                  className="block w-full aspect-[640/300] object-cover group-hover:scale-[1.04] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
-                />
-              </div>
-              <div className="px-1 space-y-0.5">
-                <h3 className="text-sm font-extrabold text-white group-hover:text-[#FFF08A] transition">
-                  {rightBottom.title}
-                </h3>
-                <p className="text-xs text-emerald-100/80">{rightBottom.subtitle}</p>
-              </div>
-            </a>
-          </RevealOnScroll>
-        </div>
+              <a
+                href={rightBottom.href}
+                className="group block rounded-2xl bg-white/8 border border-white/15 p-3 hover:bg-white/12 hover:-translate-y-1 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] space-y-2.5"
+              >
+                <div className="overflow-hidden rounded-xl shadow-[0_8px_24px_rgba(0,0,0,0.25)]">
+                  <img
+                    src={rightBottom.image}
+                    alt={rightBottom.imageAlt}
+                    width={640}
+                    height={340}
+                    loading="lazy"
+                    className="block w-full aspect-[640/300] object-cover group-hover:scale-[1.04] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                  />
+                </div>
+                <div className="px-1 space-y-0.5">
+                  <h3 className="text-sm font-extrabold text-white group-hover:text-[#FFF08A] transition">
+                    {rightBottom.title}
+                  </h3>
+                  <p className="text-xs text-emerald-100/80">{rightBottom.subtitle}</p>
+                </div>
+              </a>
+            </RevealOnScroll>
+          </div>
+        )}
 
         {/* Scannable Mock LINE Add Friend QR Strip */}
         <RevealOnScroll direction="up" delayMs={140}>

@@ -1,9 +1,11 @@
 'use client';
 
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { MINIAPP_ROUTES, RETAIL_ROUTES } from '@/lib/routes';
 import { TUENJAI_COMPANY_INFO } from '@/data/retail/company';
+import { useRetailHomeCms } from '@/features/retail/home/RetailHomeCmsProvider';
+import { resolveCmsLink } from '@/services/cmsApi';
 
 interface TickerItem {
   id: string;
@@ -43,6 +45,22 @@ const TICKER_ITEMS: TickerItem[] = [
 
 export default function PromoTickerBar() {
   const [isPaused, setIsPaused] = useState(false);
+  const { blocks, isLoading } = useRetailHomeCms();
+
+  const items = useMemo<TickerItem[]>(() => {
+    const liveTickers = blocks.filter((b) => b.section === 'TICKER');
+    if (liveTickers.length === 0) return TICKER_ITEMS;
+    return liveTickers.map((b) => {
+      const href = resolveCmsLink(b.linkUrl, RETAIL_ROUTES.PROMOTIONS);
+      return {
+        id: `cms-ticker-${b.id}`,
+        badge: b.badge?.trim() || 'DEAL',
+        text: b.title,
+        href,
+        isMiniApp: href.startsWith('/miniapp'),
+      };
+    });
+  }, [blocks]);
 
   return (
     <div
@@ -61,48 +79,56 @@ export default function PromoTickerBar() {
 
         {/* Scrolling Marquee Content */}
         <div className="flex-1 overflow-hidden py-2">
-          <div className="tj-marquee-track" data-paused={isPaused ? 'true' : 'false'}>
-            {[0, 1].map((dupIndex) => (
-              <div
-                key={dupIndex}
-                aria-hidden={dupIndex === 1 ? true : undefined}
-                className="flex items-center gap-8 px-4 shrink-0"
-              >
-                {TICKER_ITEMS.map((item) => {
-                  const content = (
-                    <span className="inline-flex items-center gap-2 text-xs font-semibold text-emerald-50 hover:text-[#FFF08A] transition whitespace-nowrap">
-                      <span className="rounded bg-[#FFF08A] px-1.5 py-0.5 text-[10px] font-black text-[#062E18]">
-                        {item.badge}
+          {isLoading ? (
+            <div aria-hidden="true" className="flex items-center gap-8 px-4 h-[20px]">
+              <div className="h-3.5 w-64 rounded-full bg-white/15 animate-pulse shrink-0" />
+              <div className="h-3.5 w-52 rounded-full bg-white/10 animate-pulse shrink-0 hidden sm:block" />
+              <div className="h-3.5 w-60 rounded-full bg-white/15 animate-pulse shrink-0 hidden md:block" />
+            </div>
+          ) : (
+            <div className="tj-marquee-track" data-paused={isPaused ? 'true' : 'false'}>
+              {[0, 1].map((dupIndex) => (
+                <div
+                  key={dupIndex}
+                  aria-hidden={dupIndex === 1 ? true : undefined}
+                  className="flex items-center gap-8 px-4 shrink-0"
+                >
+                  {items.map((item) => {
+                    const content = (
+                      <span className="inline-flex items-center gap-2 text-xs font-semibold text-emerald-50 hover:text-[#FFF08A] transition whitespace-nowrap">
+                        <span className="rounded bg-[#FFF08A] px-1.5 py-0.5 text-[10px] font-black text-[#062E18]">
+                          {item.badge}
+                        </span>
+                        <span>{item.text}</span>
                       </span>
-                      <span>{item.text}</span>
-                    </span>
-                  );
+                    );
 
-                  if (item.isMiniApp) {
+                    if (item.isMiniApp) {
+                      return (
+                        <a
+                          key={`${dupIndex}-${item.id}`}
+                          href={item.href}
+                          tabIndex={dupIndex === 1 ? -1 : undefined}
+                        >
+                          {content}
+                        </a>
+                      );
+                    }
+
                     return (
-                      <a
+                      <Link
                         key={`${dupIndex}-${item.id}`}
                         href={item.href}
                         tabIndex={dupIndex === 1 ? -1 : undefined}
                       >
                         {content}
-                      </a>
+                      </Link>
                     );
-                  }
-
-                  return (
-                    <Link
-                      key={`${dupIndex}-${item.id}`}
-                      href={item.href}
-                      tabIndex={dupIndex === 1 ? -1 : undefined}
-                    >
-                      {content}
-                    </Link>
-                  );
-                })}
-              </div>
-            ))}
-          </div>
+                  })}
+                </div>
+              ))}
+            </div>
+          )}
         </div>
 
         {/* WCAG 2.2.2 Accessible Pause/Play Control */}
