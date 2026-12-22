@@ -2,8 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
-import { MINIAPP_ROUTES, RETAIL_ROUTES } from '@/lib/routes';
-import { TUENJAI_COMPANY_INFO } from '@/data/retail/company';
+import { RETAIL_ROUTES } from '@/lib/routes';
 import { useRetailHomeCms } from '@/features/retail/home/RetailHomeCmsProvider';
 import { resolveCmsLink } from '@/services/cmsApi';
 
@@ -15,41 +14,12 @@ interface TickerItem {
   isMiniApp?: boolean;
 }
 
-const TICKER_ITEMS: TickerItem[] = [
-  {
-    id: 't1',
-    badge: 'NEW',
-    text: 'แคตตาล็อกสินค้าเตือนใจหลากหลายราคา เริ่มต้น ฿20 คลิกดูรายละเอียดได้ทันที',
-    href: RETAIL_ROUTES.PRODUCTS,
-  },
-  {
-    id: 't2',
-    badge: 'MEMBER',
-    text: 'สมาชิก TJ Member ช้อปครบ 25 บาท รับ 1 แต้ม พร้อมคูปองส่วนลดพิเศษ',
-    href: MINIAPP_ROUTES.ENTRY,
-    isMiniApp: true,
-  },
-  {
-    id: 't3',
-    badge: 'WEEKLY DEAL',
-    text: 'ช้อปประหยัดคู่บ้าน & ดีลหั่นราคาประจำสัปดาห์ อัปเดตทุกสาขาเตือนใจ',
-    href: RETAIL_ROUTES.PROMOTIONS,
-  },
-  {
-    id: 't4',
-    badge: 'BRANCH',
-    text: `ครอบคลุม ${TUENJAI_COMPANY_INFO.branchCount} สาขา ทั่ว ${TUENJAI_COMPANY_INFO.provinces.length} จังหวัดภาคใต้ ครบดี ถูกดี คู่ชุมชน`,
-    href: RETAIL_ROUTES.BRANCHES,
-  },
-];
-
 export default function PromoTickerBar() {
   const [isPaused, setIsPaused] = useState(false);
   const { blocks, isLoading } = useRetailHomeCms();
 
   const items = useMemo<TickerItem[]>(() => {
     const liveTickers = blocks.filter((b) => b.section === 'TICKER');
-    if (liveTickers.length === 0) return TICKER_ITEMS;
     return liveTickers.map((b) => {
       const href = resolveCmsLink(b.linkUrl, RETAIL_ROUTES.PROMOTIONS);
       return {
@@ -61,6 +31,8 @@ export default function PromoTickerBar() {
       };
     });
   }, [blocks]);
+
+  if (!isLoading && items.length === 0) return null;
 
   return (
     <div

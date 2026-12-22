@@ -9,12 +9,6 @@ import NewTryProductsSection from '@/features/retail/home/NewTryProductsSection'
 import DailyAndHotDealsSection from '@/features/retail/home/DailyAndHotDealsSection';
 import TjMemberShowcaseSection from '@/features/retail/home/TjMemberShowcaseSection';
 import ActivityBannerSection from '@/features/retail/home/ActivityBannerSection';
-import {
-  ACTIVITY_BANNER_SLIDES,
-  HOME_FULL_HERO_SLIDES,
-  SPECIAL_FOR_YOU_DATA,
-  TJ_MEMBER_BENTO,
-} from '@/data/retail/homeShowcase';
 import { CATALOG_20_PRODUCTS } from '@/data/retail/products20Catalog';
 
 export const metadata: Metadata = {
@@ -26,39 +20,41 @@ export const metadata: Metadata = {
 /**
  * Flagship Modern Thai Retail Homepage (`/`).
  *
- * Rich alternating section cadence with animated hero & activity carousels,
- * live promo ticker, quick category dock, clickable mixed-price catalog showcase,
- * and deep-emerald TJ Member VIP showcase — isolated from LiffProvider.
+ * All non-product editorial & campaign zones load live CMS data from member-api
+ * via RetailHomeCmsProvider / FullBleedHero with zero default mock fallbacks.
  */
 export default function RetailHomePage() {
   return (
     <RetailHomeCmsProvider>
       <main id="top" className="flex-1 bg-white">
+        <h1 className="sr-only">
+          เตือนใจพาณิชย์ · ครบดี ถูกดี คู่ชุมชน โปรโมชั่น สินค้าแนะนำ กิจกรรม และสมาชิก TJ Member
+        </h1>
         <LegacyLiffBridge />
 
-        {/* 1. Animated Full-Bleed Main Campaign Hero */}
-        <FullBleedHero slides={HOME_FULL_HERO_SLIDES} />
+        {/* 1. Animated Full-Bleed Main Campaign Hero (CMS: banners / HERO) */}
+        <FullBleedHero />
 
-        {/* 2. Live Retail Promo Ticker (with accessible Pause/Play control) */}
+        {/* 2. Live Retail Promo Ticker (CMS: retail-blocks / TICKER) */}
         <PromoTickerBar />
 
         {/* 3. Quick Category & Shopping Shortcut Dock */}
         <QuickCategoryDock />
 
-        {/* 4. พิเศษสำหรับคุณ (Asymmetric Poster Bento on Emerald Mist) */}
-        <SpecialForYouSection data={SPECIAL_FOR_YOU_DATA} />
+        {/* 4. แคมเปญเด่น ประจำสัปดาห์ (CMS: retail-blocks / WEEKLY_CAMPAIGN) */}
+        <SpecialForYouSection />
 
-        {/* 5. มีอะไรใหม่ อยากให้ลอง (Clickable Mixed-Price Products -> /products/[slug]) */}
+        {/* 5. มีอะไรใหม่ อยากให้ลอง (Product Catalog - kept intact) */}
         <NewTryProductsSection products={CATALOG_20_PRODUCTS.slice(0, 12)} />
 
-        {/* 6. โปรดีๆ มีให้ทุกวัน + ลดอย่างแรง (Dual Tinted Promo Panels) */}
+        {/* 6. ช้อปประหยัดคู่บ้าน + ดีลหั่นราคา (CMS: retail-blocks / DAILY_DEALS & HOT_DROP) */}
         <DailyAndHotDealsSection />
 
-        {/* 7. สมาชิก TJ Member (Deep Emerald VIP Showcase -> /miniapp) */}
-        <TjMemberShowcaseSection data={TJ_MEMBER_BENTO} />
+        {/* 7. สิทธิพิเศษ คลับสมาชิก TJ Member (CMS: retail-blocks / MEMBER_CLUB) */}
+        <TjMemberShowcaseSection />
 
-        {/* 8. กิจกรรม (Animated Multi-Slide Community Activity Carousel) */}
-        <ActivityBannerSection slides={ACTIVITY_BANNER_SLIDES} />
+        {/* 8. กิจกรรมเพื่อชุมชน (CMS: retail-blocks / ACTIVITY_SLIDE) */}
+        <ActivityBannerSection />
       </main>
     </RetailHomeCmsProvider>
   );

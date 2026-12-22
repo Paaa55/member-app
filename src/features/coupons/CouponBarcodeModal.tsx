@@ -76,14 +76,16 @@ export default function CouponBarcodeModal({ coupon, onClose }: CouponBarcodeMod
       {/* Scrollable Middle Content */}
       <div className="flex-1 overflow-y-auto overscroll-contain">
         <div className="max-w-md mx-auto px-4 py-4 space-y-3.5">
-          {/* Crisp Coupon Artwork Card */}
-          <div className="overflow-hidden rounded-[20px] tj-surface-shadow">
-            <img
-              src={coupon.image}
-              alt={coupon.title}
-              className="block w-full aspect-[640/240] object-cover"
-            />
-          </div>
+          {/* Crisp Coupon Artwork Card (only when image is uploaded) */}
+          {coupon.image && (
+            <div className="overflow-hidden rounded-[20px] tj-surface-shadow">
+              <img
+                src={coupon.image}
+                alt={coupon.title}
+                className="block w-full aspect-[640/240] object-cover"
+              />
+            </div>
+          )}
 
           {/* Digital Coupon Barcode Pass Card */}
           <div className="relative rounded-[20px] bg-white tj-surface-shadow border border-[#04A148]/15 overflow-hidden">

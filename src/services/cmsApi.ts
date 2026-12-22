@@ -373,16 +373,11 @@ export function mapCmsCouponToMiniApp(coupon: PublicCmsCoupon): CouponItem {
       ? `เมื่อช้อปครบ ${Number(coupon.minSpend).toLocaleString()} บาท`
       : 'ไม่มีขั้นต่ำในการซื้อ';
 
-  const defaultImage =
-    coupon.triggerType === 'BIRTHDAY'
-      ? '/images/coupons/coupon-birthday.svg'
-      : '/images/coupons/coupon-50.svg';
-
   const scannableCode = coupon.posPromoCode || coupon.code;
 
   return {
     id: `cms-coupon-${coupon.id}`,
-    image: isSafeCmsUrl(coupon.imageUrl) ? coupon.imageUrl : defaultImage,
+    image: isSafeCmsUrl(coupon.imageUrl) ? coupon.imageUrl : '',
     title: coupon.title,
     desc: `${discountLabel} · ${minSpendText}`,
     exp: coupon.endAt ? `หมดอายุ ${formatThaiShortDate(coupon.endAt)}` : 'ใช้ได้ตลอดแคมเปญ',
@@ -450,96 +445,97 @@ export function resolveCmsLink(linkUrl: string | null | undefined, fallback: str
   return isSafeCmsUrl(linkUrl) ? linkUrl.trim() : fallback;
 }
 
-export function mergeWeeklyCampaignBlocks(
+export interface LiveWeeklyCampaignSlots {
+  leftPoster: SpecialForYouData['leftPoster'] | null;
+  rightTopBanner: SpecialForYouData['rightTopBanner'] | null;
+  rightMiniDeals: SpecialForYouData['rightMiniDeals'];
+}
+
+export function extractWeeklyCampaignBlocks(
   blocks: PublicCmsRetailBlock[],
-  fallback: SpecialForYouData,
-): SpecialForYouData {
+): LiveWeeklyCampaignSlots {
   const weekly = blocks.filter(
     (b) => b.section === 'WEEKLY_CAMPAIGN' && isSafeCmsUrl(b.imageUrl),
   );
-  if (weekly.length === 0) return fallback;
-
   const leftBlock = weekly.find((b) => b.placement === 'LEFT_POSTER');
   const rightTopBlock = weekly.find((b) => b.placement === 'RIGHT_TOP');
   const miniBlocks = weekly.filter((b) => b.placement === 'MINI_DEAL').slice(0, 2);
 
   return {
-    leftPoster: leftBlock && isSafeCmsUrl(leftBlock.imageUrl)
-      ? {
-          id: `cms-block-${leftBlock.id}`,
-          title: leftBlock.title,
-          subtitle: leftBlock.subtitle?.trim() || '',
-          image: leftBlock.imageUrl,
-          imageAlt: leftBlock.subtitle
-            ? `${leftBlock.title} — ${leftBlock.subtitle}`
-            : leftBlock.title,
-          href: resolveCmsLink(leftBlock.linkUrl, fallback.leftPoster.href),
-          isDemo: false,
-        }
-      : fallback.leftPoster,
-    rightTopBanner: rightTopBlock && isSafeCmsUrl(rightTopBlock.imageUrl)
-      ? {
-          id: `cms-block-${rightTopBlock.id}`,
-          title: rightTopBlock.title,
-          subtitle: rightTopBlock.subtitle?.trim() || '',
-          image: rightTopBlock.imageUrl,
-          imageAlt: rightTopBlock.subtitle
-            ? `${rightTopBlock.title} — ${rightTopBlock.subtitle}`
-            : rightTopBlock.title,
-          href: resolveCmsLink(rightTopBlock.linkUrl, fallback.rightTopBanner.href),
-          isDemo: false,
-        }
-      : fallback.rightTopBanner,
-    rightMiniDeals:
-      miniBlocks.length > 0
-        ? miniBlocks.map((b, idx) => ({
-            id: `cms-block-${b.id}`,
-            title: b.title,
-            subtitle: b.subtitle?.trim() || 'ราคาพิเศษเฉพาะช่วงแคมเปญ',
-            priceNote: b.badge?.trim() || 'พิเศษ',
-            image: b.imageUrl as string,
-            imageAlt: b.title,
-            href: resolveCmsLink(
-              b.linkUrl,
-              fallback.rightMiniDeals[idx]?.href ?? RETAIL_ROUTES.PROMOTIONS,
-            ),
+    leftPoster:
+      leftBlock && isSafeCmsUrl(leftBlock.imageUrl)
+        ? {
+            id: `cms-block-${leftBlock.id}`,
+            title: leftBlock.title,
+            subtitle: leftBlock.subtitle?.trim() || '',
+            image: leftBlock.imageUrl,
+            imageAlt: leftBlock.subtitle
+              ? `${leftBlock.title} — ${leftBlock.subtitle}`
+              : leftBlock.title,
+            href: resolveCmsLink(leftBlock.linkUrl, RETAIL_ROUTES.PROMOTIONS),
             isDemo: false,
-          }))
-        : fallback.rightMiniDeals,
+          }
+        : null,
+    rightTopBanner:
+      rightTopBlock && isSafeCmsUrl(rightTopBlock.imageUrl)
+        ? {
+            id: `cms-block-${rightTopBlock.id}`,
+            title: rightTopBlock.title,
+            subtitle: rightTopBlock.subtitle?.trim() || '',
+            image: rightTopBlock.imageUrl,
+            imageAlt: rightTopBlock.subtitle
+              ? `${rightTopBlock.title} — ${rightTopBlock.subtitle}`
+              : rightTopBlock.title,
+            href: resolveCmsLink(rightTopBlock.linkUrl, RETAIL_ROUTES.PROMOTIONS),
+            isDemo: false,
+          }
+        : null,
+    rightMiniDeals: miniBlocks.map((b) => ({
+      id: `cms-block-${b.id}`,
+      title: b.title,
+      subtitle: b.subtitle?.trim() || 'ราคาพิเศษเฉพาะช่วงแคมเปญ',
+      priceNote: b.badge?.trim() || 'พิเศษ',
+      image: b.imageUrl as string,
+      imageAlt: b.title,
+      href: resolveCmsLink(b.linkUrl, RETAIL_ROUTES.PROMOTIONS),
+      isDemo: false,
+    })),
   };
 }
 
-export function mergeMemberClubBlocks(
+export interface LiveMemberClubSlots {
+  leftMain: MemberBentoData['leftMain'] | null;
+  rightTop: MemberBentoData['rightTop'] | null;
+  rightBottom: MemberBentoData['rightBottom'] | null;
+}
+
+export function extractMemberClubBlocks(
   blocks: PublicCmsRetailBlock[],
-  fallback: MemberBentoData,
-): MemberBentoData {
+): LiveMemberClubSlots {
   const club = blocks.filter(
     (b) => b.section === 'MEMBER_CLUB' && isSafeCmsUrl(b.imageUrl),
   );
-  if (club.length === 0) return fallback;
-
   const leftMainBlock = club.find((b) => b.placement === 'LEFT_MAIN');
   const rightTopBlock = club.find((b) => b.placement === 'RIGHT_TOP');
   const rightBottomBlock = club.find((b) => b.placement === 'RIGHT_BOTTOM');
 
   const toSlot = (
     block: PublicCmsRetailBlock | undefined,
-    fb: MemberBentoData['leftMain'],
-  ): MemberBentoData['leftMain'] =>
+  ): MemberBentoData['leftMain'] | null =>
     block && isSafeCmsUrl(block.imageUrl)
       ? {
           title: block.title,
-          subtitle: block.subtitle?.trim() || fb.subtitle,
+          subtitle: block.subtitle?.trim() || '',
           image: block.imageUrl,
           imageAlt: block.title,
-          href: resolveCmsLink(block.linkUrl, fb.href),
+          href: resolveCmsLink(block.linkUrl, '/miniapp'),
         }
-      : fb;
+      : null;
 
   return {
-    leftMain: toSlot(leftMainBlock, fallback.leftMain),
-    rightTop: toSlot(rightTopBlock, fallback.rightTop),
-    rightBottom: toSlot(rightBottomBlock, fallback.rightBottom),
+    leftMain: toSlot(leftMainBlock),
+    rightTop: toSlot(rightTopBlock),
+    rightBottom: toSlot(rightBottomBlock),
   };
 }
 

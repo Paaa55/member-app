@@ -9,10 +9,6 @@ import { IconCalendar, IconChevronRight, IconTag } from '@/components/ui/Icons';
 import { getApiBaseUrl } from '@/services/apiClient';
 import { fetchPublicNews, mapCmsNewsToRetail } from '@/services/cmsApi';
 
-interface NewsPageViewProps {
-  articles: RetailNewsArticle[];
-}
-
 const NEWS_TABS: { id: NewsCategory; label: string }[] = [
   { id: 'all', label: 'ทั้งหมด' },
   { id: 'announcement', label: 'ข่าวประชาสัมพันธ์' },
@@ -20,9 +16,9 @@ const NEWS_TABS: { id: NewsCategory; label: string }[] = [
   { id: 'community', label: 'เพื่อชุมชน' },
 ];
 
-export default function NewsPageView({ articles }: NewsPageViewProps) {
+export default function NewsPageView() {
   const [activeCategory, setActiveCategory] = useState<NewsCategory>('all');
-  const [liveArticles, setLiveArticles] = useState<RetailNewsArticle[] | null>(null);
+  const [liveArticles, setLiveArticles] = useState<RetailNewsArticle[]>([]);
   const [isLoading, setIsLoading] = useState(() => Boolean(getApiBaseUrl()));
 
   useEffect(() => {
@@ -32,9 +28,7 @@ export default function NewsPageView({ articles }: NewsPageViewProps) {
     fetchPublicNews(controller.signal)
       .then((items) => {
         if (controller.signal.aborted) return;
-        if (items.length > 0) {
-          setLiveArticles(items.map(mapCmsNewsToRetail));
-        }
+        setLiveArticles(items.map(mapCmsNewsToRetail));
         setIsLoading(false);
       })
       .catch(() => {
@@ -44,19 +38,17 @@ export default function NewsPageView({ articles }: NewsPageViewProps) {
     return () => controller.abort();
   }, []);
 
-  const effectiveArticles = liveArticles ?? articles;
-
   const featuredArticle = useMemo(
-    () => effectiveArticles.find((item) => item.featured) ?? effectiveArticles[0] ?? null,
-    [effectiveArticles],
+    () => liveArticles.find((item) => item.featured) ?? liveArticles[0] ?? null,
+    [liveArticles],
   );
 
   const filteredArticles = useMemo(() => {
     if (activeCategory === 'all') {
-      return effectiveArticles;
+      return liveArticles;
     }
-    return effectiveArticles.filter((item) => item.category === activeCategory);
-  }, [effectiveArticles, activeCategory]);
+    return liveArticles.filter((item) => item.category === activeCategory);
+  }, [liveArticles, activeCategory]);
 
   const listArticles =
     activeCategory === 'all' && featuredArticle
@@ -234,50 +226,61 @@ export default function NewsPageView({ articles }: NewsPageViewProps) {
                 </span>
               </div>
 
-              <div className="divide-y divide-[#E4ECE7] border-t border-b border-[#E4ECE7]">
-                {listArticles.map((article) => (
-                  <article
-                    key={article.id}
-                    className="py-5 grid grid-cols-1 md:grid-cols-12 gap-5 items-center"
-                  >
-                    <div className="md:col-span-3 overflow-hidden rounded-lg border border-[#DCE6E0] bg-[#F3F9F5]">
-                      <img
-                        src={article.image}
-                        alt={article.imageAlt}
-                        width={640}
-                        height={380}
-                        loading="lazy"
-                        className="block w-full aspect-[640/380] object-cover"
-                      />
-                    </div>
-
-                    <div className="md:col-span-9 space-y-2">
-                      <div className="flex flex-wrap items-center gap-2 text-xs">
-                        <span className="rounded bg-[#E9F7EF] px-2.5 py-0.5 font-extrabold text-[#027A36]">
-                          {article.categoryLabel}
-                        </span>
-                        <time
-                          dateTime={article.publishedAt}
-                          className="inline-flex items-center gap-1 font-semibold text-[#4A6254]"
-                        >
-                          <IconCalendar className="w-3.5 h-3.5 text-[#04A148]" />
-                          <span>{article.publishedLabel}</span>
-                        </time>
-                        <span className="text-gray-300">·</span>
-                        <span className="text-[#4A6254]">{article.readTimeLabel}</span>
+              {listArticles.length === 0 && !(activeCategory === 'all' && featuredArticle) ? (
+                <div className="rounded-2xl border border-dashed border-[#CBE0D3] bg-[#F8FCF9] py-12 px-6 text-center">
+                  <p className="text-sm font-extrabold text-[#1E3B2B]">
+                    ยังไม่มีข่าวสารและกิจกรรมในหมวดหมู่นี้
+                  </p>
+                  <p className="mt-1 text-xs text-[#5A7264]">
+                    ข่าวประชาสัมพันธ์และกิจกรรมใหม่จะแสดงที่นี่เมื่อมีการเผยแพร่จากระบบหลังบ้าน
+                  </p>
+                </div>
+              ) : listArticles.length > 0 ? (
+                <div className="divide-y divide-[#E4ECE7] border-t border-b border-[#E4ECE7]">
+                  {listArticles.map((article) => (
+                    <article
+                      key={article.id}
+                      className="py-5 grid grid-cols-1 md:grid-cols-12 gap-5 items-center"
+                    >
+                      <div className="md:col-span-3 overflow-hidden rounded-lg border border-[#DCE6E0] bg-[#F3F9F5]">
+                        <img
+                          src={article.image}
+                          alt={article.imageAlt}
+                          width={640}
+                          height={380}
+                          loading="lazy"
+                          className="block w-full aspect-[640/380] object-cover"
+                        />
                       </div>
 
-                      <h3 className="text-base sm:text-lg font-extrabold text-[#0C2918] leading-snug">
-                        {article.title}
-                      </h3>
+                      <div className="md:col-span-9 space-y-2">
+                        <div className="flex flex-wrap items-center gap-2 text-xs">
+                          <span className="rounded bg-[#E9F7EF] px-2.5 py-0.5 font-extrabold text-[#027A36]">
+                            {article.categoryLabel}
+                          </span>
+                          <time
+                            dateTime={article.publishedAt}
+                            className="inline-flex items-center gap-1 font-semibold text-[#4A6254]"
+                          >
+                            <IconCalendar className="w-3.5 h-3.5 text-[#04A148]" />
+                            <span>{article.publishedLabel}</span>
+                          </time>
+                          <span className="text-gray-300">·</span>
+                          <span className="text-[#4A6254]">{article.readTimeLabel}</span>
+                        </div>
 
-                      <p className="text-sm text-[#4A6254] leading-relaxed max-w-3xl">
-                        {article.summary}
-                      </p>
-                    </div>
-                  </article>
-                ))}
-              </div>
+                        <h3 className="text-base sm:text-lg font-extrabold text-[#0C2918] leading-snug">
+                          {article.title}
+                        </h3>
+
+                        <p className="text-sm text-[#4A6254] leading-relaxed max-w-3xl">
+                          {article.summary}
+                        </p>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              ) : null}
             </section>
           </>
         )}

@@ -4,11 +4,9 @@
 import { useEffect, useState } from 'react';
 import { Member } from '@/types/member';
 import {
-  MISSION_ITEMS,
   MissionItem,
   PURCHASE_HISTORY_ITEMS,
   PurchaseHistoryItem,
-  REDEEM_REWARDS,
   RedeemRewardItem,
 } from '@/data/memberCatalog';
 import { getApiBaseUrl } from '@/services/apiClient';
@@ -47,9 +45,9 @@ export default function HomeSubMenu({
   const [activeModal, setActiveModal] = useState<SubModalType>(null);
   const [selectedReceipt, setSelectedReceipt] = useState<PurchaseHistoryItem | null>(null);
   const [redeemedId, setRedeemedId] = useState<string | null>(null);
-  const [missions, setMissions] = useState<MissionItem[]>(MISSION_ITEMS);
+  const [missions, setMissions] = useState<MissionItem[]>([]);
   const [isMissionsLoading, setIsMissionsLoading] = useState(() => Boolean(getApiBaseUrl()));
-  const [rewards, setRewards] = useState<RedeemRewardItem[]>(REDEEM_REWARDS);
+  const [rewards, setRewards] = useState<RedeemRewardItem[]>([]);
   const [isRewardsLoading, setIsRewardsLoading] = useState(() => Boolean(getApiBaseUrl()));
 
   useEffect(() => {
@@ -59,9 +57,7 @@ export default function HomeSubMenu({
     fetchPublicMissionDisplays(controller.signal)
       .then((live) => {
         if (controller.signal.aborted) return;
-        if (live.length > 0) {
-          setMissions(live.map(mapCmsMissionToMiniApp));
-        }
+        setMissions(live.map(mapCmsMissionToMiniApp));
         setIsMissionsLoading(false);
       })
       .catch(() => {
@@ -71,9 +67,7 @@ export default function HomeSubMenu({
     fetchPublicRewards(controller.signal)
       .then((live) => {
         if (controller.signal.aborted) return;
-        if (live.length > 0) {
-          setRewards(live.map(mapCmsRewardToMiniApp));
-        }
+        setRewards(live.map(mapCmsRewardToMiniApp));
         setIsRewardsLoading(false);
       })
       .catch(() => {
@@ -245,9 +239,18 @@ export default function HomeSubMenu({
                           <div className="mt-2.5 h-7 w-full rounded-full tj-skeleton" />
                         </div>
                       ))
-                    : missions.map((mission) => (
-                        <MissionCard key={mission.id} mission={mission} />
-                      ))}
+                    : missions.length === 0 ? (
+                        <div className="rounded-[20px] border border-dashed border-[#04A148]/25 bg-[#F6FBF8] py-10 px-4 text-center">
+                          <p className="text-xs font-bold text-[#1E3B2B]">ยังไม่มีภารกิจสะสมในขณะนี้</p>
+                          <p className="text-[11px] text-gray-500 mt-1">
+                            ภารกิจสะสมยอดเพื่อรับของรางวัลจะแสดงที่นี่เมื่อเปิดแคมเปญ
+                          </p>
+                        </div>
+                      ) : (
+                        missions.map((mission) => (
+                          <MissionCard key={mission.id} mission={mission} />
+                        ))
+                      )}
                 </div>
               )}
 
@@ -352,44 +355,53 @@ export default function HomeSubMenu({
                           <div className="h-8 w-[72px] shrink-0 mr-0.5 rounded-xl tj-skeleton" />
                         </div>
                       ))
-                    : rewards.map((reward) => {
-                        const canRedeem = member.currentPoints >= reward.pointsCost;
-                        const isDone = redeemedId === reward.id;
-                        return (
-                          <div
-                            key={reward.id}
-                            className="rounded-[20px] border border-[#04A148]/15 bg-[#F6FBF8] p-2.5 flex items-center gap-3"
-                          >
-                            <img
-                              src={reward.image}
-                              alt={reward.title}
-                              className="h-[74px] w-[74px] shrink-0 rounded-[14px] object-cover shadow-xs bg-white"
-                            />
-                            <div className="flex-1 min-w-0 py-0.5">
-                              <span className="inline-block rounded-full bg-[#FFF1F2] px-2 py-0.5 text-[10px] font-bold text-[#C81622] leading-none">
-                                {reward.tag}
-                              </span>
-                              <h4 className="text-xs font-extrabold text-[#0C2918] mt-1 truncate leading-tight">
-                                {reward.title}
-                              </h4>
-                              <p className="text-[11px] text-gray-600 mt-0.5 line-clamp-1 leading-tight">
-                                {reward.desc}
-                              </p>
-                              <p className="text-xs font-extrabold text-[#027A36] mt-1 leading-none">
-                                ใช้ {reward.pointsCost.toLocaleString()} แต้ม
-                              </p>
-                            </div>
-                            <button
-                              type="button"
-                              disabled={!canRedeem || isDone}
-                              onClick={() => setRedeemedId(reward.id)}
-                              className="shrink-0 mr-0.5 rounded-xl bg-[#027A36] hover:bg-[#025625] disabled:bg-gray-200 disabled:text-gray-500 text-white px-3 py-2 text-xs font-bold transition active:scale-95"
+                    : rewards.length === 0 ? (
+                        <div className="rounded-[20px] border border-dashed border-[#04A148]/25 bg-[#F6FBF8] py-10 px-4 text-center">
+                          <p className="text-xs font-bold text-[#1E3B2B]">ยังไม่มีรายการของรางวัลในขณะนี้</p>
+                          <p className="text-[11px] text-gray-500 mt-1">
+                            ของรางวัลแลกแต้มสำหรับสมาชิกจะแสดงที่นี่เมื่อเปิดใช้งาน
+                          </p>
+                        </div>
+                      ) : (
+                        rewards.map((reward) => {
+                          const canRedeem = member.currentPoints >= reward.pointsCost;
+                          const isDone = redeemedId === reward.id;
+                          return (
+                            <div
+                              key={reward.id}
+                              className="rounded-[20px] border border-[#04A148]/15 bg-[#F6FBF8] p-2.5 flex items-center gap-3"
                             >
-                              {isDone ? 'แลกแล้ว' : canRedeem ? 'แลกสิทธิ์' : 'แต้มไม่พอ'}
-                            </button>
-                          </div>
-                        );
-                      })}
+                              <img
+                                src={reward.image}
+                                alt={reward.title}
+                                className="h-[74px] w-[74px] shrink-0 rounded-[14px] object-cover shadow-xs bg-white"
+                              />
+                              <div className="flex-1 min-w-0 py-0.5">
+                                <span className="inline-block rounded-full bg-[#FFF1F2] px-2 py-0.5 text-[10px] font-bold text-[#C81622] leading-none">
+                                  {reward.tag}
+                                </span>
+                                <h4 className="text-xs font-extrabold text-[#0C2918] mt-1 truncate leading-tight">
+                                  {reward.title}
+                                </h4>
+                                <p className="text-[11px] text-gray-600 mt-0.5 line-clamp-1 leading-tight">
+                                  {reward.desc}
+                                </p>
+                                <p className="text-xs font-extrabold text-[#027A36] mt-1 leading-none">
+                                  ใช้ {reward.pointsCost.toLocaleString()} แต้ม
+                                </p>
+                              </div>
+                              <button
+                                type="button"
+                                disabled={!canRedeem || isDone}
+                                onClick={() => setRedeemedId(reward.id)}
+                                className="shrink-0 mr-0.5 rounded-xl bg-[#027A36] hover:bg-[#025625] disabled:bg-gray-200 disabled:text-gray-500 text-white px-3 py-2 text-xs font-bold transition active:scale-95"
+                              >
+                                {isDone ? 'แลกแล้ว' : canRedeem ? 'แลกสิทธิ์' : 'แต้มไม่พอ'}
+                              </button>
+                            </div>
+                          );
+                        })
+                      )}
                 </div>
               )}
             </div>

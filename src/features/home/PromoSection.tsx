@@ -2,7 +2,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { PROMO_ITEMS, PromoItem } from '@/data/memberCatalog';
+import { PromoItem } from '@/data/memberCatalog';
 import { IconCheck, IconChevronRight, IconClose } from '@/components/ui/Icons';
 import {
   fetchPublicPromotions,
@@ -23,7 +23,7 @@ export default function PromoSection({
   showAllPromos,
   onToggleShowAll,
 }: PromoSectionProps) {
-  const [promoItems, setPromoItems] = useState<PromoItem[]>(PROMO_ITEMS);
+  const [promoItems, setPromoItems] = useState<PromoItem[]>([]);
   const [isLoadingCms, setIsLoadingCms] = useState<boolean>(() => Boolean(getApiBaseUrl()));
 
   useEffect(() => {
@@ -31,7 +31,7 @@ export default function PromoSection({
     const controller = new AbortController();
     void fetchPublicPromotions('MINIAPP', controller.signal)
       .then((items) => {
-        if (!controller.signal.aborted && items.length > 0) {
+        if (!controller.signal.aborted) {
           setPromoItems(items.map(mapCmsPromotionToMiniApp));
         }
       })
@@ -99,6 +99,13 @@ export default function PromoSection({
             </div>
           ))}
         </div>
+      ) : promoItems.length === 0 ? (
+        <div className="rounded-[20px] border border-dashed border-[#04A148]/25 bg-white/80 py-7 px-4 text-center">
+          <p className="text-xs font-bold text-[#1E3B2B]">ยังไม่มีโปรโมชั่นในขณะนี้</p>
+          <p className="text-[11px] text-gray-500 mt-0.5">
+            ติดตามโปรโมชั่นพิเศษสำหรับสมาชิกได้เร็วๆ นี้
+          </p>
+        </div>
       ) : (
         <div className="-mx-4 px-4 flex gap-3 overflow-x-auto snap-x snap-mandatory no-scrollbar pb-1">
           {promoItems.map((promo) => (
@@ -149,20 +156,26 @@ export default function PromoSection({
 
             {/* Scrollable Body */}
             <div className="flex-1 overflow-y-auto overscroll-contain px-5 py-4 space-y-3">
-              {promoItems.map((promo) => (
-                <button
-                  key={promo.id}
-                  type="button"
-                  onClick={() => onSelectPromo(promo)}
-                  className="block w-full overflow-hidden rounded-[20px] border border-[#04A148]/15 tj-surface-shadow active:scale-[0.99] transition"
-                >
-                  <img
-                    src={promo.image}
-                    alt={promo.title}
-                    className="block w-full aspect-[640/340] object-cover"
-                  />
-                </button>
-              ))}
+              {promoItems.length === 0 ? (
+                <div className="rounded-2xl border border-dashed border-[#04A148]/25 bg-[#F7FBF8] py-10 px-4 text-center">
+                  <p className="text-xs font-bold text-[#1E3B2B]">ยังไม่มีโปรโมชั่นในขณะนี้</p>
+                </div>
+              ) : (
+                promoItems.map((promo) => (
+                  <button
+                    key={promo.id}
+                    type="button"
+                    onClick={() => onSelectPromo(promo)}
+                    className="block w-full overflow-hidden rounded-[20px] border border-[#04A148]/15 tj-surface-shadow active:scale-[0.99] transition"
+                  >
+                    <img
+                      src={promo.image}
+                      alt={promo.title}
+                      className="block w-full aspect-[640/340] object-cover"
+                    />
+                  </button>
+                ))
+              )}
             </div>
 
             {/* Fixed Footer */}

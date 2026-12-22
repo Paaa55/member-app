@@ -5,7 +5,6 @@ import { useLiff } from '@/providers/LiffProvider';
 import { Member } from '@/types/member';
 import {
   BIRTHDAY_COUPON,
-  COUPON_ITEMS,
   CouponItem,
   NOTIFICATION_ITEMS,
   PromoItem,
@@ -75,7 +74,7 @@ export default function MemberDashboardView() {
   const [isHbdPreview, setIsHbdPreview] = useState(false);
   const [showLiquidReveal, setShowLiquidReveal] = useState(true);
   const [liquidRevealKey, setLiquidRevealKey] = useState(0);
-  const [liveCoupons, setLiveCoupons] = useState<CouponItem[]>(COUPON_ITEMS);
+  const [liveCoupons, setLiveCoupons] = useState<CouponItem[]>([]);
   const [isCouponsLoading, setIsCouponsLoading] = useState<boolean>(() => Boolean(getApiBaseUrl()));
 
   const userPictureUrl = user?.pictureUrl ?? null;
@@ -86,7 +85,7 @@ export default function MemberDashboardView() {
     const controller = new AbortController();
     void fetchPublicCoupons(controller.signal)
       .then((items) => {
-        if (!controller.signal.aborted && items.length > 0) {
+        if (!controller.signal.aborted) {
           setLiveCoupons(items.map(mapCmsCouponToMiniApp));
         }
       })

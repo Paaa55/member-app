@@ -3,27 +3,19 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { ActivityBannerSlide } from '@/data/retail/homeShowcase';
 import { MINIAPP_ROUTES, RETAIL_ROUTES } from '@/lib/routes';
 import { IconArrowLeft, IconChevronRight } from '@/components/ui/Icons';
 import RevealOnScroll from '@/components/retail/RevealOnScroll';
 import { useRetailHomeCms } from '@/features/retail/home/RetailHomeCmsProvider';
 import { mapActivitySlideBlocks } from '@/services/cmsApi';
 
-interface ActivityBannerSectionProps {
-  slides: ActivityBannerSlide[];
-}
-
-export default function ActivityBannerSection({ slides }: ActivityBannerSectionProps) {
+export default function ActivityBannerSection() {
   const { blocks, isLoading } = useRetailHomeCms();
   const [activeIndex, setActiveIndex] = useState(0);
   const [isHoverPaused, setIsHoverPaused] = useState(false);
   const [isUserPaused, setIsUserPaused] = useState(false);
 
-  const activeSlides = useMemo(() => {
-    const live = mapActivitySlideBlocks(blocks);
-    return live.length > 0 ? live : slides;
-  }, [blocks, slides]);
+  const activeSlides = useMemo(() => mapActivitySlideBlocks(blocks), [blocks]);
 
   const total = activeSlides.length;
   const safeIndex = total > 0 ? activeIndex % total : 0;

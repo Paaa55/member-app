@@ -21,7 +21,6 @@ import {
 } from '@/components/ui/Icons';
 
 interface PromotionsPageViewProps {
-  promotions: Promotion[];
   dealProducts: Product[];
 }
 
@@ -34,12 +33,10 @@ const CATEGORY_TABS: { id: PromotionCategory; label: string }[] = [
 ];
 
 export default function PromotionsPageView({
-  promotions,
   dealProducts,
 }: PromotionsPageViewProps) {
-  const [livePromotions, setLivePromotions] = useState<Promotion[]>(promotions);
+  const [livePromotions, setLivePromotions] = useState<Promotion[]>([]);
   const [isLoadingCms, setIsLoadingCms] = useState<boolean>(() => Boolean(getApiBaseUrl()));
-  const [hasLiveCms, setHasLiveCms] = useState(false);
   const [activeCategory, setActiveCategory] = useState<PromotionCategory>('all');
 
   useEffect(() => {
@@ -47,9 +44,8 @@ export default function PromotionsPageView({
     const controller = new AbortController();
     void fetchPublicPromotions('RETAIL', controller.signal)
       .then((items) => {
-        if (!controller.signal.aborted && items.length > 0) {
+        if (!controller.signal.aborted) {
           setLivePromotions(items.map(mapCmsPromotionToRetail));
-          setHasLiveCms(true);
         }
       })
       .finally(() => {
@@ -103,11 +99,6 @@ export default function PromotionsPageView({
                   <IconTag className="w-3.5 h-3.5" />
                   <span>HOT PROMOTIONS</span>
                 </span>
-                {!isLoadingCms && !hasLiveCms && (
-                  <span className="rounded bg-white border border-[#EBCBCE] px-2 py-0.5 text-[10px] font-bold text-[#7F1D1D]">
-                    ข้อมูลแคมเปญและสินค้าตัวอย่าง · DEMO
-                  </span>
-                )}
               </div>
               <h1 className="text-2xl sm:text-4xl font-extrabold text-[#0C2918] tracking-tight">
                 โปรโมชั่นแรง &amp; ดีลสินค้าสุดคุ้ม
@@ -344,6 +335,15 @@ export default function PromotionsPageView({
                   </div>
                 </div>
               ))}
+            </div>
+          ) : campaignList.length === 0 ? (
+            <div className="rounded-2xl border border-dashed border-[#CBE0D3] bg-[#F8FCF9] py-12 px-6 text-center">
+              <p className="text-sm font-extrabold text-[#1E3B2B]">
+                ยังไม่มีแคมเปญโปรโมชั่นในหมวดหมู่นี้
+              </p>
+              <p className="mt-1 text-xs text-[#5A7264]">
+                โปรโมชั่นล่าสุดจะแสดงที่นี่ทันทีเมื่อมีการเปิดใช้งานจากระบบหลังบ้าน
+              </p>
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
