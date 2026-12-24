@@ -339,7 +339,7 @@ export default function HomeSubMenu({
                   </div>
 
                   {isRewardsLoading
-                    ? Array.from({ length: 3 }).map((_, idx) => (
+                    ? Array.from({ length: 1 }).map((_, idx) => (
                         <div
                           key={`reward-skeleton-${idx}`}
                           aria-hidden="true"

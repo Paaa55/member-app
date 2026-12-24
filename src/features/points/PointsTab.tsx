@@ -74,7 +74,7 @@ export default function PointsTab({ member }: PointsTabProps) {
         </h3>
         <div className="space-y-2.5">
           {isRewardsLoading ? (
-            [0, 1, 2].map((idx) => (
+            [0].map((idx) => (
               <div
                 key={`pts-reward-sk-${idx}`}
                 aria-hidden="true"
