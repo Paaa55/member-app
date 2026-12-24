@@ -368,10 +368,11 @@ export default function MemberDashboardView() {
               onToggleShowAll={setShowAllPromos}
             />
 
-            {/* 4. Coupons (Visual coupon images -> fullscreen image + barcode on tap) */}
+            {/* 4. Coupons (Visual coupon images -> fullscreen image + barcode on tap, max 3 on Home) */}
             <CouponSection
               coupons={liveCoupons}
               isLoading={isCouponsLoading}
+              maxItems={3}
               onSelectCoupon={(coupon) => setSelectedCoupon(coupon)}
               onViewAllCoupons={() => setActiveTab('coupons')}
             />

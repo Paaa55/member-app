@@ -10,6 +10,7 @@ interface CouponSectionProps {
   onSelectCoupon: (coupon: CouponItem) => void;
   onViewAllCoupons?: () => void;
   showHeader?: boolean;
+  maxItems?: number;
 }
 
 export default function CouponSection({
@@ -18,7 +19,10 @@ export default function CouponSection({
   onSelectCoupon,
   onViewAllCoupons,
   showHeader = true,
+  maxItems,
 }: CouponSectionProps) {
+  const visibleCoupons =
+    maxItems !== undefined && maxItems > 0 ? coupons.slice(0, maxItems) : coupons;
   return (
     <section aria-label="คูปอง" className="w-full mt-4">
       {showHeader && (
@@ -55,7 +59,7 @@ export default function CouponSection({
             </div>
           ))}
         </div>
-      ) : coupons.length === 0 ? (
+      ) : visibleCoupons.length === 0 ? (
         <div className="rounded-[20px] border border-dashed border-[#04A148]/25 bg-white/80 py-7 px-4 text-center">
           <p className="text-xs font-bold text-[#1E3B2B]">ยังไม่มีคูปองส่วนลดในขณะนี้</p>
           <p className="text-[11px] text-gray-500 mt-0.5">
@@ -64,7 +68,7 @@ export default function CouponSection({
         </div>
       ) : (
         <div className="space-y-2.5">
-          {coupons.map((coupon) => (
+          {visibleCoupons.map((coupon) => (
             <button
               key={coupon.id}
               type="button"
