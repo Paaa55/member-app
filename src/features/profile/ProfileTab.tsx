@@ -34,6 +34,7 @@ interface ProfileTabProps {
   onUpdateMemberName: (newName: string) => Promise<void>;
   isRefreshing: boolean;
   onReplaySplash?: () => void;
+  onPreviewBirthday?: () => void;
 }
 
 export default function ProfileTab({
@@ -45,6 +46,7 @@ export default function ProfileTab({
   onUpdateMemberName,
   isRefreshing,
   onReplaySplash,
+  onPreviewBirthday,
 }: ProfileTabProps) {
   const [showMemberInfo, setShowMemberInfo] = useState(false);
   const [isEditOpen, setIsEditOpen] = useState(false);
@@ -255,6 +257,24 @@ export default function ProfileTab({
                     </p>
                   </div>
                   <IconChevronRight className="w-4 h-4 text-[#027A36] shrink-0" />
+                </button>
+              )}
+
+              {onPreviewBirthday && (
+                <button
+                  type="button"
+                  onClick={onPreviewBirthday}
+                  className="w-full rounded-[20px] border border-dashed border-[#E61E2A]/30 bg-white/80 hover:bg-[#FFF5F5] px-4 py-3 flex items-center justify-between text-left active:scale-[0.99] transition"
+                >
+                  <div>
+                    <p className="text-xs font-extrabold text-[#C81622]">
+                      ดูตัวอย่างหน้าจอวันเกิด (Happy Birthday Preview)
+                    </p>
+                    <p className="text-[11px] text-gray-500 mt-0.5">
+                      ทดลองเปิดหน้าอวยพรวันเกิด + แบนเนอร์เดือนเกิด (แสดงในหน้าหลักด้วย)
+                    </p>
+                  </div>
+                  <IconChevronRight className="w-4 h-4 text-[#C81622] shrink-0" />
                 </button>
               )}
             </div>

@@ -424,6 +424,10 @@ export default function MemberDashboardView() {
               setLiquidRevealKey((k) => k + 1);
               setShowLiquidReveal(true);
             }}
+            onPreviewBirthday={() => {
+              setIsHbdPreview(true);
+              setIsHbdModalOpen(true);
+            }}
           />
         )}
 
